@@ -1,10 +1,7 @@
-# LV Digital — Ingeniería Web & Estrategia Digital
-# Puerta 1 del AEO (Answer Engine Optimization): Acceso explícito a rastreadores de búsqueda e IA.
-
+# Acceso abierto para buscadores y asistentes de IA
 User-agent: *
 Allow: /
 
-# Motores de respuesta de Inteligencia Artificial (AEO)
 User-agent: OAI-SearchBot
 Allow: /
 

@@ -1567,3 +1567,51 @@ mark, .hl {
     color: #000;
   }
 }
+
+/* ==========================================================================
+   Multipágina v2: breadcrumbs, hero de página, pasos, términos de salida
+   ========================================================================== */
+.topbar { text-transform: none; letter-spacing: 0.02em; font-size: 12px; }
+.nav-cta { margin-left: 6px; color: var(--on-accent) !important; border-bottom: 1px solid var(--border) !important; }
+.nav-links a.nav-cta:hover { color: var(--on-accent); }
+
+.breadcrumbs { padding-top: 18px; padding-bottom: 6px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+.breadcrumbs a { color: var(--ink-2); border-bottom: 1px solid var(--hairline); }
+.breadcrumbs a:hover { border-bottom-color: var(--accent); }
+
+.page-hero { padding: 32px 0 44px; border-bottom: var(--border-w-strong) solid var(--border); background: var(--surface-100); }
+.page-hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 16px; max-width: 900px; }
+.page-hero .hero-lead { max-width: 760px; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.step { background: var(--surface-card); border: var(--border-w) solid var(--border); box-shadow: var(--shadow-hard-sm); padding: 22px; }
+.step h3 { font-family: var(--font-display); font-size: 20px; margin: 4px 0 8px; }
+.step p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.step .gate-num { background: var(--accent); color: var(--on-accent); }
+
+.exit-box { margin-top: 22px; background: var(--surface-card); border: var(--border-w-strong) solid var(--border); box-shadow: var(--shadow-accent); padding: 24px 26px; }
+.exit-box h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 14px; }
+.exit-box .check-list { margin-bottom: 0; }
+
+.callout { margin-top: 20px; padding: 16px 18px; border: var(--border-w) solid var(--border); border-left: 6px solid var(--accent); background: var(--surface-card); font-size: 14.5px; color: var(--ink-2); }
+.form-note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+.dossier-sheet { background: var(--surface-card); border: 2px solid var(--border); box-shadow: var(--shadow-hard); padding: 36px; }
+.dossier-sheet h2 { font-family: var(--font-display); margin: 26px 0 10px; font-size: 21px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.dossier-sheet p, .dossier-sheet li { font-size: 14.5px; color: var(--ink-2); }
+.dossier-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.dossier-meta-card { padding: 12px 14px; background: var(--surface-100); border: 1px solid var(--border); }
+.dossier-meta-card span { display: block; font-size: 11px; font-family: var(--font-mono); text-transform: uppercase; color: var(--ink-3); }
+.dossier-meta-card strong { font-size: 14px; }
+
+.cmd-item { text-decoration: none; color: var(--ink); }
+
+@media (max-width: 980px) {
+  .steps-grid, .dossier-meta-grid { grid-template-columns: 1fr; }
+  .packs-grid[style] { grid-template-columns: 1fr !important; }
+  .nav-cta { margin-left: 0; }
+}
+@media print {
+  .topbar, .site-header, .site-footer, .breadcrumbs, .modal-backdrop, .no-print, .section-ink { display: none !important; }
+  .dossier-sheet { border: 0; box-shadow: none; padding: 0; }
+}

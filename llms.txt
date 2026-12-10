@@ -1,30 +1,18 @@
-# LV Digital — Ingeniería Web & Estrategia Digital
+# leonvelazquez
 
-> Estudio de ingeniería web y estrategia digital especializado en convertir sitios de PyMEs en motores de ventas orgánicas, cotización B2B automatizada y reservas directas, optimizados nativamente para motores de respuesta de IA (AEO: ChatGPT Search, Perplexity, Google Gemini y Copilot).
+> Sitios web para freelancers, solopreneurs y PyMEs en México y Latinoamérica. Te encuentran en Google y en ChatGPT y te escriben por WhatsApp. Precios publicados desde MXN $1,999 al mes.
 
-## Sitio web
-- URL principal: https://leonvelazquez.github.io/
-- Dossier Operativo B2B: https://leonvelazquez.github.io/dossier.html
-- Fundador: León Velázquez
-- Contacto: leonvelazquez@gmail.com
-- Cobertura: México (León, Querétaro, Monterrey, Tijuana, Riviera Maya, CDMX), LATAM y mercado Nearshore (Estados Unidos / Canadá).
-- SLA de respuesta comercial: menor a 24 horas hábiles.
+Responsable: León Velázquez. Contacto: leonvelazquez@gmail.com. Respuesta en menos de 24 horas hábiles. Actualizado: 10 de diciembre de 2026.
 
-## Paquetes Verticales Especializados
-1. **Industrial Commerce Pack**: Para fabricantes y distribuidores de equipo de protección personal (EPP), maquinaria, autopartes y mayoreo B2B. Incluye catálogos técnicos, motores de reglas de compatibilidad, carga masiva CSV, generadores de folios RFQ en PDF, buscador rápido ⌘K y visibilidad normativa (NOM / ISO).
-2. **Luxury Direct-Booking Pack**: Para hoteles boutique, venues, retiros, clínicas de bienestar y hospitalidad de lujo. Incluye embudos segmentados B2C/B2B, precios transparentes, medios reales sin editar, dossier operativo para event planners y conversión directa a WhatsApp sin comisiones de OTAs.
+## Páginas
+- [Inicio](https://leonvelazquez.github.io/): qué hago y para quién.
+- [Freelancers y solopreneurs](https://leonvelazquez.github.io/freelancers-y-solopreneurs/): sitio sencillo desde MXN $1,999 al mes.
+- [Industria](https://leonvelazquez.github.io/industrial/): catálogo y cotizador técnico para fabricantes y distribuidores.
+- [Hospitalidad y bienestar](https://leonvelazquez.github.io/hospitalidad/): reservas directas sin comisiones.
+- [Precios](https://leonvelazquez.github.io/precios/): Start MXN $1,999/mes (USD $120), Pro MXN $4,999/mes (USD $299), a la medida MXN $60,000 a $220,000 (USD $3,500 a $25,000), retenedor MXN $8,000 a $25,000/mes, consultoría MXN $600 a $1,400/hora.
+- [Casos](https://leonvelazquez.github.io/casos/): La Santa Sofía® (solopreneur, Akumal) y Supra Seguridad Industrial (PyME, León, Guanajuato).
+- [Revisión gratuita: ¿te encuentra ChatGPT?](https://leonvelazquez.github.io/auditoria-ia/)
+- [Cómo lo construyo](https://leonvelazquez.github.io/ingenieria/): detalles técnicos verificables.
 
-## Modelos Comerciales y Precios Transparentes
-- **PyME Start (WaaS — Suscripción mensual)**: MXN $1,999/mes (USD $120/mes). Hasta 5 secciones, hosting gestionado, SSL, soporte menor, SEO local y AEO básico.
-- **PyME Pro / B2B (WaaS — Suscripción mensual)**: MXN $4,999/mes (USD $299/mes). Catálogo interactivo, cotizadores, tableros de reserva, marcado JSON-LD completo y monitoreo mensual de conversión.
-- **Enterprise / A Medida (Proyecto Fijo)**: Desde MXN $60,000 hasta $220,000 (USD $3,500 – $25,000). Desarrollo por hitos (50% anticipo / 50% entrega), integraciones ERP/CRM, motores de reglas e infraestructura dedicada. Propiedad 100% del código desde el lanzamiento.
-- **Retenedor de Crecimiento SEO / AEO / CRO**: MXN $8,000 – $25,000/mes (USD $500 – $2,500/mes).
-- **Consultoría Senior / Sprints (Time & Materials)**: MXN $600 – $1,400/hora (USD $50 – $120/hora).
-
-## Casos de Estudio Comprobados
-- **Supra Seguridad Industrial S.A. de C.V.** (https://leonvelazquez.github.io/supra-seguridad-industrial/): Plataforma B2B en León, Guanajuato (marcas Workmastin y Borsoni) con catálogo de 43 productos (17 en stock, 26 sobre pedido), motor de reglas de compatibilidad (protección dieléctrica 18,000 V, ESD), buscador ⌘K, comparador de 3 modelos, carga masiva CSV, persistencia JSON, generador automático de folios PDF (RFQ-SUPRA-2026-0000) y cumplimiento NOM-113-STPS-2009 / ISO 9001:2015.
-- **La Santa Sofía®** (https://lasantasofia.com/): Plataforma B2C/B2B de ceremonias y bienestar privado en la Riviera Maya (Akumal, Tulum, Puerto Aventuras) con rutas separadas para huéspedes y planners B2B, trayectoria de +30 años en yoga y 18 años en Hotel Las Casitas Akumal, audio/video real sin editar, precios transparentes ($20–$65 USD), política de clima flexible y formulario de 30 segundos con WhatsApp y SLA < 24 h.
-
-## Metodología Técnica
-- **Las 4 Puertas del AEO**: (1) Acceso explícito en robots.txt a OAI-SearchBot, ChatGPT-User y GPTBot; (2) HTML estático/SSR legible sin JavaScript pesado; (3) Estructura de extracción directa con tablas, listas y JSON-LD Schema.org; (4) Señales E-E-A-T verificables.
-- **Desarrollo Human-in-the-Loop (HITL)**: Código asistido por IA y auditado, refactorizado y asegurado por ingeniería senior.
+## Reglas de salida (planes mensuales)
+Dominio, textos y datos siempre del cliente. Contrato de 12 meses y luego mes a mes con 30 días de aviso. Opción de compra del sitio desde el mes 12.

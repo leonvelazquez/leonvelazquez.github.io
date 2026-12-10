@@ -1,6 +1,6 @@
 # leonvelazquez
 
-> Sitios web para freelancers, solopreneurs y PyMEs en México y Latinoamérica. Te encuentran en Google y en ChatGPT y te escriben por WhatsApp. Precios publicados desde MXN $1,999 al mes.
+> Web y estrategia digital para PyMEs de industria, servicios y hospitalidad, y para freelancers y solopreneurs en México y Latinoamérica. Aparecen en Google y en ChatGPT y reciben cotizaciones y reservas directas. Precios publicados desde MXN $1,999 al mes.
 
 Responsable: León Velázquez. Contacto: leonvelazquez@gmail.com. Respuesta en menos de 24 horas hábiles. Actualizado: 10 de diciembre de 2026.
 
@@ -15,4 +15,4 @@ Responsable: León Velázquez. Contacto: leonvelazquez@gmail.com. Respuesta en m
 - [Cómo lo construyo](https://leonvelazquez.github.io/ingenieria/): detalles técnicos verificables.
 
 ## Reglas de salida (planes mensuales)
-Dominio, textos y datos siempre del cliente. Contrato de 12 meses y luego mes a mes con 30 días de aviso. Opción de compra del sitio desde el mes 12.
+Dominio, textos y datos siempre del cliente. Contrato de 12 meses (el diseño inicial va incluido sin pago fuerte de entrada) y luego mes a mes con 30 días de aviso. Compra del sitio: 3 mensualidades entre el mes 12 y el 23, 1 desde el mes 24.

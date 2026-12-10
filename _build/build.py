@@ -17,6 +17,27 @@ UPDATED = "10 de diciembre de 2026"
 UPDATED_ISO = "2026-12-10"
 SUPRA = "https://leonvelazquez.github.io/supra-seguridad-industrial/"
 SANTA = "https://lasantasofia.com/"
+W3F_KEY = ""        # Access key gratis de web3forms.com. Si está vacío, el formulario abre correo/WhatsApp.
+TESTIMONIALS = {}    # {"sofia": ("Texto", "Nombre, rol, ciudad"), "supra": ("Texto", "Nombre, rol, ciudad")}
+BUYOUT_Y1 = 3        # mensualidades para comprar el sitio entre el mes 12 y el 23 (PROPUESTA: confirmar)
+BUYOUT_Y2 = 1        # mensualidades para comprar el sitio desde el mes 24 (PROPUESTA: confirmar)
+START_BUY1, PRO_BUY1 = f"MXN ${1999*BUYOUT_Y1:,}", f"MXN ${4999*BUYOUT_Y1:,}"
+START_BUY2, PRO_BUY2 = f"MXN ${1999*BUYOUT_Y2:,}", f"MXN ${4999*BUYOUT_Y2:,}"
+if W3F_KEY:
+    FORM_NOTE = "Tu mensaje llega directo a mi correo, sin salir de esta página. Solo uso tus datos para responderte, en menos de 24 horas hábiles."
+    FORM_NOTE_AUDIT = "Recibes un reporte por correo, hecho por mí (no es automático), en menos de 24 horas hábiles. Solo uso tus datos para eso."
+    SEND_LABEL = SEND_LABEL_AUDIT = "Enviar mensaje"
+else:
+    FORM_NOTE = "Este formulario no guarda tus datos en ningún servidor. Al enviarlo se abre tu correo con el mensaje ya escrito; tú das el último clic. Respondo en menos de 24 horas hábiles."
+    FORM_NOTE_AUDIT = "Recibes un reporte por correo, hecho por mí (no es automático), en menos de 24 horas hábiles. Al enviar se abre tu correo con el mensaje ya escrito."
+    SEND_LABEL, SEND_LABEL_AUDIT = "Preparar mi mensaje", "Preparar mi solicitud"
+
+
+def testimonial(key):
+    t = TESTIMONIALS.get(key)
+    if not t:
+        return ""
+    return f'<blockquote class="testimonial"><p>“{t[0]}”</p><cite>{t[1]}</cite></blockquote>'
 # ------------------------------------------------------------
 
 PAGES = []  # (path, priority)
@@ -52,7 +73,7 @@ def business_ld():
         {"@type": "Person", "@id": SITE + "/#founder", "name": "León Velázquez",
          "jobTitle": "Desarrollador web y estratega digital", "image": SITE + "/assets/leon-velazquez.jpg", "url": SITE + "/"},
         {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": BRAND,
-         "description": "Sitios web para freelancers, solopreneurs y PyMEs que reciben clientes desde Google y ChatGPT, con precios publicados.",
+         "description": "Sitios web para PyMEs y negocios independientes que reciben cotizaciones y reservas directas desde Google y ChatGPT, con precios publicados.",
          "url": SITE + "/", "email": EMAIL, "image": SITE + "/assets/leon-velazquez.jpg", "slogan": SLOGAN,
          "founder": {"@id": SITE + "/#founder"}, "areaServed": ["México", "Latinoamérica", "Estados Unidos"],
          "priceRange": "MXN 1,999 al mes a MXN 220,000",
@@ -99,7 +120,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <link rel="stylesheet" href="/tokens.css" />
 <link rel="stylesheet" href="/styles.css" />
 <script type="application/ld+json">{ld}</script>
-<script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP})};</script>
+<script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
 </head>
 <body class="{page_class}">
 <div class="topbar"><div class="container topbar-inner">
@@ -117,7 +138,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
 <div class="footer-col"><div class="brand-logo" style="margin-bottom:12px"><span class="brand-wordmark" style="color:#fff">{BRAND}</span><span class="brand-slogan" style="color:#c9c9c9">{SLOGAN}</span></div>
-<p style="font-size:13.5px;color:#c9c9c9;margin:0;max-width:320px">Sitios web para freelancers, solopreneurs y PyMEs que quieren clientes desde Google y ChatGPT, sin enredarse con lo técnico.</p></div>
+<p style="font-size:13.5px;color:#c9c9c9;margin:0;max-width:320px">Web y estrategia digital para PyMEs y negocios independientes que quieren cotizaciones y reservas directas desde Google y ChatGPT.</p></div>
 <div class="footer-col"><h4>Para quién</h4><ul>
 <li><a href="/freelancers-y-solopreneurs/">Freelancers y solopreneurs</a></li>
 <li><a href="/industrial/">Industria y manufactura</a></li>
@@ -126,10 +147,10 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <li><a href="/precios/">Precios</a></li><li><a href="/casos/">Casos reales</a></li>
 <li><a href="/auditoria-ia/">¿Te encuentra ChatGPT?</a></li><li><a href="/dossier/">Resumen para compras</a></li></ul></div>
 <div class="footer-col"><h4>Transparencia</h4><ul>
-<li><a href="/ingenieria/">Cómo lo construyo</a></li><li><a href="/robots.txt">robots.txt</a></li>
-<li><a href="/sitemap.xml">sitemap.xml</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+<li><a href="/ingenieria/">Cómo lo construyo</a></li><li><a href="/precios/#salida">Reglas de salida</a></li>
+<li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
 </div>
-<div class="footer-bottom"><span>© 2026 León Velázquez. Todos los derechos reservados.</span><span>Actualizado: {UPDATED}. Tip: presiona ⌘K para buscar.</span></div>
+<div class="footer-bottom"><span>© 2026 León Velázquez. Todos los derechos reservados.</span><span>Actualizado: {UPDATED}</span></div>
 </div></footer>
 <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Buscador rápido"><div class="modal-panel">
 <div class="cmd-header"><span class="kbd">⌘K</span><input type="text" id="cmd-input" placeholder="Buscar: precios, casos, industria, WhatsApp..." autocomplete="off" /><button type="button" class="kbd" id="close-cmd">ESC</button></div>
@@ -163,8 +184,8 @@ def contact_form(fid="contact-form", compact=False):
 <option>Industria o manufactura</option><option>Hotel, venue o bienestar</option></select></div>
 <div class="field"><label for="{fid}-contact">Tu WhatsApp o correo</label><input type="text" id="{fid}-contact" name="contact" placeholder="+52 ... o correo@ejemplo.com" required /></div>
 <div class="field"><label for="{fid}-goal">¿Qué quieres lograr? (una línea)</label><textarea id="{fid}-goal" name="goal" rows="2" placeholder="Ej. Que me encuentren en Google y me escriban por WhatsApp."></textarea></div>
-<button type="submit" class="btn btn-ink btn-lg" style="width:100%">Preparar mi mensaje</button>
-<p class="form-note">Este formulario no guarda tus datos en ningún servidor. Al enviarlo se abre tu correo{" o WhatsApp" if WHATSAPP else ""} con el mensaje ya escrito; tú das el último clic. Respondo en menos de 24 horas hábiles.</p>
+<input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" /><button type="submit" class="btn btn-ink btn-lg" style="width:100%">{SEND_LABEL}</button>
+<p class="form-note">{FORM_NOTE}</p>
 <div class="form-feedback" role="status" aria-live="polite"></div>
 {('<div style="margin-top:12px">' + wa + '</div>') if wa else ''}
 </form>"""
@@ -177,19 +198,21 @@ def cta_band(text="¿Quieres que te diga en 24 horas qué te conviene?"):
 
 
 # ---------- Precios (compartido) ----------
-EXIT_TERMS = """<div class="exit-box"><h3>Reglas de salida: nadie queda atrapado</h3><ul class="check-list">
+EXIT_TERMS = f"""<div class="exit-box" id="salida"><h3>Reglas de salida: nadie queda atrapado</h3><ul class="check-list">
 <li><strong>Tu dominio siempre es tuyo.</strong> Se registra a tu nombre desde el primer día.</li>
 <li><strong>Tus textos, fotos y datos son tuyos.</strong> Si cancelas, te los entrego en un archivo.</li>
-<li><strong>Contrato de 12 meses y después mes a mes.</strong> Pasado el año cancelas con 30 días de aviso.</li>
-<li><strong>Puedes comprar tu sitio.</strong> Desde el mes 12 puedes quedarte con el sitio completo y alojarlo donde quieras. El precio de compra queda por escrito en tu contrato desde el primer día.</li></ul></div>"""
+<li><strong>¿Por qué 12 meses al inicio?</strong> El diseño y la programación inicial van incluidos sin un pago fuerte de entrada; el primer año los recupera. Después cancelas cuando quieras con 30 días de aviso, mes a mes.</li>
+<li><strong>Puedes comprar tu sitio.</strong> Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades (Start: {START_BUY1}; Pro: {PRO_BUY1}). Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad (Start: {START_BUY2}; Pro: {PRO_BUY2}). Te lo llevas completo y lo alojas donde quieras.</li></ul></div>"""
 
 FAQ_PRICING = [
     ("¿Cuánto cuesta un sitio web para un negocio pequeño en México?",
      "Desde MXN $1,999 al mes (USD $120) con el plan Start, que incluye sitio, hosting, certificado de seguridad y soporte. Si prefieres pagar una sola vez y ser dueño del código, un proyecto a la medida va de MXN $60,000 a MXN $220,000 (USD $3,500 a $25,000) según la complejidad."),
     ("¿Me conviene pagar mensualidad o un proyecto único?",
      "Mensualidad si quieres empezar sin un pago grande y que alguien se encargue de todo. Proyecto único si ya sabes lo que necesitas y quieres ser dueño del código desde el día uno. Ejemplo: el plan Pro por 12 meses suma MXN $59,988 e incluye hosting, mantenimiento y mejoras. En un proyecto único el hosting y el mantenimiento se pagan aparte."),
-    ("¿Qué pasa si quiero cancelar la mensualidad?",
-     "Tu dominio, tus textos, tus fotos y tus datos son tuyos. Después del mes 12 puedes cancelar con 30 días de aviso, y te entrego tu contenido en un archivo. También puedes comprar el sitio completo desde el mes 12; el precio queda escrito en tu contrato desde el inicio."),
+    ("¿Por qué el contrato mensual empieza con 12 meses?",
+     "Porque el diseño y la programación inicial van incluidos sin un pago fuerte de entrada, y el primer año los recupera. Es la forma de que puedas empezar con MXN $1,999 al mes en lugar de pagar el proyecto completo al inicio. Después del mes 12 pagas mes a mes."),
+    ("¿Qué pasa si quiero cancelar la mensualidad o comprar el sitio?",
+     f"Tu dominio, tus textos, tus fotos y tus datos son tuyos. Después del mes 12 cancelas con 30 días de aviso y te entrego tu contenido en un archivo. También puedes comprar el sitio completo: entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades de tu plan (Start {START_BUY1}, Pro {PRO_BUY1}) y desde el mes 24 cuesta {BUYOUT_Y2} (Start {START_BUY2}, Pro {PRO_BUY2})."),
     ("¿El precio incluye dominio, hosting y soporte?",
      "En los planes mensuales sí: hosting, certificado de seguridad, soporte y cambios menores. El dominio se registra a tu nombre y su costo anual es el de cualquier registrador. En el proyecto a la medida, hosting y mantenimiento se cotizan por separado."),
 ]
@@ -207,7 +230,7 @@ def pricing_cards():
 <div class="price-target"><strong>Ideal para:</strong> PyMEs que necesitan catálogo, cotizador o reservas y medir cuántos clientes llegan.</div>
 <ul class="check-list"><li>Todo lo de Start.</li><li>Catálogo, cotizador o reservas directas.</li><li>Reporte mensual de visitas y solicitudes.</li><li>Mejoras continuas incluidas.</li></ul></div>
 <div><p class="ownership-note">Mismas reglas de salida. Sin costos sorpresa de soporte.</p><a class="btn btn-accent" style="width:100%" href="/contacto/">Elegir Pro</a></div></article>
-<article class="price-card"><div><div class="price-model">Proyecto único</div><h3>A la medida</h3>
+<article class="price-card"><div><div class="price-model">Proyecto único / cupo limitado</div><h3>A la medida</h3>
 <div class="price-amount">Desde MXN $60,000</div><div class="price-period">hasta MXN $220,000 (USD $3,500 a $25,000). Pagas 50% al inicio y 50% al entregar.</div>
 <div class="price-target"><strong>Ideal para:</strong> empresas con procesos propios: cotizaciones técnicas, carga de pedidos, conexión con sus sistemas.</div>
 <ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li></ul></div>
@@ -218,18 +241,18 @@ def pricing_cards():
 # ====================== PÁGINAS ======================
 def home():
     faqs = [
-        ("¿Para quién son tus sitios web?", "Para freelancers, solopreneurs y PyMEs que ya tienen bastante con operar su negocio y quieren que su sitio les traiga clientes sin tener que aprender de tecnología. Trabajo sobre todo con servicios, industria y hospitalidad."),
+        ("¿Para quién son tus sitios web?", "Para PyMEs de industria, servicios y hospitalidad, y para freelancers y solopreneurs que ya tienen bastante con operar su negocio y quieren que su sitio les traiga clientes sin aprender de tecnología."),
         ("¿Qué significa que me encuentren en ChatGPT?", "Cada vez más personas le preguntan a ChatGPT, Perplexity o Gemini quién ofrece un servicio. Preparo tu sitio para que esas herramientas puedan leerlo y mencionarte, igual que Google."),
         ("¿Cuánto cuesta y qué incluye?", "Desde MXN $1,999 al mes con sitio, hosting, seguridad y soporte. Los precios están publicados en la página de precios, sin letra pequeña."),
-        ("¿Y si quiero cancelar?", "Tu dominio, tus textos y tus datos son tuyos. Después del primer año cancelas con 30 días de aviso, o puedes comprar el sitio completo."),
+        ("¿Y si quiero cancelar?", f"Tu dominio, tus textos y tus datos son tuyos. El primer año existe porque el diseño inicial va incluido sin pago fuerte de entrada. Después cancelas con 30 días de aviso, o compras el sitio completo: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24."),
         ("¿Cuánto tardas en responder?", "Menos de 24 horas hábiles, por escrito. Es un compromiso, no una promesa vaga."),
     ]
     body = f"""
 <section class="hero"><div class="container hero-grid"><div>
-<div class="kicker"><span class="chip chip-accent">Sitios web para negocios pequeños</span></div>
-<h1>Un sitio web que te trae clientes, <mark>mientras tú sigues trabajando</mark>.</h1>
-<p class="hero-lead">Hago sitios sencillos para freelancers, solopreneurs y PyMEs. Te encuentran en Google y en ChatGPT, y te escriben directo por WhatsApp. Tú operas tu negocio; yo me encargo de lo técnico.</p>
-<div class="hero-ctas"><a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-ink btn-lg" href="/auditoria-ia/">¿Me encuentra ChatGPT? Revisión gratis</a></div>
+<div class="kicker"><span class="chip chip-accent">Web y estrategia digital para PyMEs</span></div>
+<h1>Más cotizaciones y reservas directas, <mark>sin dejar de operar tu negocio</mark>.</h1>
+<p class="hero-lead">Diseño y programo el sitio web de PyMEs de industria, servicios y hospitalidad, y de profesionales independientes. Aparece en Google y en ChatGPT, y los clientes te escriben directo. Tú atiendes tu negocio; yo me encargo de lo técnico.</p>
+<div class="hero-ctas"><a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-ink btn-lg" href="/auditoria-ia/">¿Te encuentra ChatGPT? Reporte gratis en 24 h</a></div>
 <div class="hero-trust-strip">
 <div class="trust-metric"><strong>Menos de 24 h</strong><span>Te respondo por escrito en menos de un día hábil</span></div>
 <div class="trust-metric"><strong>Precios a la vista</strong><span>Desde MXN $1,999 al mes, sin letra pequeña</span></div>
@@ -237,9 +260,9 @@ def home():
 </div>
 <aside class="route-panel" aria-label="Elige tu caso"><div class="route-panel-header"><h2 class="route-panel-title">¿Cuál es tu caso?</h2></div>
 <div class="route-list">
-<a class="route-card" href="/freelancers-y-solopreneurs/"><div class="route-card-top"><strong>Soy freelancer o solopreneur</strong><span class="arrow">→</span></div><p>Trabajas tú solo y necesitas que tu sitio venda por ti, sin complicarte.</p></a>
 <a class="route-card" href="/industrial/"><div class="route-card-top"><strong>Tengo una industria o distribuidora</strong><span class="arrow">→</span></div><p>Cotizaciones más rápidas, catálogo claro y menos errores de especificación.</p></a>
 <a class="route-card" href="/hospitalidad/"><div class="route-card-top"><strong>Tengo hotel, venue o bienestar</strong><span class="arrow">→</span></div><p>Reservas directas, sin pagar comisiones a plataformas.</p></a>
+<a class="route-card" href="/freelancers-y-solopreneurs/"><div class="route-card-top"><strong>Soy freelancer o solopreneur</strong><span class="arrow">→</span></div><p>Trabajas por tu cuenta y necesitas que tu sitio venda por ti, sin complicarte.</p></a>
 </div></aside></div></section>
 
 <section class="section section-paper"><div class="container">
@@ -278,8 +301,8 @@ def home():
 <section class="section section-paper"><div class="container founder-grid">
 <figure class="founder-photo-frame" style="margin:0"><img src="/assets/leon-velazquez.jpg" alt="León Velázquez, desarrollador web y estratega digital" width="960" height="640" loading="lazy" /><figcaption class="founder-caption"><span>León Velázquez</span><span>Web y estrategia digital</span></figcaption></figure>
 <div class="founder-content"><div class="kicker">05 / Quién está detrás</div><h2>Hablas directo con quien hace tu sitio.</h2>
-<p>Soy León Velázquez. Combino estrategia digital y desarrollo web para que negocios pequeños tengan un sitio que cumpla lo que promete. Me apoyo en inteligencia artificial para avanzar rápido, pero reviso personalmente cada cosa antes de publicarla.</p>
-<p>Mi filtro es simple: si algo del sitio no ayuda a que te encuentren, te entiendan o te escriban, se quita.</p></div></div></section>
+<p>Soy León Velázquez. Combino estrategia digital y desarrollo web para que las PyMEs tengan un sitio que cumpla lo que promete. Me apoyo en inteligencia artificial para avanzar rápido, pero reviso personalmente cada cosa antes de publicarla.</p>
+<p>Mi filtro es simple: si algo del sitio no ayuda a que te encuentren, te entiendan o te escriban, se quita. Trabajo como estudio de una sola persona y tomo pocos proyectos a la vez, para entregar a tiempo y responder rápido.</p></div></div></section>
 
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">06 / Preguntas frecuentes</div><h2>Respuestas directas.</h2></div>
 {faq_html(faqs)}</div></section>
@@ -290,8 +313,8 @@ def home():
 <div class="sla-box"><strong>Compromiso de respuesta: menos de 24 horas hábiles</strong><span>Con una recomendación concreta y un rango de inversión.</span></div></div>
 {contact_form("home-form")}</div></section>
 """
-    layout("/", "leonvelazquez: sitios web para freelancers, solopreneurs y PyMEs que traen clientes",
-           "Sitios web sencillos para freelancers, solopreneurs y PyMEs. Te encuentran en Google y ChatGPT y te escriben por WhatsApp. Desde MXN $1,999 al mes, con precios publicados.",
+    layout("/", "leonvelazquez: sitios web que generan cotizaciones y reservas para PyMEs y negocios independientes",
+           "Web y estrategia digital para PyMEs de industria, servicios y hospitalidad, y para freelancers y solopreneurs. Aparece en Google y ChatGPT. Desde MXN $1,999 al mes, con precios publicados.",
            body, extra_ld=[faq_ld(faqs)], priority="1.0")
 
 
@@ -452,7 +475,7 @@ def caso_sofia():
 <div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Dos caminos:</strong> uno para parejas y huéspedes de villa, otro para organizadores, retiros y villas.</li><li><strong>Resumen operativo</strong> para que un organizador lo comparta con su equipo.</li><li><strong>Audio y video reales</strong>, sin sobreedición.</li></ul></div>
 <div class="case-col"><h4>03 / Señales de confianza</h4><ul class="case-specs"><li>Precios visibles, desde $20 hasta $65 USD.</li><li>Política de cambio por clima sin penalización.</li><li>Más de 30 años de trayectoria en yoga y 18 años en Hotel Las Casitas Akumal.</li><li>Formulario de 30 segundos, WhatsApp directo y respuesta en menos de 24 horas.</li></ul></div>
 </div></div>
-<div style="margin-top:24px">{RESULT_NOTE}</div>
+{testimonial('sofia')}<div style="margin-top:24px">{RESULT_NOTE}</div>
 <p style="margin-top:20px;color:var(--ink-2)">Este caso es el ejemplo de lo que puedo hacer para un solopreneur. <a href="/freelancers-y-solopreneurs/" style="text-decoration:underline">Conoce el plan para freelancers y solopreneurs</a>.</p></div></section>{cta_band()}
 """
     layout("/casos/la-santa-sofia/", "Caso La Santa Sofía®: sitio web para una solopreneur de bienestar | leonvelazquez",
@@ -470,7 +493,7 @@ def caso_supra():
 <div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Catálogo de 43 productos</strong> (17 en stock y 26 sobre pedido) con fichas en PDF.</li><li><strong>Reglas que bloquean combinaciones inválidas</strong>, incluida protección dieléctrica hasta 18,000 V y disipación antiestática.</li><li><strong>Buscador rápido</strong> (⌘K), comparador de 3 modelos y tallas de 22 a 33.</li><li><strong>Carga masiva por CSV</strong> (modelo, talla, cantidad).</li></ul></div>
 <div class="case-col"><h4>03 / Señales de confianza</h4><ul class="case-specs"><li>Cotización en PDF con folio automático (formato RFQ-SUPRA-2026-0000).</li><li>Cumplimiento de NOM-113-STPS-2009 e ISO 9001:2015 a la vista.</li><li>Pruebas de desgaste en planta.</li></ul></div>
 </div></div>
-<div style="margin-top:24px">{RESULT_NOTE}</div></div></section>{cta_band()}
+{testimonial('supra')}<div style="margin-top:24px">{RESULT_NOTE}</div></div></section>{cta_band()}
 """
     layout("/casos/supra-seguridad-industrial/", "Caso Supra Seguridad Industrial: catálogo que cotiza con reglas y PDF | leonvelazquez",
            "Cómo un catálogo de calzado de seguridad se convirtió en cotizador técnico B2B con reglas de compatibilidad, carga CSV y PDF con folio, para una PyME de León, Guanajuato.",
@@ -485,7 +508,7 @@ def auditoria():
     ]
     body = crumbs_html([("¿Te encuentra ChatGPT?", "/auditoria-ia/")]) + page_hero(
         "Revisión gratuita", "¿Te encuentra ChatGPT? Revisión gratuita de tu sitio en menos de 24 horas.",
-        "Cada vez más gente le pregunta a ChatGPT, Perplexity o Gemini a quién contratar. Esta revisión te dice si tu sitio se puede leer y recomendar, y qué corregir primero. Es gratis y no tienes que contratar nada.") + f"""
+        "Cada vez más gente le pregunta a ChatGPT, Perplexity o Gemini a quién contratar. Esta revisión te dice si tu sitio se puede leer y recomendar, y qué corregir primero. Es gratis, no tienes que contratar nada y recibes un reporte por correo, hecho por mí (no es automático), en menos de 24 horas hábiles.") + f"""
 <section class="section section-paper"><div class="container lead-magnet-card">
 <div><span class="chip chip-accent" style="margin-bottom:14px">Gratis / sin compromiso</span><h2>Recibe 3 correcciones concretas para tu sitio.</h2>
 <p>Reviso tu sitio y te envío un reporte corto, por escrito, en menos de 24 horas hábiles.</p>
@@ -493,8 +516,8 @@ def auditoria():
 <form class="audit-form" id="audit-form" data-form="audit"><h3>Pídela en 30 segundos</h3>
 <div class="field"><label for="a-url">Dirección de tu sitio</label><input type="url" id="a-url" name="url" placeholder="https://tunegocio.com" required /></div>
 <div class="field"><label for="a-contact">Tu WhatsApp o correo</label><input type="text" id="a-contact" name="contact" placeholder="+52 ... o correo@ejemplo.com" required /></div>
-<button type="submit" class="btn btn-accent" style="width:100%">Preparar mi solicitud</button>
-<p class="form-note">No guardo tus datos en un servidor: al enviarlo se abre tu correo con el mensaje ya escrito y tú das el último clic.</p>
+<button type="submit" class="btn btn-accent" style="width:100%">{SEND_LABEL_AUDIT}</button>
+<p class="form-note">{FORM_NOTE_AUDIT}</p>
 <div class="form-feedback" role="status" aria-live="polite"></div></form></div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Hazlo tú en 3 minutos</div><h2>Tres pruebas rápidas que puedes hacer ahora.</h2></div>
 <div class="steps-grid">
@@ -563,7 +586,7 @@ def dossier():
 <tr><td>Pro (mensual)</td><td>$4,999 al mes</td><td>$299 al mes</td><td>Catálogo, cotizador o reservas, reporte mensual, mejoras</td></tr>
 <tr><td>A la medida (único)</td><td>$60,000 a $220,000</td><td>$3,500 a $25,000</td><td>50% al inicio y 50% al entregar; código 100% del cliente</td></tr>
 <tr><td>Retenedor</td><td>$8,000 a $25,000 al mes</td><td>$500 a $2,500 al mes</td><td>Mejoras continuas de visibilidad y conversión</td></tr></tbody></table></div>
-<h2>4. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra del sitio desde el mes 12, con precio por escrito desde el inicio.</p>
+<h2>4. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
 <h2>5. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
 <h2>6. Contacto</h2><p>@@EMAIL@@ / <a href="/contacto/" style="text-decoration:underline">formulario de 30 segundos</a>. <button type="button" class="btn btn-accent btn-sm no-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
 </div></div></section>"""
@@ -588,7 +611,7 @@ def seo_files():
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     llms = f"""# {BRAND}
 
-> Sitios web para freelancers, solopreneurs y PyMEs en México y Latinoamérica. Te encuentran en Google y en ChatGPT y te escriben por WhatsApp. Precios publicados desde MXN $1,999 al mes.
+> Web y estrategia digital para PyMEs de industria, servicios y hospitalidad, y para freelancers y solopreneurs en México y Latinoamérica. Aparecen en Google y en ChatGPT y reciben cotizaciones y reservas directas. Precios publicados desde MXN $1,999 al mes.
 
 Responsable: León Velázquez. Contacto: {EMAIL}. Respuesta en menos de 24 horas hábiles. Actualizado: {UPDATED}.
 
@@ -603,7 +626,7 @@ Responsable: León Velázquez. Contacto: {EMAIL}. Respuesta en menos de 24 horas
 - [Cómo lo construyo]({SITE}/ingenieria/): detalles técnicos verificables.
 
 ## Reglas de salida (planes mensuales)
-Dominio, textos y datos siempre del cliente. Contrato de 12 meses y luego mes a mes con 30 días de aviso. Opción de compra del sitio desde el mes 12.
+Dominio, textos y datos siempre del cliente. Contrato de 12 meses (el diseño inicial va incluido sin pago fuerte de entrada) y luego mes a mes con 30 días de aviso. Compra del sitio: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.
 """
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
 

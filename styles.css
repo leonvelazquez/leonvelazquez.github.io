@@ -1615,3 +1615,7 @@ mark, .hl {
   .topbar, .site-header, .site-footer, .breadcrumbs, .modal-backdrop, .no-print, .section-ink { display: none !important; }
   .dossier-sheet { border: 0; box-shadow: none; padding: 0; }
 }
+
+.testimonial { margin: 24px 0 0; padding: 18px 22px; border: var(--border-w) solid var(--border); border-left: 6px solid var(--accent); background: var(--surface-card); }
+.testimonial p { margin: 0 0 8px; font-family: var(--font-display); font-size: 20px; line-height: 1.35; }
+.testimonial cite { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; font-style: normal; color: var(--ink-3); }

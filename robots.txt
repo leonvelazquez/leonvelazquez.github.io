@@ -1,0 +1,35 @@
+# LV Digital — Ingeniería Web & Estrategia Digital
+# Puerta 1 del AEO (Answer Engine Optimization): Acceso explícito a rastreadores de búsqueda e IA.
+
+User-agent: *
+Allow: /
+
+# Motores de respuesta de Inteligencia Artificial (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+Sitemap: https://leonvelazquez.github.io/sitemap.xml

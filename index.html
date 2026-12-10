@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>leonvelazquez : Ingeniería Web y Estrategia Digital para PyMEs (AEO / B2B / WaaS)</title>
+  <meta name="description" content="Convertimos sitios de PyMEs en motores de ventas orgánicas, cotización B2B automatizada y reservas directas. Arquitectura estática optimizada para ChatGPT Search, Perplexity y Google Gemini (AEO), con ingeniería Human-in-the-Loop." />
+  <meta name="author" content="León Velázquez" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://leonvelazquez.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leonvelazquez.github.io/" />
+  <meta property="og:title" content="leonvelazquez : Ingeniería Web y Estrategia Digital para PyMEs" />
+  <meta property="og:description" content="Menos ruido, más señal. Plataformas web de ventas orgánicas, cotizadores B2B y reservas directas optimizadas para buscadores e IA (AEO)." />
+  <meta property="og:image" content="https://leonvelazquez.github.io/assets/leon-velazquez.jpg" />
+  <meta property="og:locale" content="es_MX" />
+
+  <!-- Sistema de Diseño LV v16 -->
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Puerta 3 del AEO: Marcado semántico JSON-LD Schema.org completo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://leonvelazquez.github.io/#organization",
+        "name": "LV Digital (leonvelazquez)",
+        "alternateName": "LV Digital : Ingeniería Web y Estrategia Digital",
+        "url": "https://leonvelazquez.github.io/",
+        "logo": "https://leonvelazquez.github.io/favicon.svg",
+        "slogan": "Menos ruido, más señal.",
+        "email": "leonvelazquez@gmail.com",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://leonvelazquez.github.io/#founder",
+          "name": "León Velázquez",
+          "jobTitle": "Ingeniero Web y Estratega Digital",
+          "image": "https://leonvelazquez.github.io/assets/leon-velazquez.jpg",
+          "url": "https://leonvelazquez.github.io/"
+        },
+        "areaServed": ["Mexico", "Latin America", "United States", "Canada"],
+        "knowsAbout": [
+          "Answer Engine Optimization (AEO)",
+          "SEO Técnico",
+          "Desarrollo Web B2B Industrial",
+          "Website-as-a-Service (WaaS)",
+          "Reservas Directas para Hospitalidad Luxury",
+          "Ingeniería Human-in-the-Loop (HITL)"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://leonvelazquez.github.io/#localbusiness",
+        "name": "LV Digital : Ingeniería Web y Estrategia Digital",
+        "url": "https://leonvelazquez.github.io/",
+        "image": "https://leonvelazquez.github.io/assets/leon-velazquez.jpg",
+        "email": "leonvelazquez@gmail.com",
+        "priceRange": "MXN $1,999/mes - MXN $220,000",
+        "areaServed": ["León", "Querétaro", "Monterrey", "Tijuana", "Riviera Maya", "Ciudad de México", "United States"],
+        "serviceType": ["Web Development", "Digital Strategy", "AEO", "Technical SEO", "B2B E-Commerce"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://leonvelazquez.github.io/#website",
+        "url": "https://leonvelazquez.github.io/",
+        "name": "leonvelazquez : LV Digital",
+        "inLanguage": ["es-MX", "en-US"],
+        "publisher": { "@id": "https://leonvelazquez.github.io/#organization" }
+      },
+      {
+        "@type": "Product",
+        "name": "PyME Start (WaaS)",
+        "description": "Suscripción mensual todo incluido para microempresas y negocios locales: sitio responsivo hasta 5 secciones, hosting gestionado, SSL, soporte menor, SEO local y AEO básico.",
+        "brand": { "@id": "https://leonvelazquez.github.io/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "1999",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://leonvelazquez.github.io/#precios"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "PyME Pro / B2B (WaaS)",
+        "description": "Plataforma web comercial bajo suscripción mensual con catálogo interactivo, cotizadores, tableros de reserva, marcado JSON-LD completo y monitoreo mensual de conversión.",
+        "brand": { "@id": "https://leonvelazquez.github.io/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "4999",
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "url": "https://leonvelazquez.github.io/#precios"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Enterprise / A Medida (Proyecto Fijo)",
+        "description": "Desarrollo a medida por hitos (50% anticipo / 50% entrega) con integraciones ERP/CRM, motores de reglas B2B, infraestructura dedicada y propiedad 100% del código fuente.",
+        "brand": { "@id": "https://leonvelazquez.github.io/#organization" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "60000",
+          "highPrice": "220000",
+          "priceCurrency": "MXN",
+          "url": "https://leonvelazquez.github.io/#precios"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es el Answer Engine Optimization (AEO) y por qué importa para una PyME?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El AEO es la ingeniería técnica y editorial necesaria para que motores de respuesta con IA como ChatGPT Search, Perplexity y Google Gemini lean, comprendan y citen tu negocio como recomendación autorizada. Se logra abriendo robots.txt a rastreadores de IA, entregando HTML estático o SSR completo, estructurando respuestas directas con JSON-LD Schema.org y respaldando señales E-E-A-T verificables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la diferencia de propiedad entre el modelo WaaS y un Proyecto a Precio Fijo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En el modelo Website-as-a-Service (WaaS, contratos de 12 a 24 meses), el pago mensual incluye diseño, hosting gestionado, SSL, mantenimiento y actualizaciones, manteniendo LV Digital la propiedad de la infraestructura base bajo licencia de uso. En un Proyecto a Precio Fijo (50% anticipo / 50% entrega), el cliente obtiene la propiedad absoluta del 100% del código desde el lanzamiento, y el hosting o mantenimiento se cotizan por separado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿En cuánto tiempo responden una solicitud comercial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Garantizamos un Acuerdo de Nivel de Servicio (SLA) de respuesta menor a 24 horas hábiles tanto en solicitudes enviadas por el formulario breve de 30 segundos como por contacto directo en WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo aseguran la calidad técnica si utilizan inteligencia artificial en el desarrollo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Operamos bajo un flujo Human-in-the-Loop (HITL): aceleramos la base técnica con modelos asistidos, pero cada línea de lógica de negocio, seguridad, accesibilidad, rendimiento y marcado semántico es auditada y refactorizada por ingeniería senior antes de publicarse."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Top Bar: SLA explícito y estado AEO -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-live">
+        <span class="live-tag" data-i18n="topbar_live">EN VIVO</span>
+        <span data-i18n="topbar_sla">SLA DE RESPUESTA COMERCIAL &lt; 24 HORAS HÁBILES</span>
+      </div>
+      <div class="topbar-meta">
+        <span>MÉXICO / LATAM / NEARSHORE</span>
+        <strong>AEO + HITL VERIFICADO</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="leonvelazquez, inicio">
+        <span class="brand-wordmark">leonvelazquez</span>
+        <span class="brand-slogan" data-i18n="slogan">Menos ruido, más señal.</span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Navegación principal">
+        <a href="#verticales" data-i18n="nav_verticals">Verticales</a>
+        <a href="#casos" data-i18n="nav_cases">Casos</a>
+        <a href="#aeo" data-i18n="nav_aeo">Ingeniería AEO</a>
+        <a href="#precios" data-i18n="nav_pricing">Precios</a>
+        <a href="#auditoria-ia" data-i18n="nav_audit">Auditoría IA</a>
+        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-btn" id="open-cmd" aria-label="Abrir buscador rápido">
+          <span class="cmd-label" data-i18n="cmd_label">Buscar</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Idioma y moneda">
+          <button type="button" id="lang-es" class="active" aria-pressed="true">ES</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema día o noche">NOCHE</button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <span aria-hidden="true">///</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO: Primera impresión comercial en fracciones de segundo + rutas segmentadas -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="chip chip-accent" data-i18n="hero_chip">INGENIERÍA WEB + ESTRATEGIA DIGITAL</span>
+            <span class="kicker-slash">/</span>
+            <span data-i18n="hero_kicker">PYMES Y VENTAS ORGÁNICAS</span>
+          </div>
+
+          <h1 data-i18n-html="hero_title">Sitios web diseñados como <mark>motores de ventas orgánicas</mark>, no como folletos estáticos.</h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Construimos plataformas de cotización B2B, reservas directas y suscripción WaaS para PyMEs en México y Norteamérica. Código estático de alta velocidad optimizado para ser citado por ChatGPT Search, Perplexity y Google Gemini (AEO), supervisado por ingeniería senior Human-in-the-Loop.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contacto" class="btn btn-accent btn-lg" data-i18n="hero_cta_primary">Cotizar en 30 segundos</a>
+            <a href="#auditoria-ia" class="btn btn-ink btn-lg" data-i18n="hero_cta_secondary">Auditoría AEO gratuita</a>
+            <button type="button" class="btn btn-paper btn-lg" id="open-dossier-hero" data-i18n="hero_cta_dossier">Dossier B2B</button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="trust-metric">
+              <strong>&lt; 24 h</strong>
+              <span data-i18n="metric_sla">SLA comercial garantizado por escrito</span>
+            </div>
+            <div class="trust-metric">
+              <strong>4 PUERTAS</strong>
+              <span data-i18n="metric_aeo">Arquitectura AEO + JSON-LD nativo</span>
+            </div>
+            <div class="trust-metric">
+              <strong data-price-key="start_short">MXN $1,999/m</strong>
+              <span data-i18n="metric_waas">Modelo WaaS sin desembolso inicial alto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embudos segmentados desde el primer pliegue -->
+        <aside class="route-panel" aria-label="Rutas rápidas por perfil de negocio">
+          <div class="route-panel-header">
+            <h2 class="route-panel-title" data-i18n="routes_title">ELIGE TU RUTA DE CONVERSIÓN</h2>
+            <span class="chip chip-accent">3 EMBUDOS</span>
+          </div>
+
+          <div class="route-list">
+            <a href="#pack-industrial" class="route-card">
+              <div class="route-card-top">
+                <strong data-i18n="route_1_title">Industria, Manufactura y B2B</strong>
+                <span class="arrow">→</span>
+              </div>
+              <p data-i18n="route_1_desc">Catálogos técnicos, reglas de compatibilidad, carga CSV, folios RFQ en PDF y cumplimiento NOM / ISO.</p>
+            </a>
+
+            <a href="#pack-luxury" class="route-card">
+              <div class="route-card-top">
+                <strong data-i18n="route_2_title">Turismo, Venues y Servicios Luxury</strong>
+                <span class="arrow">→</span>
+              </div>
+              <p data-i18n="route_2_desc">Reservas directas sin comisiones de OTAs, embudos B2C/B2B, precios transparentes y WhatsApp inmediato.</p>
+            </a>
+
+            <a href="#precios" class="route-card">
+              <div class="route-card-top">
+                <strong data-i18n="route_3_title">PyME en Crecimiento (Suscripción WaaS)</strong>
+                <span class="arrow">→</span>
+              </div>
+              <p data-i18n="route_3_desc">Pasa de redes sociales a plataforma propia en OpEx mensual con hosting, SSL, SEO local y AEO incluidos.</p>
+            </a>
+          </div>
+
+          <div class="route-footer">
+            <span data-i18n="routes_footer_label">¿EVALÚAS PARA COMPRAS O DIRECCIÓN?</span>
+            <button type="button" id="open-dossier-panel" data-i18n="routes_footer_btn">VER DOSSIER</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 / VERTICALES: Hiperespecialización frente a oferta genérica -->
+    <section class="section section-paper" id="verticales">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">01 <span class="kicker-slash">/</span> <span data-i18n="sec1_kicker">HIPERESPECIALIZACIÓN VERTICAL</span></div>
+          <h2 data-i18n="sec1_title">Dos verticales replicables diseñadas para retorno de inversión auditable.</h2>
+          <p data-i18n="sec1_desc">No vendemos páginas genéricas para cualquier industria. Empaquetamos lógica de negocio comprobada en producción para dos sectores donde la fricción operativa cuesta ventas cada semana.</p>
+        </div>
+
+        <div class="packs-grid">
+          <!-- Pack 1: Industrial Commerce Pack -->
+          <article class="pack-card" id="pack-industrial">
+            <div>
+              <span class="chip chip-accent">B2B / MANUFACTURA Y MAYOREO</span>
+              <h3>Industrial Commerce Pack</h3>
+              <p class="pack-desc" data-i18n="pack1_desc">
+                Diseñado para fabricantes y distribuidores de equipo de protección personal (EPP), maquinaria, autopartes y suministros industriales que necesitan cotizar rápido y aprobar auditorías EHS.
+              </p>
+              <ul class="check-list">
+                <li data-i18n="pack1_li1">Catálogo técnico con buscador rápido ⌘K y comparador simultáneo de hasta 3 modelos.</li>
+                <li data-i18n="pack1_li2">Motor de reglas de compatibilidad que bloquea configuraciones inválidas antes de cotizar.</li>
+                <li data-i18n="pack1_li3">Carga masiva vía CSV, persistencia de pedidos y generador automático de folios RFQ en PDF.</li>
+                <li data-i18n="pack1_li4">Cumplimiento normativo visible (NOM, ISO, dictámenes) y flujo para solicitar pruebas en planta.</li>
+              </ul>
+              <div class="pack-proof">
+                <strong>Validado en producción:</strong> Supra Seguridad Industrial S.A. de C.V. (León, Guanajuato).
+              </div>
+            </div>
+            <div class="pack-actions">
+              <a href="#contacto" class="btn btn-accent btn-sm" data-select-vertical="Industrial Commerce Pack" data-i18n="pack_cta_quote">Cotizar este pack</a>
+              <a href="#caso-supra" class="btn btn-paper btn-sm" data-i18n="pack_cta_case">Ver auditoría del caso</a>
+            </div>
+          </article>
+
+          <!-- Pack 2: Luxury Direct-Booking Pack -->
+          <article class="pack-card" id="pack-luxury">
+            <div>
+              <span class="chip chip-ink">B2C + B2B / HOSPITALIDAD Y BIENESTAR</span>
+              <h3>Luxury Direct-Booking Pack</h3>
+              <p class="pack-desc" data-i18n="pack2_desc">
+                Diseñado para hoteles boutique, venues, retiros, centros ceremoniales y clínicas de bienestar que buscan captar reservas directas y contratos B2B con event planners sin depender de intermediarios.
+              </p>
+              <ul class="check-list">
+                <li data-i18n="pack2_li1">Separación explícita de rutas desde el primer clic: huéspedes B2C frente a planners y agencias B2B.</li>
+                <li data-i18n="pack2_li2">Dossier Operativo B2B interactivo y descargable en PDF para acelerar aprobaciones corporativas.</li>
+                <li data-i18n="pack2_li3">Tarifas transparentes, políticas sin letra pequeña y multimedia real sin filtros que genera confianza inmediata.</li>
+                <li data-i18n="pack2_li4">Formulario de consulta en 30 segundos, enrutamiento directo a WhatsApp y promesa SLA menor a 24 h.</li>
+              </ul>
+              <div class="pack-proof">
+                <strong>Validado en producción:</strong> La Santa Sofía® (Riviera Maya: Akumal, Tulum, Puerto Aventuras).
+              </div>
+            </div>
+            <div class="pack-actions">
+              <a href="#contacto" class="btn btn-accent btn-sm" data-select-vertical="Luxury Direct-Booking Pack" data-i18n="pack_cta_quote">Cotizar este pack</a>
+              <a href="#caso-santasofia" class="btn btn-paper btn-sm" data-i18n="pack_cta_case">Ver auditoría del caso</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / CASOS DE ESTUDIO: Auditoría de negocio y conversión (no galería vacía) -->
+    <section class="section section-subtle" id="casos">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">02 <span class="kicker-slash">/</span> <span data-i18n="sec2_kicker">PRUEBA OPERATIVA EN PRODUCCIÓN</span></div>
+          <h2 data-i18n="sec2_title">Casos de estudio auditados por lógica de negocio y conversión.</h2>
+          <p data-i18n="sec2_desc">Cada proyecto documenta el cuello de botella operativo del cliente, la arquitectura implementada en código y las señales verificables que convierten visitas orgánicas en ventas.</p>
+        </div>
+
+        <div class="case-grid">
+          <!-- Caso 1: Supra Seguridad Industrial -->
+          <article class="case-card" id="caso-supra">
+            <div class="case-top">
+              <div>
+                <div class="case-meta">
+                  <span class="chip chip-accent">B2B INDUSTRIAL</span>
+                  <span class="chip">LEÓN, GUANAJUATO</span>
+                  <span class="chip">NOM-113-STPS-2009 / ISO 9001:2015</span>
+                </div>
+                <h3>Supra Seguridad Industrial S.A. de C.V.</h3>
+                <p>De catálogo estático de calzado industrial (marcas Workmastin y Borsoni) a plataforma de ingeniería de ventas y cotización técnica B2B para gerentes EHS y compras corporativas.</p>
+              </div>
+              <a href="https://leonvelazquez.github.io/supra-seguridad-industrial/" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">Visitar sitio en vivo →</a>
+            </div>
+
+            <div class="case-body">
+              <div class="case-col">
+                <h4>01 / Problema operativo</h4>
+                <p>Cotizar calzado de seguridad industrial con requerimientos técnicos estrictos (dieléctrico, antiestático ESD, casco, suela y corridas de tallas) por correo o teléfono generaba errores de especificación y ciclos de compra lentos.</p>
+              </div>
+              <div class="case-col">
+                <h4>02 / Lógica de negocio en código</h4>
+                <ul class="case-specs">
+                  <li><strong>Catálogo estructurado:</strong> 43 productos (17 en stock inmediato y 26 sobre pedido) con fichas técnicas PDF.</li>
+                  <li><strong>Motor de reglas:</strong> bloquea combinaciones inválidas de casco, suela y protección (dieléctrica hasta 18,000 V y ESD).</li>
+                  <li><strong>Velocidad B2B:</strong> buscador ⌘K, comparador simultáneo de 3 modelos, matriz de tallas (22 a 33), carga masiva CSV (<code>MODELO, TALLA, CANTIDAD</code>) y persistencia <code>.json</code>.</li>
+                </ul>
+              </div>
+              <div class="case-col">
+                <h4>03 / Conversión y señales E-E-A-T</h4>
+                <ul class="case-specs">
+                  <li><strong>Generador RFQ PDF:</strong> emite folios automáticos estructurados (<code>RFQ-SUPRA-2026-0000</code>).</li>
+                  <li><strong>Reducción de incertidumbre:</strong> cumplimiento NOM-113-STPS-2009 (dictámenes NYCE/EMA), ISO 9001:2015 y flujo de pruebas de desgaste en planta.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="case-metrics-bar">
+              <div class="case-metric">
+                <strong>43 SKUs</strong>
+                <span>17 stock / 26 sobre pedido</span>
+              </div>
+              <div class="case-metric">
+                <strong>18,000 V + ESD</strong>
+                <span>Validación automática por reglas</span>
+              </div>
+              <div class="case-metric">
+                <strong>⌘K + 3-WAY</strong>
+                <span>Buscador y comparador técnico</span>
+              </div>
+              <div class="case-metric">
+                <strong>CSV → RFQ PDF</strong>
+                <span>Cotización masiva sin fricción</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Caso 2: La Santa Sofía® -->
+          <article class="case-card" id="caso-santasofia">
+            <div class="case-top">
+              <div>
+                <div class="case-meta">
+                  <span class="chip chip-ink">B2C + B2B LUXURY</span>
+                  <span class="chip">RIVIERA MAYA (AKUMAL / TULUM)</span>
+                  <span class="chip">+30 AÑOS DE TRAYECTORIA</span>
+                </div>
+                <h3>La Santa Sofía®</h3>
+                <p>Plataforma de ceremonias sagradas y bienestar privado en el corredor Cancún a Tulum, diseñada para capturar reservas directas de parejas y contratos B2B con event planners y villas de lujo.</p>
+              </div>
+              <a href="https://lasantasofia.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm">Visitar sitio en vivo →</a>
+            </div>
+
+            <div class="case-body">
+              <div class="case-col">
+                <h4>01 / Problema operativo</h4>
+                <p>Mezclar en un mismo recorrido a turistas que buscan una sesión privada en villa con organizadores de bodas o retiros B2B diluía la conversión y generaba preguntas repetitivas antes de reservar.</p>
+              </div>
+              <div class="case-col">
+                <h4>02 / Lógica de negocio en código</h4>
+                <ul class="case-specs">
+                  <li><strong>Rutas segmentadas:</strong> separación explícita entre <em>Couples &amp; Villa Guests</em> (B2C) y <em>Planners, Retreats &amp; Villas</em> (B2B).</li>
+                  <li><strong>Dossier Operativo B2B:</strong> modal interactivo con logística y especificaciones para organizadores de eventos.</li>
+                  <li><strong>Autenticidad verificable:</strong> reproductores con audio y video reales sin editar.</li>
+                </ul>
+              </div>
+              <div class="case-col">
+                <h4>03 / Conversión y señales E-E-A-T</h4>
+                <ul class="case-specs">
+                  <li><strong>Cero fricción:</strong> precios transparentes ($20 a $65 USD) y política de flexibilización por clima sin penalización.</li>
+                  <li><strong>Captura en 30 s:</strong> formulario breve, enlace directo a WhatsApp, SLA &lt; 24 h y respaldo de 18 años en Hotel Las Casitas Akumal.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="case-metrics-bar">
+              <div class="case-metric">
+                <strong>B2C / B2B</strong>
+                <span>Embudos separados por intención</span>
+              </div>
+              <div class="case-metric">
+                <strong>30 SEGUNDOS</strong>
+                <span>Formulario + WhatsApp directo</span>
+              </div>
+              <div class="case-metric">
+                <strong>$20 a $65 USD</strong>
+                <span>Tarifas visibles sin fricción</span>
+              </div>
+              <div class="case-metric">
+                <strong>SLA &lt; 24 H</strong>
+                <span>Compromiso explícito de respuesta</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / INGENIERÍA AEO Y HITL -->
+    <section class="section section-ink" id="aeo">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">03 <span class="kicker-slash">/</span> <span data-i18n="sec3_kicker">INGENIERÍA PARA MOTORES DE RESPUESTA</span></div>
+          <h2 data-i18n="sec3_title">Las 4 Puertas del AEO: código hecho para ser citado por la IA.</h2>
+          <p data-i18n="sec3_desc">Los compradores B2B y PyMEs ya consultan ChatGPT Search, Perplexity y Google Gemini antes de pedir cotización. Si tu sitio depende de JavaScript pesado o bloquea rastreadores de IA, tu empresa no existe en esa respuesta.</p>
+        </div>
+
+        <div class="gates-grid">
+          <article class="gate-card">
+            <span class="gate-num">PUERTA 01</span>
+            <h3>Acceso a rastreadores</h3>
+            <p>Configuramos <code>robots.txt</code> explícitamente abierto a <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>GPTBot</code>, <code>PerplexityBot</code> y <code>Google-Extended</code>, respaldado por <code>llms.txt</code>.</p>
+          </article>
+
+          <article class="gate-card">
+            <span class="gate-num">PUERTA 02</span>
+            <h3>Lecturabilidad renderizada</h3>
+            <p>Generación estática o SSR puro en edge (GitHub Pages, Cloudflare, Vercel). Todo tu catálogo, precios y FAQs viven en el HTML inicial sin bloqueo por CSR pesado.</p>
+          </article>
+
+          <article class="gate-card">
+            <span class="gate-num">PUERTA 03</span>
+            <h3>Estructura de extracción</h3>
+            <p>Respuestas directas en los primeros párrafos, tablas comparativas limpias y marcado semántico JSON-LD Schema.org (<code>Organization</code>, <code>LocalBusiness</code>, <code>Product</code>, <code>FAQPage</code>).</p>
+          </article>
+
+          <article class="gate-card">
+            <span class="gate-num">PUERTA 04</span>
+            <h3>Autoridad E-E-A-T</h3>
+            <p>Casos verificables en producción, autoría acreditada, políticas comerciales transparentes, SLA explícito y fechas visibles de actualización técnica.</p>
+          </article>
+        </div>
+
+        <div class="hitl-banner">
+          <div>
+            <span class="chip chip-accent" style="margin-bottom:10px;">MODELO HUMAN-IN-THE-LOOP (HITL)</span>
+            <h3>Velocidad asistida por IA, arquitectura auditada por ingeniería senior.</h3>
+            <p>El 45% de los equipos sufre al depurar código generado sin criterio. Usamos IA para acelerar el boilerplate, pero cada regla de negocio, seguridad, accesibilidad y rendimiento se refactoriza y valida manualmente antes de salir a producción.</p>
+          </div>
+          <div class="code-chip" aria-label="Verificación técnica activa en este sitio">
+            <div><span class="ok">PASS</span> robots.txt : OAI-SearchBot, GPTBot, ChatGPT-User</div>
+            <div><span class="ok">PASS</span> HTML estático : 100% contenido en respuesta inicial</div>
+            <div><span class="ok">PASS</span> JSON-LD : Organization + Product + FAQPage</div>
+            <div><span class="ok">PASS</span> llms.txt : manifiesto editorial activo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / DIRECCIÓN Y AUTORIDAD E-E-A-T (Foto real de León Velázquez) -->
+    <section class="section section-paper" id="autor">
+      <div class="container founder-grid">
+        <figure class="founder-photo-frame" style="margin:0;">
+          <img src="./assets/leon-velazquez.jpg" alt="León Velázquez, ingeniero web y estratega digital de LV Digital" width="960" height="640" loading="lazy" />
+          <figcaption class="founder-caption">
+            <span>LEÓN VELÁZQUEZ</span>
+            <span>FOUNDER / HITL</span>
+          </figcaption>
+        </figure>
+
+        <div class="founder-content">
+          <div class="kicker">04 <span class="kicker-slash">/</span> DIRECCIÓN TÉCNICA Y ESTRATEGIA</div>
+          <h2>Menos ruido, más señal: ingeniería web con criterio de negocio.</h2>
+          <p>
+            Soy León Velázquez. Combino estrategia digital, arquitectura de conversión y desarrollo web práctico para que pequeñas y medianas empresas operen con el rigor técnico de un corporativo sin inflar su estructura de sistemas.
+          </p>
+          <p>
+            Cada proyecto que entrego pasa por un filtro simple: si un elemento no reduce incertidumbre, no acelera la cotización o no mejora la visibilidad orgánica en buscadores e IA, se elimina.
+          </p>
+
+          <div class="founder-pillars">
+            <div class="pillar-box">
+              <strong>01 / Cero plantillas huecas</strong>
+              <span>Lógica real de catálogo, reglas de compatibilidad y embudos medibles.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>02 / Trato directo senior</strong>
+              <span>Hablas con quien diseña la estrategia y audita el código en producción.</span>
+            </div>
+            <div class="pillar-box">
+              <strong>03 / Transparencia total</strong>
+              <span>Precios publicados, reglas claras de propiedad y SLA menor a 24 h.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / PRECIOS TRANSPARENTES Y COMPARADOR -->
+    <section class="section section-subtle" id="precios">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">05 <span class="kicker-slash">/</span> <span data-i18n="sec5_kicker">MODELOS COMERCIALES TRANSPARENTES</span></div>
+          <h2 data-i18n="sec5_title">Precios claros: elige liquidez mensual (WaaS) o propiedad total a medida.</h2>
+          <p data-i18n="sec5_desc">Transforma un desembolso fuerte de capital (CapEx) en un gasto operativo predecible (OpEx) con Website-as-a-Service, o contrata un proyecto a precio fijo con entrega de código 100% tuyo.</p>
+        </div>
+
+        <div class="pricing-controls">
+          <div class="currency-switch" role="group" aria-label="Selector de moneda">
+            <button type="button" id="curr-mxn" class="active" aria-pressed="true">MXN · México / LATAM</button>
+            <button type="button" id="curr-usd" aria-pressed="false">USD · Internacional / Nearshore</button>
+          </div>
+          <button type="button" class="btn btn-paper btn-sm" id="open-dossier-pricing">Descargar matriz comercial (PDF)</button>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: PyME Start -->
+          <article class="price-card">
+            <div>
+              <div class="price-model">WaaS / SUSCRIPCIÓN MENSUAL (OPEX)</div>
+              <h3>PyME Start</h3>
+              <div class="price-amount" data-price-key="start">MXN $1,999</div>
+              <div class="price-period" data-i18n="per_month">por mes (contrato 12 a 24 meses)</div>
+              <div class="price-target"><strong>Ideal para:</strong> microempresas y negocios locales que migran de redes sociales a plataforma web propia.</div>
+              <ul class="check-list">
+                <li>Sitio estático responsivo de hasta 5 secciones.</li>
+                <li>Hosting gestionado de alta velocidad y certificado SSL.</li>
+                <li>SEO local, robots.txt abierto a IA y AEO básico.</li>
+                <li>Formulario breve de 30 s, WhatsApp directo y soporte menor.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="ownership-note"><strong>Propiedad:</strong> infraestructura base bajo licencia de uso durante la suscripción activa; hosting y mantenimiento incluidos.</p>
+              <a href="#contacto" class="btn btn-paper" style="width:100%;" data-select-plan="PyME Start (WaaS)">Elegir PyME Start</a>
+            </div>
+          </article>
+
+          <!-- Tier 2: PyME Pro / B2B -->
+          <article class="price-card featured">
+            <span class="popular-badge">MÁS SOLICITADO</span>
+            <div>
+              <div class="price-model">WaaS / SUSCRIPCIÓN MENSUAL (OPEX)</div>
+              <h3>PyME Pro / B2B</h3>
+              <div class="price-amount" data-price-key="pro">MXN $4,999</div>
+              <div class="price-period" data-i18n="per_month">por mes (contrato 12 a 24 meses)</div>
+              <div class="price-target"><strong>Ideal para:</strong> PyMEs en crecimiento que requieren captura de leads B2B, cotizadores o reservas directas.</div>
+              <ul class="check-list">
+                <li>Catálogo interactivo, buscador ⌘K y comparador de oferta.</li>
+                <li>Cotizador estructurado o tablero de reservas directas.</li>
+                <li>Marcado JSON-LD completo (Organization, Product, FAQPage).</li>
+                <li>Hosting, SSL, actualizaciones y monitoreo mensual de conversión.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="ownership-note"><strong>Propiedad:</strong> infraestructura base bajo licencia de uso durante la suscripción; cero gastos sorpresa de soporte.</p>
+              <a href="#contacto" class="btn btn-accent" style="width:100%;" data-select-plan="PyME Pro / B2B (WaaS)">Elegir PyME Pro / B2B</a>
+            </div>
+          </article>
+
+          <!-- Tier 3: Enterprise / A Medida -->
+          <article class="price-card">
+            <div>
+              <div class="price-model">PROYECTO FIJO / CAPEX POR HITOS</div>
+              <h3>Enterprise / A Medida</h3>
+              <div class="price-amount" data-price-key="enterprise">Desde MXN $60,000</div>
+              <div class="price-period" data-price-key="enterprise_range">hasta MXN $220,000 en portales complejos (50% / 50%)</div>
+              <div class="price-target"><strong>Ideal para:</strong> empresas industriales y corporativos con motores de reglas, carga CSV o integraciones ERP/CRM.</div>
+              <ul class="check-list">
+                <li>Arquitectura a medida, motores de compatibilidad y generadores PDF.</li>
+                <li>Integraciones ERP / CRM, flujos bilingües EN/ES e infraestructura dedicada.</li>
+                <li>Las 4 Puertas del AEO completas y auditoría senior HITL.</li>
+                <li>Documentación técnica y transferencia completa al equipo interno.</li>
+              </ul>
+            </div>
+            <div>
+              <p class="ownership-note"><strong>Propiedad:</strong> propiedad absoluta del 100% del código desde el lanzamiento. Hosting y mantenimiento se cotizan por separado.</p>
+              <a href="#contacto" class="btn btn-ink" style="width:100%;" data-select-plan="Enterprise / A Medida">Solicitar alcance Enterprise</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Retenedores y Consultoría Senior -->
+        <div class="addons-grid">
+          <div class="addon-box">
+            <div>
+              <h4>Retenedor de Crecimiento SEO / AEO / CRO</h4>
+              <p>Optimización continua en buscadores e IA, pruebas A/B de conversión y evolución editorial mensual.</p>
+            </div>
+            <span class="addon-price" data-price-key="retainer">MXN $8,000 a $25,000 / mes</span>
+          </div>
+
+          <div class="addon-box">
+            <div>
+              <h4>Consultoría Senior y Sprints (Time &amp; Materials)</h4>
+              <p>Auditorías técnicas, refactorización de código asistido por IA o sprints de automatización puntual.</p>
+            </div>
+            <span class="addon-price" data-price-key="hourly">MXN $600 a $1,400 / hora</span>
+          </div>
+        </div>
+
+        <!-- Tabla comparativa directa (Puerta 3 AEO: extracción tabular) -->
+        <div class="table-wrap">
+          <table class="compare-table" aria-label="Comparador de planes comerciales de LV Digital">
+            <thead>
+              <tr>
+                <th>Criterio de evaluación</th>
+                <th>PyME Start (WaaS)</th>
+                <th>PyME Pro / B2B (WaaS)</th>
+                <th>Enterprise / A Medida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Desembolso inicial</td>
+                <td>Bajo (OpEx mensual)</td>
+                <td>Bajo (OpEx mensual)</td>
+                <td>50% anticipo / 50% entrega</td>
+              </tr>
+              <tr>
+                <td>Hosting, SSL y mantenimiento</td>
+                <td>Incluidos</td>
+                <td>Incluidos</td>
+                <td>Cotizados por separado</td>
+              </tr>
+              <tr>
+                <td>Propiedad del código fuente</td>
+                <td>Licencia de uso activa</td>
+                <td>Licencia de uso activa</td>
+                <td>100% propiedad del cliente</td>
+              </tr>
+              <tr>
+                <td>Lógica de negocio (cotizador / CSV / reglas)</td>
+                <td>Formulario 30 s + WhatsApp</td>
+                <td>Catálogo + cotizador / reservas</td>
+                <td>Motor de reglas + PDF + ERP/CRM</td>
+              </tr>
+              <tr>
+                <td>Visibilidad AEO (ChatGPT / Perplexity / Gemini)</td>
+                <td>AEO básico + robots.txt IA</td>
+                <td>4 Puertas AEO + JSON-LD completo</td>
+                <td>AEO avanzado + arquitectura dedicada</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / LEAD MAGNET ORGÁNICO: Auditoría de Visibilidad en Motores de IA -->
+    <section class="section section-paper" id="auditoria-ia">
+      <div class="container">
+        <div class="lead-magnet-card">
+          <div>
+            <span class="chip chip-accent" style="margin-bottom:14px;">DIAGNÓSTICO ORGÁNICO GRATUITO</span>
+            <h2>Auditoría de Visibilidad en Motores de IA (AEO)</h2>
+            <p>¿Tu sitio actual puede ser leído y recomendado por ChatGPT Search, Perplexity y Google Gemini? Evaluamos tu dominio actual bajo las 4 Puertas del AEO y te entregamos un reporte accionable en menos de 24 horas hábiles.</p>
+            <ul class="audit-checklist">
+              <li>/ Verificación de bloqueos a OAI-SearchBot, ChatGPT-User y GPTBot en <code>robots.txt</code>.</li>
+              <li>/ Prueba de lecturabilidad en HTML inicial (detección de contenido invisible por CSR).</li>
+              <li>/ Revisión de marcado Schema.org JSON-LD y claridad de propuesta en el primer pliegue.</li>
+              <li>/ 3 correcciones priorizadas para mejorar conversión y captación orgánica inmediata.</li>
+            </ul>
+          </div>
+
+          <form class="audit-form" id="aeo-audit-form">
+            <h3>Solicita tu diagnóstico gratis</h3>
+            <p class="sub">Toma menos de 30 segundos. Sin llamadas forzadas.</p>
+            <div class="field">
+              <label for="audit-url">URL de tu sitio actual</label>
+              <input type="url" id="audit-url" name="url" placeholder="https://tuempresa.com" required />
+            </div>
+            <div class="field">
+              <label for="audit-email">Correo o WhatsApp para enviarte el reporte</label>
+              <input type="text" id="audit-email" name="contact" placeholder="nombre@empresa.com o +52 ..." required />
+            </div>
+            <div class="field">
+              <label for="audit-sector">Sector principal</label>
+              <select id="audit-sector" name="sector">
+                <option value="Industria / Manufactura / B2B">Industria / Manufactura / B2B</option>
+                <option value="Turismo / Hospitalidad / Luxury">Turismo / Hospitalidad / Luxury</option>
+                <option value="PyME Servicios / Comercio">PyME Servicios / Comercio</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%;">Recibir auditoría AEO en &lt; 24 h</button>
+            <div class="form-feedback" id="audit-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / FAQ (Extracción directa para motores de respuesta) -->
+    <section class="section section-subtle" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker">06 <span class="kicker-slash">/</span> PREGUNTAS FRECUENTES</div>
+          <h2>Respuestas directas sobre AEO, precios y propiedad.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Qué es el Answer Engine Optimization (AEO) y qué lo diferencia del SEO tradicional?</summary>
+            <div class="faq-answer">
+              El AEO optimiza tu sitio para ser leído, extraído y citado directamente en respuestas de ChatGPT Search, Perplexity, Google Gemini y Copilot. Mientras el SEO tradicional compite por clics en una lista de enlaces, el AEO garantiza acceso a rastreadores de IA, entrega HTML estático completo, estructura datos en JSON-LD Schema.org y presenta pruebas verificables E-E-A-T.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuál es la diferencia de propiedad entre WaaS y un Proyecto a Precio Fijo?</summary>
+            <div class="faq-answer">
+              En Website-as-a-Service (WaaS, 12 a 24 meses) pagas una mensualidad fija que cubre diseño, hosting gestionado, SSL, mantenimiento y ajustes, mientras LV Digital mantiene la propiedad de la infraestructura base bajo licencia de uso. En un Proyecto a Precio Fijo (50% anticipo / 50% entrega), recibes el 100% de la propiedad del código desde el lanzamiento y el hosting se cotiza por separado.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Por qué publican en arquitectura estática o SSR en lugar de plantillas pesadas?</summary>
+            <div class="faq-answer">
+              Las aplicaciones que dependen de JavaScript pesado en cliente (CSR puro) cargan más lento en móvil y suelen ser ignoradas por rastreadores de IA debido a límites de procesamiento. El HTML estático y SSR entrega el contenido comercial completo en milisegundos, mejora conversión y maximiza la indexación orgánica.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Trabajan con clientes fuera de México o en inglés (mercado Nearshore)?</summary>
+            <div class="faq-answer">
+              Sí. Atendemos empresas industriales y de servicios en México (León, Querétaro, Monterrey, Tijuana, Riviera Maya, CDMX), Latinoamérica y Estados Unidos, con sitios bilingües ES/EN y equivalencias claras en MXN y USD.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 / CONTACTO EN 30 SEGUNDOS + WHATSAPP + SLA < 24H -->
+    <section class="section section-paper" id="contacto">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker">07 <span class="kicker-slash">/</span> INICIA EN 30 SEGUNDOS</div>
+          <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,38px);line-height:1.15;margin:0 0 12px;">Cuéntanos qué quieres vender o automatizar.</h2>
+          <p style="color:var(--ink-2);margin:0 0 18px;">Sin formularios interminables ni llamadas de calificación vacías. Déjanos 4 datos clave o escríbenos directo para revisar tu caso con un plan concreto.</p>
+
+          <div class="sla-box">
+            <strong>Compromiso SLA: respuesta garantizada &lt; 24 horas hábiles</strong>
+            <span>Recibes evaluación inicial, rango de inversión confirmado y próximos pasos claros.</span>
+          </div>
+
+          <div class="direct-channels">
+            <a href="#" class="btn btn-accent btn-lg" id="whatsapp-direct-btn">Escribir directo por WhatsApp →</a>
+            <a href="mailto:leonvelazquez@gmail.com?subject=Consulta%20LV%20Digital" class="btn btn-paper">Enviar correo: leonvelazquez@gmail.com</a>
+            <a href="./dossier.html" class="btn btn-ink">Abrir Dossier Operativo B2B (PDF)</a>
+          </div>
+        </div>
+
+        <form class="contact-card" id="quick-contact-form">
+          <div class="kicker" style="margin-bottom:14px;">FORMULARIO BREVE / 30 SEGUNDOS</div>
+          <div class="field">
+            <label for="c-name">Nombre y empresa</label>
+            <input type="text" id="c-name" name="name" placeholder="Ej. Ana Torres, Industrias Bajío" required />
+          </div>
+          <div class="field">
+            <label for="c-vertical">Vertical o modelo de interés</label>
+            <select id="c-vertical" name="vertical">
+              <option value="Industrial Commerce Pack">Industrial Commerce Pack (B2B / Manufactura)</option>
+              <option value="Luxury Direct-Booking Pack">Luxury Direct-Booking Pack (Turismo / Venues)</option>
+              <option value="PyME Start (WaaS)">PyME Start (WaaS : MXN $1,999/mes)</option>
+              <option value="PyME Pro / B2B (WaaS)">PyME Pro / B2B (WaaS : MXN $4,999/mes)</option>
+              <option value="Enterprise / A Medida">Enterprise / A Medida (Proyecto Fijo)</option>
+              <option value="Retenedor SEO / AEO / CRO">Retenedor SEO / AEO / CRO</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-contact">WhatsApp o correo electrónico</label>
+            <input type="text" id="c-contact" name="contact" placeholder="+52 ... o correo@empresa.com" required />
+          </div>
+          <div class="field">
+            <label for="c-goal">Objetivo principal en 1 línea</label>
+            <textarea id="c-goal" name="goal" rows="2" placeholder="Ej. Necesito un cotizador B2B con catálogo y aparecer en búsquedas de IA."></textarea>
+          </div>
+          <button type="submit" class="btn btn-ink btn-lg" style="width:100%;">Enviar consulta (SLA &lt; 24 h)</button>
+          <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer con señales E-E-A-T -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom:12px;">
+            <span class="brand-wordmark" style="color:#ffffff;">leonvelazquez</span>
+            <span class="brand-slogan" style="color:#c9c9c9;">Menos ruido, más señal.</span>
+          </div>
+          <p style="font-size:13.5px;color:#c9c9c9;margin:0;max-width:320px;">
+            Ingeniería web y estrategia digital enfocada en PyMEs, ventas orgánicas, cotización B2B, reservas directas y visibilidad en motores de respuesta de IA (AEO).
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Verticales</h4>
+          <ul>
+            <li><a href="#pack-industrial">Industrial Commerce Pack</a></li>
+            <li><a href="#pack-luxury">Luxury Direct-Booking Pack</a></li>
+            <li><a href="#precios">Planes WaaS y Enterprise</a></li>
+            <li><a href="#auditoria-ia">Auditoría AEO Gratuita</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Casos verificables</h4>
+          <ul>
+            <li><a href="https://leonvelazquez.github.io/supra-seguridad-industrial/" target="_blank" rel="noopener noreferrer">Supra Seguridad Industrial</a></li>
+            <li><a href="https://lasantasofia.com/" target="_blank" rel="noopener noreferrer">La Santa Sofía®</a></li>
+            <li><a href="./dossier.html">Dossier Operativo B2B</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Transparencia AEO</h4>
+          <ul>
+            <li><a href="./robots.txt">robots.txt (IA permitido)</a></li>
+            <li><a href="./llms.txt">llms.txt (Manifiesto IA)</a></li>
+            <li><a href="./sitemap.xml">sitemap.xml</a></li>
+            <li><a href="mailto:leonvelazquez@gmail.com">leonvelazquez@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LV Digital / León Velázquez. Todos los derechos reservados.</span>
+        <span>ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026 · SLA &lt; 24 H</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Buscador rápido ⌘K -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Buscador rápido">
+    <div class="modal-panel">
+      <div class="cmd-header">
+        <span class="kbd">⌘K</span>
+        <input type="text" id="cmd-input" placeholder="Buscar verticales, precios, casos, AEO, dossier..." autocomplete="off" />
+        <button type="button" class="kbd" id="close-cmd" style="cursor:pointer;">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Dossier Operativo B2B -->
+  <div class="modal-backdrop" id="dossier-modal" role="dialog" aria-modal="true" aria-label="Dossier Operativo B2B">
+    <div class="modal-panel wide">
+      <div class="dossier-header">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);text-transform:uppercase;">VALIDACIÓN PARA COMPRAS Y DIRECCIÓN</div>
+          <strong style="font-family:var(--font-display);font-size:21px;">Dossier Operativo B2B : LV Digital</strong>
+        </div>
+        <button type="button" class="modal-close" id="close-dossier" aria-label="Cerrar dossier">×</button>
+      </div>
+      <div class="dossier-body">
+        <p style="margin:0;font-size:14.5px;color:var(--ink-2);">Resumen ejecutivo listo para compartir con socios, directores comerciales o áreas de compras. Incluye arquitectura técnica, reglas de propiedad y SLA.</p>
+        <div class="dossier-grid">
+          <div class="dossier-box">
+            <h4>01 / Ingeniería HITL y AEO</h4>
+            <p>HTML estático o SSR, robots.txt abierto a rastreadores de IA, JSON-LD Schema.org y auditoría senior en cada entrega.</p>
+          </div>
+          <div class="dossier-box">
+            <h4>02 / Modelos y propiedad</h4>
+            <p>WaaS desde MXN $1,999/mes (OpEx con hosting incluido) o Proyecto Fijo desde MXN $60,000 con 100% propiedad del código.</p>
+          </div>
+          <div class="dossier-box">
+            <h4>03 / Referencias activas</h4>
+            <p>Supra Seguridad Industrial (catálogo 43 SKUs, reglas 18kV/ESD, RFQ PDF) y La Santa Sofía® (embudo dual B2C/B2B).</p>
+          </div>
+          <div class="dossier-box">
+            <h4>04 / Nivel de servicio (SLA)</h4>
+            <p>Respuesta comercial garantizada en menos de 24 horas hábiles. Cobertura México, LATAM y Nearshore (ES/EN).</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+          <a href="./dossier.html" class="btn btn-accent btn-sm">Abrir versión completa / Guardar PDF</a>
+          <a href="#contacto" class="btn btn-ink btn-sm" id="dossier-to-contact">Solicitar cotización</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

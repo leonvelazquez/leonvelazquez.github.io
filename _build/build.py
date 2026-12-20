@@ -158,7 +158,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta property="og:locale" content="es_MX" />
 {FONT_HOME if page_class == 'home' else FONT_LINKS}
 <link rel="stylesheet" href="/tokens.css" />
-<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/styles.css?v=21" />
 <noscript><style>.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}</style></noscript>
 <script type="application/ld+json">{ld}</script>
 <script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
@@ -285,6 +285,7 @@ def home():
         ("¿Y si quiero cancelar?", f"Tu dominio, textos y datos son tuyos. El contrato inicial es de 12 meses; después cancelas con 30 días de aviso o compras el sitio completo: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24."),
         ("¿En cuánto tiempo queda listo?", "Depende del contenido y del alcance. Te doy la fecha por escrito junto con la cotización, que llega en menos de 24 horas hábiles."),
         ("¿Para quién es?", "Para PyMEs y negocios locales de servicios, comercio, industria, hospitalidad y bienestar, y para quienes trabajan por su cuenta."),
+        ("¿Cuándo conviene sumar la dirección creativa y el toque humano de Mirtha?", "Los planes mensuales resuelven toda la operación digital y la estrategia de tu negocio. Cuando tu marca busca además dirección creativa, identidad visual de autor e ilustración hecha a mano (un toque humano irreplicable por IA), sumamos el trabajo de Mirtha como proyecto a medida con mayor inversión y cupo limitado."),
     ]
     incluye = [
         ("Diseño a tu medida", "Un sitio que refleja tu negocio, pensado para el pulgar y ligero para que cargue rápido."),
@@ -310,7 +311,7 @@ def home():
 <section class="b-intro"><div class="b-intro-grid">
 <h1>Sitios web que te consiguen clientes en Google y ChatGPT.</h1>
 <div class="b-intro-side">
-<p>Diseño, publico y mantengo el sitio de tu negocio, con precios y reglas de salida a la vista.</p>
+<p>Diseño, publico y mantengo toda la solución digital y estrategia de tu negocio, con opción de dirección creativa de autor.</p>
 <div class="b-intro-cta"><a class="b-pill b-pill-solid" href="#cotizar">Cotizar mi sitio</a><span class="b-intro-meta">Desde MXN $1,999/mes · Respuesta &lt; 24 h</span></div>
 </div></div></section>
 
@@ -325,7 +326,7 @@ def home():
 <ul class="b-rows b-prices">
 <li><h3>Start</h3><p><strong>MXN $1,999 al mes.</strong> Sitio de hasta 5 secciones, WhatsApp y formulario. Contrato inicial de 12 meses, sin pago fuerte de entrada.</p></li>
 <li><h3>Pro</h3><p><strong>MXN $4,999 al mes.</strong> Catálogo, cotizador o reservas, y reporte mensual. Hosting, SSL, respaldos, soporte y SEO local incluidos en ambos planes.</p></li>
-<li><h3>Proyecto único</h3><p><strong>Desde MXN $60,000, hasta $220,000.</strong> 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte.</p></li>
+<li><h3>Proyecto único</h3><p><strong>Desde MXN $60,000, hasta $220,000.</strong> 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte. Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha</strong> (identidad visual de autor y toque humano irreplicable por IA, con inversión superior y cupo limitado).</p></li>
 </ul>
 <h2 id="salida" class="b-h2-sub">Reglas de salida: nadie queda atrapado</h2>
 <ul class="b-rows">
@@ -342,7 +343,7 @@ def home():
 
 <section class="b-sec" id="cotizar"><h2>Contacto</h2>
 <div class="b-contact"><div><p class="b-claim">Cuéntame qué vendes y te respondo por escrito en menos de 24 h hábiles.</p>
-<figure class="b-founder"><img src="/assets/leon-velazquez.webp" width="480" height="805" loading="lazy" alt="León Velázquez" /><figcaption>Hablas directo conmigo. Soy León Velázquez y reviso cada sitio antes de publicarlo.</figcaption></figure></div>
+<figure class="b-founder"><img src="/assets/leon-velazquez.jpg?v=21" width="960" height="640" loading="lazy" alt="León Velázquez" /><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de Mirtha.</figcaption></figure></div>
 {lead_form()}
 </div></section>
 """
@@ -659,7 +660,7 @@ def privacidad():
 
 
 def not_found():
-    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/tokens.css" /><link rel="stylesheet" href="/styles.css" /></head>
+    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/tokens.css" /><link rel="stylesheet" href="/styles.css?v=21" /></head>
 <body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--surface-card);border:2px solid var(--border);box-shadow:var(--shadow-hard);padding:34px">
 <div class="kicker">Error 404</div><h1 style="font-family:var(--font-display);font-size:34px;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
 <p style="color:var(--ink-2);margin:0 0 22px">Esta página no existe o cambió de lugar. Vuelve al inicio.</p><a href="/" class="btn btn-accent">Ir al inicio</a></article></main></body></html>"""

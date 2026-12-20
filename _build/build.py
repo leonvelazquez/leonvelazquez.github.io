@@ -295,20 +295,24 @@ def home():
         ("Dominio a tu nombre", "Yo lo gestiono, pero queda registrado a tu nombre desde el primer día."),
     ]
     inc_html = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in incluye)
-    def tile(img, w, h, alt, name, meta, ext, case, first=False):
+    def tile(img, w, h, alt, name, result, ext, case, first=False):
         pri = ' fetchpriority="high"' if first else ' loading="lazy"'
-        ext_a = f'<a href="{ext}" target="_blank" rel="noopener">Sitio</a>' if ext else ""
+        ext_a = f'<a class="b-cap-ext" href="{ext}" target="_blank" rel="noopener">Sitio ↗</a>' if ext else ""
         return f'''<li class="b-tile"><a class="b-img" href="{case}" aria-label="{name}"><img src="{img}" width="{w}" height="{h}" alt="{alt}"{pri} /></a>
-<p class="b-cap"><a href="{case}">{name}</a> <span>{meta}</span> {ext_a}</p></li>'''
+<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="{case}">{name}</a>{ext_a}</div><p class="b-cap-sub">{result}</p></div></li>'''
     tiles = "\n".join([
-        tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "La Santa Sofía®", "Akumal / Bienestar", "@@SANTA@@", "/casos/la-santa-sofia/", True),
-        tile("/assets/supra-escritorio.webp", 960, 600, "Sitio de Supra Seguridad Industrial", "Supra Seguridad Industrial", "León / Catálogo B2B", "@@SUPRA@@", "/casos/supra-seguridad-industrial/"),
-        tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León / Sitio y juego", "https://ellaspatinan.mx/", "/casos/"),
+        tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "La Santa Sofía®", "Akumal · Reservas directas por WhatsApp sin comisiones.", "@@SANTA@@", "/casos/la-santa-sofia/", True),
+        tile("/assets/supra-escritorio.webp", 960, 600, "Sitio de Supra Seguridad Industrial", "Supra Seguridad Industrial", "León · Catálogo B2B con reglas técnicas y cotizador.", "@@SUPRA@@", "/casos/supra-seguridad-industrial/"),
+        tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León · Sitio web y juego interactivo para comunidad.", "https://ellaspatinan.mx/", "/casos/"),
     ])
     rows_inc = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in incluye)
     body = f"""
-<section class="b-intro"><h1>Sitios web que te consiguen clientes en Google y ChatGPT.</h1>
-<p>Diseño, publico y mantengo el sitio de tu negocio. Desde <strong>MXN $1,999 al mes</strong>, con precios y reglas de salida a la vista.</p></section>
+<section class="b-intro"><div class="b-intro-grid">
+<h1>Sitios web que te consiguen clientes en Google y ChatGPT.</h1>
+<div class="b-intro-side">
+<p>Diseño, publico y mantengo el sitio de tu negocio, con precios y reglas de salida a la vista.</p>
+<div class="b-intro-cta"><a class="b-pill b-pill-solid" href="#cotizar">Cotizar mi sitio</a><span class="b-intro-meta">Desde MXN $1,999/mes · Respuesta &lt; 24 h</span></div>
+</div></div></section>
 
 <section class="b-grid" id="casos" aria-label="Sitios en línea hoy"><ul>
 {tiles}
@@ -341,8 +345,6 @@ def home():
 <figure class="b-founder"><img src="/assets/leon-velazquez.webp" width="480" height="805" loading="lazy" alt="León Velázquez" /><figcaption>Hablas directo conmigo. Soy León Velázquez y reviso cada sitio antes de publicarlo.</figcaption></figure></div>
 {lead_form()}
 </div></section>
-
-<div class="b-bar" role="navigation" aria-label="Accesos"><a class="b-pill" href="#cotizar">Cotizar</a><span class="b-bar-links"><a class="b-pill" href="#incluye">Qué incluye</a><a class="b-pill" href="#precios">Precios</a><a class="b-pill" href="#preguntas">FAQ</a></span></div>
 """
     layout("/", "Sitios web para PyMEs que se encuentran en Google y ChatGPT | leonvelazquez",
            "Diseño, publicación y mantenimiento de tu sitio web, conectado a WhatsApp y Google Business. Desde MXN $1,999 al mes, con precios y reglas de salida a la vista.",

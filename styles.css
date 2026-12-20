@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Header compacto (~56px) */
 .site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--ink)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;position:relative}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px var(--pad);position:relative}
 .brand-logo{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--ink);text-decoration:none;flex-shrink:0}
 .brand-wordmark{font:500 14px/1 var(--f)}
 .nav-links{display:flex;align-items:center;gap:8px}

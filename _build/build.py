@@ -157,7 +157,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:locale" content="es_MX" />
 {FONT_HOME}
-<link rel="stylesheet" href="/styles.css?v=22" />
+<link rel="stylesheet" href="/styles.css?v=23" />
 <noscript><style>.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}</style></noscript>
 <script type="application/ld+json">{ld}</script>
 <script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
@@ -690,7 +690,7 @@ def privacidad():
 
 
 def not_found():
-    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=22" /></head>
+    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=23" /></head>
 <body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--bg);border:1px solid var(--line);padding:34px">
 <div class="kicker">Error 404</div><h1 style="font-size:34px;font-weight:400;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
 <p style="color:var(--ink-2);margin:0 0 22px">Esta página no existe o cambió de lugar. Vuelve al inicio.</p><a href="/" class="btn btn-accent">Ir al inicio</a></article></main></body></html>"""

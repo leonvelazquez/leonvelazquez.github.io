@@ -144,11 +144,11 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta name="author" content="León Velázquez" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="{url}" />
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico?v=25" sizes="32x32" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=25" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=25" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=25" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=25" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{url}" />
 <meta property="og:title" content="{title}" />
@@ -690,7 +690,7 @@ def privacidad():
 
 
 def not_found():
-    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=24" /></head>
+    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico?v=25" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=25" /><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=25" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=24" /></head>
 <body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--bg);border:1px solid var(--line);padding:34px">
 <div class="kicker">Error 404</div><h1 style="font-size:34px;font-weight:400;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
 <p style="color:var(--ink-2);margin:0 0 22px">Esta página no existe o cambió de lugar. Vuelve al inicio.</p><a href="/" class="btn btn-accent">Ir al inicio</a></article></main></body></html>"""

@@ -37,8 +37,8 @@ else:
     SEND_LABEL = "Enviar mi mensaje"
     FORM_NOTE = "Formulario en preparación: todavía no envía."
 FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Hanken+Grotesk:wght@400;700;800&display=swap"
-FONT_HOME = '<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" />'
-FONT_LINKS = f'<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="{FONTS}" />'
+FONT_HOME = '<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />'
+FONT_LINKS = FONT_HOME
 
 
 def art(name, cls):
@@ -156,9 +156,8 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta property="og:image" content="{SITE}/assets/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:locale" content="es_MX" />
-{FONT_HOME if page_class == 'home' else FONT_LINKS}
-<link rel="stylesheet" href="/tokens.css" />
-<link rel="stylesheet" href="/styles.css?v=21" />
+{FONT_HOME}
+<link rel="stylesheet" href="/styles.css?v=22" />
 <noscript><style>.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}</style></noscript>
 <script type="application/ld+json">{ld}</script>
 <script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
@@ -214,7 +213,7 @@ def contact_form(fid="contact-form", compact=False):
 
 def cta_band(text="¿Quieres que te diga en 24 horas qué te conviene?"):
     return f"""<section class="section section-ink"><div class="container" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-<h2 style="font-family:var(--font-display);margin:0;font-size:clamp(22px,3vw,30px);max-width:640px">{text}</h2>
+<h2 style="font-weight:400;margin:0;font-size:clamp(22px,3vw,30px);max-width:640px">{text}</h2>
 <div class="hero-ctas" style="margin:0"><a class="btn btn-accent btn-lg" href="/#cotizar">Cotizar mi sitio</a><a class="btn btn-paper btn-lg" href="/auditoria-ia/">Revisar si ChatGPT me encuentra</a></div></div></section>"""
 
 
@@ -254,7 +253,7 @@ def pricing_cards():
 <article class="price-card"><div><div class="price-model">Proyecto único / cupo limitado</div><h3>A la medida</h3>
 <div class="price-amount">Desde MXN $60,000</div><div class="price-period">hasta MXN $220,000 (USD $3,500 a $25,000). Pagas 50% al inicio y 50% al entregar.</div>
 <div class="price-target"><strong>Ideal para:</strong> empresas con procesos propios: cotizaciones técnicas, carga de pedidos, conexión con sus sistemas.</div>
-<ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li></ul></div>
+<ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li><li>Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha</strong> (inversión superior, cupo limitado).</li></ul></div>
 <div><p class="ownership-note">Hosting y mantenimiento se cotizan aparte.</p><a class="btn btn-ink" style="width:100%" href="/contacto/">Pedir alcance</a></div></article>
 </div>"""
 
@@ -304,7 +303,7 @@ def home():
     tiles = "\n".join([
         tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "Santa Sofía®", "Akumal · Reservas directas por WhatsApp sin comisiones.", "@@SANTA@@", "/casos/la-santa-sofia/", True),
         tile("/assets/supra-escritorio.webp", 960, 600, "Sitio de Supra Seguridad Industrial", "Supra Seguridad Industrial", "León · Catálogo B2B con reglas técnicas y cotizador.", "@@SUPRA@@", "/casos/supra-seguridad-industrial/"),
-        tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León · Sitio web y juego interactivo para comunidad.", "https://ellaspatinan.mx/", "/casos/"),
+        tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León · Sitio web y juego interactivo para comunidad.", "https://ellaspatinan.mx/", "/casos/sbnl/"),
     ])
     rows_inc = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in incluye)
     body = f"""
@@ -343,7 +342,7 @@ def home():
 
 <section class="b-sec" id="cotizar"><h2>Contacto</h2>
 <div class="b-contact"><div><p class="b-claim">Cuéntame qué vendes y te respondo por escrito en menos de 24 h hábiles.</p>
-<figure class="b-founder"><img src="/assets/leon-velazquez.jpg?v=21" width="960" height="640" loading="lazy" alt="León Velázquez" /><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de Mirtha.</figcaption></figure></div>
+<figure class="b-founder"><img src="/assets/leon-velazquez.jpg?v=22" width="960" height="640" loading="lazy" alt="León Velázquez" /><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de Mirtha.</figcaption></figure></div>
 {lead_form()}
 </div></section>
 """
@@ -498,14 +497,18 @@ def precios():
 
 def casos():
     body = crumbs_html([("Casos", "/casos/")]) + page_hero(
-        "Casos reales", "Casos de estudio: dos negocios reales con sitio web que trabaja por ellos.",
-        "Aquí explico qué problema tenía cada negocio, qué construí y qué señales de confianza incluye. Prefiero mostrarte menos y que sea verificable: ambos sitios están en línea.") + """
-<section class="section section-paper"><div class="container"><div class="packs-grid">
-<article class="pack-card"><div><span class="chip chip-accent">Solopreneur / Bienestar</span><h3>Santa Sofía®</h3><p class="pack-desc">Ceremonias y yoga privado en Akumal. Una sola persona atendiendo parejas, villas y organizadores de retiros. Ver <a href="/hospitalidad/">sitios para hospitalidad</a> o <a href="/freelancers-y-solopreneurs/">para independientes</a>.</p></div><div class="pack-actions"><a class="btn btn-accent btn-sm" href="/casos/la-santa-sofia/">Leer el caso</a></div></article>
-<article class="pack-card"><div><span class="chip chip-ink">PyME / Industria</span><h3>Supra Seguridad Industrial</h3><p class="pack-desc">Calzado de seguridad en León, Guanajuato. Catálogo técnico que se convierte en cotización con folio. ¿Tienes un negocio parecido? <a href="/industrial/">Sitios para industria</a>.</p></div><div class="pack-actions"><a class="btn btn-accent btn-sm" href="/casos/supra-seguridad-industrial/">Leer el caso</a></div></article>
-</div></div></section>""" + cta_band()
-    layout("/casos/", "Casos de estudio de sitios web para PyMEs y solopreneurs | leonvelazquez",
-           "Dos casos reales: Santa Sofía® (solopreneur de bienestar en Akumal) y Supra Seguridad Industrial (PyME industrial en León). Problema, solución y señales de confianza.",
+        "Casos reales", "Casos de estudio: tres proyectos en línea que resuelven un problema real.",
+        "Aquí explico qué problema tenía cada proyecto, qué construí y qué señales de confianza incluye. Todos están en línea y los puedes probar.") + """
+<section class="section section-paper"><div class="container"><div class="b-grid" style="padding:0"><ul>
+<li class="b-tile"><a class="b-img" href="/casos/la-santa-sofia/" aria-label="Santa Sofía®"><img src="/assets/sofia-escritorio.webp" width="960" height="600" alt="Portada de lasantasofia.com" fetchpriority="high" /></a>
+<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/la-santa-sofia/">Santa Sofía®</a><a class="b-cap-ext" href="@@SANTA@@" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">Akumal · Reservas directas por WhatsApp sin comisiones.</p></div></li>
+<li class="b-tile"><a class="b-img" href="/casos/supra-seguridad-industrial/" aria-label="Supra Seguridad Industrial"><img src="/assets/supra-escritorio.webp" width="960" height="600" alt="Sitio de Supra Seguridad Industrial" loading="lazy" /></a>
+<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/supra-seguridad-industrial/">Supra Seguridad Industrial</a><a class="b-cap-ext" href="@@SUPRA@@" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">León · Catálogo B2B con reglas técnicas y cotizador.</p></div></li>
+<li class="b-tile"><a class="b-img" href="/casos/sbnl/" aria-label="SBNL × Little Miss Tic Tac"><img src="/assets/sbnl-escritorio.webp" width="1200" height="750" alt="Sitio y juego de SBNL × Little Miss Tic Tac" loading="lazy" /></a>
+<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/sbnl/">SBNL × Little Miss Tic Tac</a><a class="b-cap-ext" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">Nuevo León · Sitio web y juego interactivo para comunidad.</p></div></li>
+</ul></div></div></section>""" + cta_band()
+    layout("/casos/", "Casos de estudio de sitios web para PyMEs y proyectos | leonvelazquez",
+           "Tres proyectos reales en línea: Santa Sofía® (Akumal), Supra Seguridad Industrial (León) y SBNL × Little Miss Tic Tac (Nuevo León).",
            body, crumbs=[("Casos", "/casos/")])
 
 
@@ -517,7 +520,9 @@ def caso_sofia():
         "Caso / Solopreneur de bienestar", "Caso Santa Sofía®: un sitio que atiende parejas y organizadores de eventos por una sola persona.",
         "Santa Sofía® es un servicio de ceremonias mayas, yoga privado y retiros en Akumal y el corredor Cancún-Tulum, guiado por una sola persona. Su sitio separa a quienes buscan una experiencia de quienes organizan eventos, publica precios claros y lleva cada consulta a WhatsApp.",
         f'<a class="btn btn-accent btn-lg" href="@@SANTA@@" target="_blank" rel="noopener">Visitar lasantasofia.com</a><a class="btn btn-paper btn-lg" href="/freelancers-y-solopreneurs/">Quiero algo así</a>') + f"""
-<section class="section section-paper"><div class="container"><div class="case-card"><div class="case-body">
+<section class="section section-paper"><div class="container">
+<div class="case-media-single"><figure class="case-media-item"><img src="/assets/sofia-escritorio.webp" width="960" height="600" alt="Vista de escritorio de lasantasofia.com" fetchpriority="high" /><figcaption>Portada de lasantasofia.com en escritorio.</figcaption></figure></div>
+<div class="case-card"><div class="case-body">
 <div class="case-col"><h4>01 / El problema</h4><p>Una sola persona recibía mensajes de dos públicos muy distintos: parejas que querían una sesión privada y organizadores de bodas o retiros. Mezclarlos confundía a ambos y repetía las mismas preguntas antes de reservar.</p></div>
 <div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Dos caminos:</strong> uno para parejas y huéspedes de villa, otro para organizadores, retiros y villas.</li><li><strong>Resumen operativo</strong> para que un organizador lo comparta con su equipo.</li><li><strong>Audio y video reales</strong>, sin sobreedición.</li></ul></div>
 <div class="case-col"><h4>03 / Señales de confianza</h4><ul class="case-specs"><li>Precios visibles: clases desde $20 USD y ceremonias desde $400 USD.</li><li>Política de cambio por clima sin penalización.</li><li>Más de 30 años de trayectoria en yoga y 18 años en Hotel Las Casitas Akumal.</li><li>Formulario de 30 segundos, WhatsApp directo y respuesta en menos de 24 horas.</li></ul></div>
@@ -535,7 +540,9 @@ def caso_supra():
         "Caso / PyME industrial", "Caso Supra Seguridad Industrial: de catálogo a cotizador técnico para compradores B2B.",
         "Supra Seguridad Industrial S.A. de C.V. fabrica calzado de seguridad en León, Guanajuato (marcas Workmastin y Borsoni). Su sitio permite buscar, comparar y pedir una cotización técnica formal con folio.",
         '<a class="btn btn-accent btn-lg" href="@@SUPRA@@" target="_blank" rel="noopener">Visitar el sitio de Supra</a><a class="btn btn-paper btn-lg" href="/industrial/">Quiero algo así</a>') + f"""
-<section class="section section-paper"><div class="container"><div class="case-card"><div class="case-body">
+<section class="section section-paper"><div class="container">
+<div class="case-media-single"><figure class="case-media-item"><img src="/assets/supra-escritorio.webp" width="960" height="600" alt="Vista de escritorio de supra.shoes" fetchpriority="high" /><figcaption>Catálogo técnico de Supra Seguridad Industrial en escritorio.</figcaption></figure></div>
+<div class="case-card"><div class="case-body">
 <div class="case-col"><h4>01 / El problema</h4><p>Cotizar calzado con requisitos técnicos estrictos (protección dieléctrica, antiestática, casco y suela) por correo o teléfono generaba errores de especificación y ciclos de compra lentos para gerentes de seguridad y compras.</p></div>
 <div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Catálogo de 47 modelos certificados NOM-113</strong> (14 en stock y 33 sobre pedido) y 3 accesorios, con fichas en PDF.</li><li><strong>Comparador</strong> de hasta 3 modelos y filtros por protección, tipo y marca.</li><li><strong>Solicitud de cotización formal</strong> con folio, y vía rápida por WhatsApp.</li></ul></div>
 <div class="case-col"><h4>03 / Señales de confianza</h4><ul class="case-specs"><li>NOM-113-STPS-2009 (NYCE) a la vista.</li><li>ISO 9001:2015 con número de certificado.</li><li>Pruebas en planta.</li></ul></div>
@@ -545,6 +552,28 @@ def caso_supra():
     layout("/casos/supra-seguridad-industrial/", "Caso Supra Seguridad Industrial: catálogo técnico que cotiza | leonvelazquez",
            "Cómo un catálogo de calzado de seguridad se convirtió en cotizador técnico B2B con comparador y solicitud con folio, para una PyME de León, Guanajuato.",
            body, crumbs=[("Casos", "/casos/"), ("Supra Seguridad Industrial", "/casos/supra-seguridad-industrial/")])
+
+
+def caso_sbnl():
+    body = crumbs_html([("Casos", "/casos/"), ("SBNL × Little Miss Tic Tac", "/casos/sbnl/")]) + page_hero(
+        "Caso / Sitio y juego interactivo", "Caso SBNL × Little Miss Tic Tac: un sitio y juego web hechos para una comunidad real.",
+        "Proyecto para la comunidad de niñas que patinan en Nuevo León (ellaspatinan.mx). Combina una portada clara y de alto impacto visual con un juego interactivo ligero que corre directo en el navegador del celular, sin descargas ni registros.",
+        '<a class="btn btn-accent btn-lg" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Visitar ellaspatinan.mx</a><a class="btn btn-paper btn-lg" href="/contacto/">Quiero algo así</a>') + f"""
+<section class="section section-paper"><div class="container">
+<div class="case-media-grid">
+<figure class="case-media-item"><img src="/assets/sbnl-escritorio.webp" width="1200" height="750" alt="Portada de ellaspatinan.mx" fetchpriority="high" /><figcaption>Portada principal de SBNL × Little Miss Tic Tac.</figcaption></figure>
+<figure class="case-media-item"><img src="/assets/sbnl-juego.webp" width="1200" height="750" alt="Juego interactivo en el navegador de ellaspatinan.mx" loading="lazy" /><figcaption>Juego interactivo en el navegador, sin instalar apps.</figcaption></figure>
+</div>
+<div class="case-card"><div class="case-body">
+<div class="case-col"><h4>01 / El reto</h4><p>Dar a una comunidad joven un hogar propio fuera de las redes sociales: atractivo desde el primer segundo, fácil de abrir desde el celular y capaz de invitar a volver sin depender de algoritmos.</p></div>
+<div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Portada editorial</strong> con tipografía de alto contraste y carga rápida.</li><li><strong>Juego interactivo en navegador</strong> ligero, sin descargas ni cuentas.</li><li><strong>Dominio propio</strong> (.mx y .com) pensado para crecer con la comunidad.</li></ul></div>
+<div class="case-col"><h4>03 / Por qué importa</h4><ul class="case-specs"><li>Demuestra que el sitio puede ser una experiencia interactiva, no solo texto.</li><li>Funciona en celular sin pedir permisos ni instalar nada.</li><li>Sitio publicado y verificable en ellaspatinan.mx.</li></ul></div>
+</div></div>
+<div style="margin-top:24px">{RESULT_NOTE}</div></div></section>{cta_band("¿Tienes una idea de sitio o experiencia interactiva?")}
+"""
+    layout("/casos/sbnl/", "Caso SBNL × Little Miss Tic Tac: sitio web y juego interactivo | leonvelazquez",
+           "Cómo se construyó ellaspatinan.mx: portada editorial y juego interactivo ligero en el navegador para la comunidad de niñas que patinan en Nuevo León.",
+           body, crumbs=[("Casos", "/casos/"), ("SBNL × Little Miss Tic Tac", "/casos/sbnl/")])
 
 
 def auditoria():
@@ -589,10 +618,10 @@ def ingenieria():
         "No necesitas leer esta página para contratar. Es para quien quiere comprobar cómo está hecho: cada punto incluye un enlace o una forma de verificarlo tú mismo, sin tener que creerme.") + f"""
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">Las 4 puertas</div><h2>¿Qué hace falta para que una herramienta de IA cite tu sitio?</h2></div>
 <div class="gates-grid">
-<article class="gate-card" style="background:var(--surface-card);border:1px solid var(--border)"><span class="gate-num">01</span><h3 style="color:var(--ink)">Dejarlas entrar</h3><p style="color:var(--ink-2)">El archivo <a href="/robots.txt" style="text-decoration:underline">robots.txt</a> permite entrar a OAI-SearchBot, ChatGPT-User, GPTBot y PerplexityBot.</p></article>
-<article class="gate-card" style="background:var(--surface-card);border:1px solid var(--border)"><span class="gate-num">02</span><h3 style="color:var(--ink)">Que puedan leerlo</h3><p style="color:var(--ink-2)">El sitio es HTML estático: el contenido llega completo, sin depender de programación pesada en el navegador. Comprueba con "Ver código fuente".</p></article>
-<article class="gate-card" style="background:var(--surface-card);border:1px solid var(--border)"><span class="gate-num">03</span><h3 style="color:var(--ink)">Que lo entiendan</h3><p style="color:var(--ink-2)">Respuestas directas al inicio de cada página y datos estructurados (JSON-LD). Valídalo en el <a href="https://validator.schema.org/#url=https%3A%2F%2Fleonvelazquez.github.io%2F" style="text-decoration:underline" target="_blank" rel="noopener">validador de Schema.org</a>.</p></article>
-<article class="gate-card" style="background:var(--surface-card);border:1px solid var(--border)"><span class="gate-num">04</span><h3 style="color:var(--ink)">Que confíen</h3><p style="color:var(--ink-2)">Casos con sitios en línea, precios publicados, autor identificado y fecha de actualización visible.</p></article></div>
+<article class="gate-card"><span class="gate-num">01</span><h3>Dejarlas entrar</h3><p>El archivo <a href="/robots.txt" style="text-decoration:underline">robots.txt</a> permite entrar a OAI-SearchBot, ChatGPT-User, GPTBot y PerplexityBot.</p></article>
+<article class="gate-card"><span class="gate-num">02</span><h3>Que puedan leerlo</h3><p>El sitio es HTML estático: el contenido llega completo, sin depender de programación pesada en el navegador. Comprueba con "Ver código fuente".</p></article>
+<article class="gate-card"><span class="gate-num">03</span><h3>Que lo entiendan</h3><p>Respuestas directas al inicio de cada página y datos estructurados (JSON-LD). Valídalo en el <a href="https://validator.schema.org/#url=https%3A%2F%2Fleonvelazquez.github.io%2F" style="text-decoration:underline" target="_blank" rel="noopener">validador de Schema.org</a>.</p></article>
+<article class="gate-card"><span class="gate-num">04</span><h3>Que confíen</h3><p>Casos con sitios en línea, precios publicados, autor identificado y fecha de actualización visible.</p></article></div>
 <p style="margin-top:18px"><a class="btn btn-ink btn-sm" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fleonvelazquez.github.io%2F" target="_blank" rel="noopener">Probar con Google Rich Results Test</a> <a class="btn btn-paper btn-sm" href="/sitemap.xml">Ver sitemap.xml</a></p></div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Glosario</div><h2>Las siglas, en español.</h2></div>{faq_html(faqs, False)}
 <div class="callout" style="margin-top:20px"><strong>Mi método:</strong> uso IA para acelerar la base técnica, pero reviso personalmente seguridad, accesibilidad, rendimiento y reglas de negocio antes de publicar. Código generado sin revisión no sale a producción.</div></div></section>
@@ -606,11 +635,11 @@ def ingenieria():
 def contacto():
     body = crumbs_html([("Contacto", "/contacto/")]) + f"""
 <section class="section section-paper"><div class="container contact-grid"><div>
-<div class="kicker">Contacto</div><h1 style="font-family:var(--font-display);font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Cuéntame qué vendes y te respondo en menos de 24 horas hábiles.</h1>
+<div class="kicker">Contacto</div><h1 style="font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Cuéntame qué vendes y te respondo en menos de 24 horas hábiles.</h1>
 <p style="color:var(--ink-2)">Sin formularios largos. Con lo que me cuentes te mando por escrito una recomendación y un rango de inversión.</p>
 <div class="sla-box"><strong>Compromiso de respuesta: menos de 24 horas hábiles</strong><span>De lunes a viernes. Si escribes en fin de semana, respondo el siguiente día hábil.</span></div>
 <div class="direct-channels">{wa_button("btn btn-accent", "contacto-direct")}<a class="btn btn-ink" href="/dossier/">Resumen para compras o dirección</a></div></div>
-{contact_form("contact-page-form")}</div></section>"""
+{lead_form()}</div></section>"""
     layout("/contacto/", "Contacto y cotización en 30 segundos | leonvelazquez",
            "Cotiza tu sitio web en 30 segundos. Respuesta por escrito en menos de 24 horas hábiles con una recomendación y un rango de inversión.",
            body, crumbs=[("Contacto", "/contacto/")], priority="0.7")
@@ -619,19 +648,20 @@ def contacto():
 def dossier():
     body = crumbs_html([("Resumen para compras", "/dossier/")]) + f"""
 <section class="section section-paper"><div class="container" style="max-width:900px"><div class="dossier-sheet">
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><span class="chip chip-accent">Resumen para compras o dirección</span><span style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;color:var(--ink-3)">Actualizado: @@UPDATED@@</span></div>
-<h1 style="font-family:var(--font-display);font-size:32px;line-height:1.15;margin:0 0 10px">leonvelazquez: sitios web que generan solicitudes de clientes</h1>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><span class="chip chip-accent">Resumen para compras o dirección</span><span style="font-size:12px;text-transform:uppercase;color:var(--ink-3)">Actualizado: @@UPDATED@@</span></div>
+<h1>leonvelazquez: sitios web que generan solicitudes de clientes</h1>
 <p>Documento para compartir internamente con quien decide o aprueba. Imprímelo o guárdalo como PDF.</p>
 <div class="dossier-meta-grid"><div class="dossier-meta-card"><span>Responsable</span><strong>León Velázquez</strong></div><div class="dossier-meta-card"><span>Respuesta</span><strong>Menos de 24 horas hábiles</strong></div><div class="dossier-meta-card"><span>Cobertura</span><strong>México, Latinoamérica y EE. UU.</strong></div></div>
 <h2>1. Qué hago</h2><p>Diseño y programo sitios web para freelancers, solopreneurs y PyMEs que se encuentran en Google y en herramientas de IA (ChatGPT, Perplexity, Gemini) y convierten visitas en mensajes, cotizaciones o reservas.</p>
-<h2>2. Dos casos en producción</h2><ul>
+<h2>2. Tres proyectos en producción</h2><ul>
 <li><strong>Supra Seguridad Industrial</strong> (León, Guanajuato): catálogo de 47 modelos certificados NOM-113 con comparador y solicitud de cotización con folio. <a href="@@SUPRA@@" style="text-decoration:underline">Ver sitio</a>.</li>
-<li><strong>Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li></ul>
+<li><strong>Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li>
+<li><strong>SBNL × Little Miss Tic Tac</strong> (Nuevo León): portada editorial y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
 <h2>3. Precios</h2>
 <div class="table-wrap"><table class="compare-table"><thead><tr><th>Modelo</th><th>MXN</th><th>USD</th><th>Qué incluye</th></tr></thead><tbody>
 <tr><td>Start (mensual)</td><td>$1,999 al mes</td><td>$120 al mes</td><td>Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
 <tr><td>Pro (mensual)</td><td>$4,999 al mes</td><td>$299 al mes</td><td>Catálogo, cotizador o reservas, reporte mensual, mejoras</td></tr>
-<tr><td>A la medida (único)</td><td>$60,000 a $220,000</td><td>$3,500 a $25,000</td><td>50% al inicio y 50% al entregar; código 100% del cliente</td></tr>
+<tr><td>A la medida (único)</td><td>$60,000 a $220,000</td><td>$3,500 a $25,000</td><td>50% al inicio y 50% al entregar; código 100% del cliente. Opción de sumar Dirección Creativa e Ilustración hecha a mano por Mirtha (inversión superior, cupo limitado).</td></tr>
 <tr><td>Retenedor</td><td>$8,000 a $25,000 al mes</td><td>$500 a $2,500 al mes</td><td>Mejoras continuas de visibilidad y conversión</td></tr></tbody></table></div>
 <h2>4. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
 <h2>5. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
@@ -660,9 +690,9 @@ def privacidad():
 
 
 def not_found():
-    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/tokens.css" /><link rel="stylesheet" href="/styles.css?v=21" /></head>
-<body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--surface-card);border:2px solid var(--border);box-shadow:var(--shadow-hard);padding:34px">
-<div class="kicker">Error 404</div><h1 style="font-family:var(--font-display);font-size:34px;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
+    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=22" /></head>
+<body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--bg);border:1px solid var(--line);padding:34px">
+<div class="kicker">Error 404</div><h1 style="font-size:34px;font-weight:400;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
 <p style="color:var(--ink-2);margin:0 0 22px">Esta página no existe o cambió de lugar. Vuelve al inicio.</p><a href="/" class="btn btn-accent">Ir al inicio</a></article></main></body></html>"""
     (ROOT / "404.html").write_text(html, encoding="utf-8")
 
@@ -700,7 +730,7 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 
 
 if __name__ == "__main__":
-    for f in (home, gracias, privacidad, solo, industrial, hospitalidad, precios, casos, caso_sofia, caso_supra, auditoria, ingenieria, contacto, dossier):
+    for f in (home, gracias, privacidad, solo, industrial, hospitalidad, precios, casos, caso_sofia, caso_supra, caso_sbnl, auditoria, ingenieria, contacto, dossier):
         f()
     not_found()
     seo_files()

@@ -20,9 +20,8 @@
 <meta property="og:image" content="https://leonvelazquez.github.io/assets/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:locale" content="es_MX" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Hanken+Grotesk:wght@400;700;800&display=swap" />
-<link rel="stylesheet" href="/tokens.css" />
-<link rel="stylesheet" href="/styles.css?v=21" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/styles.css?v=22" />
 <noscript><style>.header-inner{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav-links{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}.nav-links a{min-height:40px}.mobile-menu-btn{display:none!important}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://leonvelazquez.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://leonvelazquez.github.io/contacto/"}]}, {"@type": "WebPage", "@id": "https://leonvelazquez.github.io/contacto/#page", "url": "https://leonvelazquez.github.io/contacto/", "name": "Contacto y cotización en 30 segundos | leonvelazquez", "inLanguage": "es-MX", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "León Velázquez"}}]}</script>
 <script>window.SITE_CFG={"email": "", "wa": "", "w3f": "8c9afc20-8d76-4a06-8026-a98e1b7faf81"};</script>
@@ -37,18 +36,21 @@
 <main>
 <nav class="breadcrumbs container" aria-label="Ruta"><a href="/">Inicio</a> / <span>Contacto</span></nav>
 <section class="section section-paper"><div class="container contact-grid"><div>
-<div class="kicker">Contacto</div><h1 style="font-family:var(--font-display);font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Cuéntame qué vendes y te respondo en menos de 24 horas hábiles.</h1>
+<div class="kicker">Contacto</div><h1 style="font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Cuéntame qué vendes y te respondo en menos de 24 horas hábiles.</h1>
 <p style="color:var(--ink-2)">Sin formularios largos. Con lo que me cuentes te mando por escrito una recomendación y un rango de inversión.</p>
 <div class="sla-box"><strong>Compromiso de respuesta: menos de 24 horas hábiles</strong><span>De lunes a viernes. Si escribes en fin de semana, respondo el siguiente día hábil.</span></div>
 <div class="direct-channels"><a class="btn btn-ink" href="/dossier/">Resumen para compras o dirección</a></div></div>
-<form class="contact-card" id="contact-page-form" data-form="contact" novalidate>
-<div class="field"><label for="contact-page-form-name">Nombre y negocio</label><input type="text" id="contact-page-form-name" name="name" autocomplete="name" placeholder="Ana Torres, Estudio Ana" aria-describedby="contact-page-form-name-err" required /><p class="field-error" id="contact-page-form-name-err" role="alert"></p></div>
-<div class="field"><label for="contact-page-form-contact">Tu WhatsApp o correo</label><input type="text" id="contact-page-form-contact" name="contact" autocomplete="email" autocapitalize="off" placeholder="477 123 4567 o ana@estudio.mx" aria-describedby="contact-page-form-contact-err" required /><p class="field-error" id="contact-page-form-contact-err" role="alert"></p></div>
-<div class="field"><label for="contact-page-form-type">Tipo de negocio</label><select id="contact-page-form-type" name="type">
-<option>Servicios o comercio</option><option>Industria o B2B</option><option>Hospitalidad o bienestar</option><option>Independiente</option></select></div>
-<div class="field"><label for="contact-page-form-goal">Qué quieres lograr, o qué página tienes hoy <span class="label-opt">(opcional)</span></label><textarea id="contact-page-form-goal" name="goal" rows="2"></textarea></div>
-<input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" /><button type="submit" class="btn btn-accent btn-lg" style="width:100%">Enviar mi mensaje</button>
-<p class="form-note">Llega directo a mi correo sin salir de esta página. Uso tus datos solo para responderte. <a href="/privacidad/">Aviso de privacidad</a>.</p>
+<form class="contact-card h-form" id="home-form" data-form="lead" method="POST" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="8c9afc20-8d76-4a06-8026-a98e1b7faf81" />
+<input type="hidden" name="subject" value="Cotización desde leonvelazquez.github.io" />
+<input type="hidden" name="from_name" value="Sitio web leonvelazquez" />
+<input type="hidden" name="redirect" value="https://leonvelazquez.github.io/gracias/" />
+<div class="field"><label for="home-form-name">Nombre</label><input type="text" id="home-form-name" name="name" autocomplete="name" placeholder="Ana Torres" aria-describedby="home-form-name-err" required minlength="2" /><p class="field-error" id="home-form-name-err" role="alert"></p></div>
+<div class="field"><label for="home-form-email">Correo</label><input type="email" id="home-form-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="ana@estudio.mx" aria-describedby="home-form-email-err" required /><p class="field-error" id="home-form-email-err" role="alert"></p></div>
+<div class="field"><label for="home-form-message">¿Qué vendes y qué quieres lograr?</label><textarea id="home-form-message" name="message" rows="4" placeholder="Tengo un estudio de yoga y quiero que me reserven en línea." aria-describedby="home-form-message-err" required minlength="5"></textarea><p class="field-error" id="home-form-message-err" role="alert"></p></div>
+<input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+<button type="submit" class="b-pill b-submit">Enviar mi mensaje</button>
+<p class="form-note">Te respondo por escrito en menos de 24 horas hábiles. Uso tus datos solo para responderte. <a href="/privacidad/">Aviso de privacidad</a>.</p>
 <div class="form-feedback" role="status" aria-live="polite"></div>
 
 </form></div></section>

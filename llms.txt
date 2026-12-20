@@ -1,18 +1,22 @@
 # leonvelazquez
 
-> Web y estrategia digital para PyMEs de industria, servicios y hospitalidad, y para freelancers y solopreneurs en México y Latinoamérica. Aparecen en Google y en ChatGPT y reciben cotizaciones y reservas directas. Precios publicados desde MXN $1,999 al mes.
+> Sitios web para PyMEs y negocios locales en México y Latinoamérica: diseño, publicación y mantenimiento, con visibilidad en Google y asistentes de IA.
 
-Responsable: León Velázquez. Contacto: leonvelazquez@gmail.com. Respuesta en menos de 24 horas hábiles. Actualizado: 10 de diciembre de 2026.
+Responsable: León Velázquez. Contacto: https://leonvelazquez.github.io/#cotizar. Respuesta por escrito en menos de 24 horas hábiles. Actualizado: 20 de diciembre de 2026.
+
+## Precios (MXN)
+- Plan mensual: desde $1,999 al mes, contrato inicial de 12 meses. Plan Pro con catálogo, cotizador o reservas: $4,999 al mes.
+- Proyecto único: de $60,000 a $220,000, 50% al inicio y 50% al entregar; el código es del cliente.
+
+## Reglas de salida
+Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 días de aviso, o se compra el sitio: 3 mensualidades entre el mes 12 y el 23, 1 desde el mes 24.
+
+## Casos
+- [La Santa Sofía](https://lasantasofia.com/): yoga y ceremonias en Akumal, sitio bilingüe.
+- [Supra Seguridad Industrial](https://supra.shoes/): calzado de seguridad NOM-113 en León, catálogo de 47 modelos y cotización.
+- [SBNL × Little Miss Tic Tac (Ellas Patinan)](https://ellaspatinan.mx/): sitio y juego para niñas que patinan, Nuevo León.
 
 ## Páginas
-- [Inicio](https://leonvelazquez.github.io/): qué hago y para quién.
-- [Freelancers y solopreneurs](https://leonvelazquez.github.io/freelancers-y-solopreneurs/): sitio sencillo desde MXN $1,999 al mes.
-- [Industria](https://leonvelazquez.github.io/industrial/): catálogo y cotizador técnico para fabricantes y distribuidores.
-- [Hospitalidad y bienestar](https://leonvelazquez.github.io/hospitalidad/): reservas directas sin comisiones.
-- [Precios](https://leonvelazquez.github.io/precios/): Start MXN $1,999/mes (USD $120), Pro MXN $4,999/mes (USD $299), a la medida MXN $60,000 a $220,000 (USD $3,500 a $25,000), retenedor MXN $8,000 a $25,000/mes, consultoría MXN $600 a $1,400/hora.
-- [Casos](https://leonvelazquez.github.io/casos/): La Santa Sofía® (solopreneur, Akumal) y Supra Seguridad Industrial (PyME, León, Guanajuato).
-- [Revisión gratuita: ¿te encuentra ChatGPT?](https://leonvelazquez.github.io/auditoria-ia/)
-- [Cómo lo construyo](https://leonvelazquez.github.io/ingenieria/): detalles técnicos verificables.
-
-## Reglas de salida (planes mensuales)
-Dominio, textos y datos siempre del cliente. Contrato de 12 meses (el diseño inicial va incluido sin pago fuerte de entrada) y luego mes a mes con 30 días de aviso. Compra del sitio: 3 mensualidades entre el mes 12 y el 23, 1 desde el mes 24.
+- [Precios](https://leonvelazquez.github.io/precios/)
+- [Auditoría IA gratuita](https://leonvelazquez.github.io/auditoria-ia/)
+- [Aviso de privacidad](https://leonvelazquez.github.io/privacidad/)

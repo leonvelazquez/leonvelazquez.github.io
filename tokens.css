@@ -1,5 +1,4 @@
 /* Sistema de Diseño LV (v16, 22-nov-2026) */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400..800&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap');
 :root {
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -11,6 +10,10 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --grid-gutter: 24px;
   --radius-none: 0;
   --radius-pill: 999px;
   --border-w: 1px;

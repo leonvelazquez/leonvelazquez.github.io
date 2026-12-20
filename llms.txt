@@ -12,7 +12,7 @@ Responsable: León Velázquez. Contacto: https://leonvelazquez.github.io/#cotiza
 Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 días de aviso, o se compra el sitio: 3 mensualidades entre el mes 12 y el 23, 1 desde el mes 24.
 
 ## Casos
-- [La Santa Sofía](https://lasantasofia.com/): yoga y ceremonias en Akumal, sitio bilingüe.
+- [Santa Sofía](https://lasantasofia.com/): yoga y ceremonias en Akumal, sitio bilingüe.
 - [Supra Seguridad Industrial](https://supra.shoes/): calzado de seguridad NOM-113 en León, catálogo de 47 modelos y cotización.
 - [SBNL × Little Miss Tic Tac (Ellas Patinan)](https://ellaspatinan.mx/): sitio y juego para niñas que patinan, Nuevo León.
 

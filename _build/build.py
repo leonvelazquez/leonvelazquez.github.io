@@ -301,7 +301,7 @@ def home():
         return f'''<li class="b-tile"><a class="b-img" href="{case}" aria-label="{name}"><img src="{img}" width="{w}" height="{h}" alt="{alt}"{pri} /></a>
 <div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="{case}">{name}</a>{ext_a}</div><p class="b-cap-sub">{result}</p></div></li>'''
     tiles = "\n".join([
-        tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "La Santa Sofía®", "Akumal · Reservas directas por WhatsApp sin comisiones.", "@@SANTA@@", "/casos/la-santa-sofia/", True),
+        tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "Santa Sofía®", "Akumal · Reservas directas por WhatsApp sin comisiones.", "@@SANTA@@", "/casos/la-santa-sofia/", True),
         tile("/assets/supra-escritorio.webp", 960, 600, "Sitio de Supra Seguridad Industrial", "Supra Seguridad Industrial", "León · Catálogo B2B con reglas técnicas y cotizador.", "@@SUPRA@@", "/casos/supra-seguridad-industrial/"),
         tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León · Sitio web y juego interactivo para comunidad.", "https://ellaspatinan.mx/", "/casos/"),
     ])
@@ -386,7 +386,7 @@ def solo():
 </div></div></section>
 
 <section class="section section-subtle"><div class="container">
-<div class="section-header"><div class="kicker">02 / Ejemplo real</div><h2>La Santa Sofía®: una persona, un sitio que vende por ella.</h2>
+<div class="section-header"><div class="kicker">02 / Ejemplo real</div><h2>Santa Sofía®: una persona, un sitio que vende por ella.</h2>
 <p>Sofía guía ceremonias y yoga privado en Akumal y en la Riviera Maya. Su sitio separa a quienes buscan una sesión para pareja o villa de quienes organizan eventos o retiros, muestra precios claros, con clases desde $20 USD, y le lleva los mensajes directo a WhatsApp.</p></div>
 <div class="hero-ctas"><a class="btn btn-accent" href="/casos/la-santa-sofia/">Leer el caso completo</a><a class="btn btn-paper" href="@@SANTA@@" target="_blank" rel="noopener">Visitar su sitio</a></div></div></section>
 
@@ -436,17 +436,17 @@ def hospitalidad():
     faqs = [
         ("¿Cómo consigo reservas directas sin pagar comisión a plataformas?", "Con un sitio propio que explique claro qué ofreces, cuánto cuesta y cómo reservar, y que lleve la consulta directo a tu WhatsApp o correo. Así la reserva no pasa por intermediarios."),
         ("¿Por qué separar a huéspedes y organizadores de eventos?", "Porque buscan cosas distintas. Una pareja quiere ver la experiencia y el precio; un organizador quiere logística, capacidad y condiciones. Dos caminos separados convierten mejor que uno mezclado."),
-        ("¿Sirve para un negocio de una sola persona?", "Sí. La Santa Sofía® es un ejemplo: una guía que atiende parejas, villas y retiros desde un solo sitio."),
+        ("¿Sirve para un negocio de una sola persona?", "Sí. Santa Sofía® es un ejemplo: una guía que atiende parejas, villas y retiros desde un solo sitio."),
     ]
     body = crumbs_html([("Hospitalidad y bienestar", "/hospitalidad/")]) + page_hero(
         "Para hoteles boutique, venues, retiros y bienestar", "Sitio web para hospitalidad y bienestar: más reservas directas, sin comisiones.",
         "Si ofreces estancias, ceremonias, retiros o experiencias, tu sitio puede recibir reservas y consultas directas de dos tipos de cliente: personas que quieren la experiencia y organizadores que arman eventos. Cada uno ve su camino, sus precios y un botón para escribirte.",
-        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-paper btn-lg" href="/casos/la-santa-sofia/">Ver caso La Santa Sofía®</a>') + f"""
+        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-paper btn-lg" href="/casos/la-santa-sofia/">Ver caso Santa Sofía®</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">01 / Qué incluye</div><h2>¿Qué debe tener el sitio de un negocio de hospitalidad?</h2></div>
 <div class="packs-grid"><article class="pack-card"><div><h3>Dos caminos claros</h3><ul class="check-list"><li>Una ruta para huéspedes y parejas.</li><li>Otra para organizadores, retiros y villas.</li><li>Resumen descargable para quien decide en equipo.</li></ul></div></article>
 <article class="pack-card"><div><h3>Confianza desde la primera pantalla</h3><ul class="check-list"><li>Precios visibles y política clara (por ejemplo, cambios por clima sin penalización).</li><li>Fotos, audio y video reales, sin sobreedición.</li><li>Formulario de 30 segundos y WhatsApp directo.</li></ul></div></article></div>
-<div class="callout"><strong>Ejemplo real:</strong> La Santa Sofía®, en Akumal, Quintana Roo. <a href="/casos/la-santa-sofia/" style="text-decoration:underline">Lee el caso completo</a>.</div>
+<div class="callout"><strong>Ejemplo real:</strong> Santa Sofía®, en Akumal, Quintana Roo. <a href="/casos/la-santa-sofia/" style="text-decoration:underline">Lee el caso completo</a>.</div>
 </div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Inversión</div><h2>¿Cuánto cuesta?</h2>
 <p>Para un negocio de una persona o un venue pequeño, el plan Start (MXN $1,999 al mes) o Pro (MXN $4,999 al mes) suele alcanzar. <a href="/precios/" style="text-decoration:underline">Ver precios</a>.</p></div></div></section>
@@ -500,11 +500,11 @@ def casos():
         "Casos reales", "Casos de estudio: dos negocios reales con sitio web que trabaja por ellos.",
         "Aquí explico qué problema tenía cada negocio, qué construí y qué señales de confianza incluye. Prefiero mostrarte menos y que sea verificable: ambos sitios están en línea.") + """
 <section class="section section-paper"><div class="container"><div class="packs-grid">
-<article class="pack-card"><div><span class="chip chip-accent">Solopreneur / Bienestar</span><h3>La Santa Sofía®</h3><p class="pack-desc">Ceremonias y yoga privado en Akumal. Una sola persona atendiendo parejas, villas y organizadores de retiros. Ver <a href="/hospitalidad/">sitios para hospitalidad</a> o <a href="/freelancers-y-solopreneurs/">para independientes</a>.</p></div><div class="pack-actions"><a class="btn btn-accent btn-sm" href="/casos/la-santa-sofia/">Leer el caso</a></div></article>
+<article class="pack-card"><div><span class="chip chip-accent">Solopreneur / Bienestar</span><h3>Santa Sofía®</h3><p class="pack-desc">Ceremonias y yoga privado en Akumal. Una sola persona atendiendo parejas, villas y organizadores de retiros. Ver <a href="/hospitalidad/">sitios para hospitalidad</a> o <a href="/freelancers-y-solopreneurs/">para independientes</a>.</p></div><div class="pack-actions"><a class="btn btn-accent btn-sm" href="/casos/la-santa-sofia/">Leer el caso</a></div></article>
 <article class="pack-card"><div><span class="chip chip-ink">PyME / Industria</span><h3>Supra Seguridad Industrial</h3><p class="pack-desc">Calzado de seguridad en León, Guanajuato. Catálogo técnico que se convierte en cotización con folio. ¿Tienes un negocio parecido? <a href="/industrial/">Sitios para industria</a>.</p></div><div class="pack-actions"><a class="btn btn-accent btn-sm" href="/casos/supra-seguridad-industrial/">Leer el caso</a></div></article>
 </div></div></section>""" + cta_band()
     layout("/casos/", "Casos de estudio de sitios web para PyMEs y solopreneurs | leonvelazquez",
-           "Dos casos reales: La Santa Sofía® (solopreneur de bienestar en Akumal) y Supra Seguridad Industrial (PyME industrial en León). Problema, solución y señales de confianza.",
+           "Dos casos reales: Santa Sofía® (solopreneur de bienestar en Akumal) y Supra Seguridad Industrial (PyME industrial en León). Problema, solución y señales de confianza.",
            body, crumbs=[("Casos", "/casos/")])
 
 
@@ -512,9 +512,9 @@ RESULT_NOTE = """<div class="callout"><strong>Sobre los resultados de negocio:</
 
 
 def caso_sofia():
-    body = crumbs_html([("Casos", "/casos/"), ("La Santa Sofía®", "/casos/la-santa-sofia/")]) + page_hero(
-        "Caso / Solopreneur de bienestar", "Caso La Santa Sofía®: un sitio que atiende parejas y organizadores de eventos por una sola persona.",
-        "La Santa Sofía® es un servicio de ceremonias mayas, yoga privado y retiros en Akumal y el corredor Cancún-Tulum, guiado por una sola persona. Su sitio separa a quienes buscan una experiencia de quienes organizan eventos, publica precios claros y lleva cada consulta a WhatsApp.",
+    body = crumbs_html([("Casos", "/casos/"), ("Santa Sofía®", "/casos/la-santa-sofia/")]) + page_hero(
+        "Caso / Solopreneur de bienestar", "Caso Santa Sofía®: un sitio que atiende parejas y organizadores de eventos por una sola persona.",
+        "Santa Sofía® es un servicio de ceremonias mayas, yoga privado y retiros en Akumal y el corredor Cancún-Tulum, guiado por una sola persona. Su sitio separa a quienes buscan una experiencia de quienes organizan eventos, publica precios claros y lleva cada consulta a WhatsApp.",
         f'<a class="btn btn-accent btn-lg" href="@@SANTA@@" target="_blank" rel="noopener">Visitar lasantasofia.com</a><a class="btn btn-paper btn-lg" href="/freelancers-y-solopreneurs/">Quiero algo así</a>') + f"""
 <section class="section section-paper"><div class="container"><div class="case-card"><div class="case-body">
 <div class="case-col"><h4>01 / El problema</h4><p>Una sola persona recibía mensajes de dos públicos muy distintos: parejas que querían una sesión privada y organizadores de bodas o retiros. Mezclarlos confundía a ambos y repetía las mismas preguntas antes de reservar.</p></div>
@@ -524,9 +524,9 @@ def caso_sofia():
 {testimonial('sofia')}<div style="margin-top:24px">{RESULT_NOTE}</div>
 <p style="margin-top:20px;color:var(--ink-2)">Este caso es el ejemplo de lo que puedo hacer para un solopreneur. <a href="/freelancers-y-solopreneurs/" style="text-decoration:underline">Conoce el plan para freelancers y solopreneurs</a>.</p></div></section>{cta_band()}
 """
-    layout("/casos/la-santa-sofia/", "Caso La Santa Sofía®: sitio web para una solopreneur de bienestar | leonvelazquez",
+    layout("/casos/la-santa-sofia/", "Caso Santa Sofía®: sitio web para una solopreneur de bienestar | leonvelazquez",
            "Cómo un sitio web separa a parejas y organizadores de eventos, publica precios claros y lleva cada consulta a WhatsApp para una guía de bienestar en Akumal.",
-           body, crumbs=[("Casos", "/casos/"), ("La Santa Sofía®", "/casos/la-santa-sofia/")])
+           body, crumbs=[("Casos", "/casos/"), ("Santa Sofía®", "/casos/la-santa-sofia/")])
 
 
 def caso_supra():
@@ -625,7 +625,7 @@ def dossier():
 <h2>1. Qué hago</h2><p>Diseño y programo sitios web para freelancers, solopreneurs y PyMEs que se encuentran en Google y en herramientas de IA (ChatGPT, Perplexity, Gemini) y convierten visitas en mensajes, cotizaciones o reservas.</p>
 <h2>2. Dos casos en producción</h2><ul>
 <li><strong>Supra Seguridad Industrial</strong> (León, Guanajuato): catálogo de 47 modelos certificados NOM-113 con comparador y solicitud de cotización con folio. <a href="@@SUPRA@@" style="text-decoration:underline">Ver sitio</a>.</li>
-<li><strong>La Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li></ul>
+<li><strong>Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li></ul>
 <h2>3. Precios</h2>
 <div class="table-wrap"><table class="compare-table"><thead><tr><th>Modelo</th><th>MXN</th><th>USD</th><th>Qué incluye</th></tr></thead><tbody>
 <tr><td>Start (mensual)</td><td>$1,999 al mes</td><td>$120 al mes</td><td>Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
@@ -687,7 +687,7 @@ Responsable: León Velázquez. {contacto}Contacto: {SITE}/#cotizar. Respuesta po
 Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 días de aviso, o se compra el sitio: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.
 
 ## Casos
-- [La Santa Sofía]({SANTA}): yoga y ceremonias en Akumal, sitio bilingüe.
+- [Santa Sofía]({SANTA}): yoga y ceremonias en Akumal, sitio bilingüe.
 - [Supra Seguridad Industrial]({SUPRA}): calzado de seguridad NOM-113 en León, catálogo de 47 modelos y cotización.
 - [SBNL × Little Miss Tic Tac (Ellas Patinan)](https://ellaspatinan.mx/): sitio y juego para niñas que patinan, Nuevo León.
 

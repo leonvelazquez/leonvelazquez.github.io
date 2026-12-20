@@ -157,7 +157,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:locale" content="es_MX" />
 {FONT_HOME}
-<link rel="stylesheet" href="/styles.css?v=23" />
+<link rel="stylesheet" href="/styles.css?v=24" />
 <noscript><style>.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}</style></noscript>
 <script type="application/ld+json">{ld}</script>
 <script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
@@ -177,7 +177,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <nav aria-label="Pie de página">{mail}<a href="/precios/">Precios</a><a href="/auditoria-ia/">Auditoría IA</a><a href="/precios/#salida">Reglas de salida</a><a href="/privacidad/">Aviso de privacidad</a></nav></div>
 <div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{UPDATED_ISO}">{UPDATED}</time></span></div>
 </div></footer>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=24" defer></script>
 </body>
 </html>
 """
@@ -253,7 +253,7 @@ def pricing_cards():
 <article class="price-card"><div><div class="price-model">Proyecto único / cupo limitado</div><h3>A la medida</h3>
 <div class="price-amount">Desde MXN $60,000</div><div class="price-period">hasta MXN $220,000 (USD $3,500 a $25,000). Pagas 50% al inicio y 50% al entregar.</div>
 <div class="price-target"><strong>Ideal para:</strong> empresas con procesos propios: cotizaciones técnicas, carga de pedidos, conexión con sus sistemas.</div>
-<ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li><li>Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha</strong> (inversión superior, cupo limitado).</li></ul></div>
+<ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li><li>Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza</strong> (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: inversión superior, cupo limitado).</li></ul></div>
 <div><p class="ownership-note">Hosting y mantenimiento se cotizan aparte.</p><a class="btn btn-ink" style="width:100%" href="/contacto/">Pedir alcance</a></div></article>
 </div>"""
 
@@ -284,7 +284,7 @@ def home():
         ("¿Y si quiero cancelar?", f"Tu dominio, textos y datos son tuyos. El contrato inicial es de 12 meses; después cancelas con 30 días de aviso o compras el sitio completo: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24."),
         ("¿En cuánto tiempo queda listo?", "Depende del contenido y del alcance. Te doy la fecha por escrito junto con la cotización, que llega en menos de 24 horas hábiles."),
         ("¿Para quién es?", "Para PyMEs y negocios locales de servicios, comercio, industria, hospitalidad y bienestar, y para quienes trabajan por su cuenta."),
-        ("¿Cuándo conviene sumar la dirección creativa y el toque humano de Mirtha?", "Los planes mensuales resuelven toda la operación digital y la estrategia de tu negocio. Cuando tu marca busca además dirección creativa, identidad visual de autor e ilustración hecha a mano (un toque humano irreplicable por IA), sumamos el trabajo de Mirtha como proyecto a medida con mayor inversión y cupo limitado."),
+        ("¿Cuándo conviene sumar la dirección creativa y el toque humano de Mirtha de la Garza?", "Los planes mensuales resuelven toda la operación digital y la estrategia de tu negocio. Cuando tu marca busca además dirección creativa, identidad visual de autor e ilustración hecha a mano (un toque humano irreplicable por IA), sumamos el trabajo de Mirtha de la Garza, creadora de Quiero Posh (https://www.instagram.com/quieroposh/), como proyecto a medida con mayor inversión y cupo limitado."),
     ]
     incluye = [
         ("Diseño a tu medida", "Un sitio que refleja tu negocio, pensado para el pulgar y ligero para que cargue rápido."),
@@ -325,7 +325,7 @@ def home():
 <ul class="b-rows b-prices">
 <li><h3>Start</h3><p><strong>MXN $1,999 al mes.</strong> Sitio de hasta 5 secciones, WhatsApp y formulario. Contrato inicial de 12 meses, sin pago fuerte de entrada.</p></li>
 <li><h3>Pro</h3><p><strong>MXN $4,999 al mes.</strong> Catálogo, cotizador o reservas, y reporte mensual. Hosting, SSL, respaldos, soporte y SEO local incluidos en ambos planes.</p></li>
-<li><h3>Proyecto único</h3><p><strong>Desde MXN $60,000, hasta $220,000.</strong> 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte. Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha</strong> (identidad visual de autor y toque humano irreplicable por IA, con inversión superior y cupo limitado).</p></li>
+<li><h3>Proyecto único</h3><p><strong>Desde MXN $60,000, hasta $220,000.</strong> 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte. Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza</strong> (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: identidad visual de autor y toque humano irreplicable por IA, con inversión superior y cupo limitado).</p></li>
 </ul>
 <h2 id="salida" class="b-h2-sub">Reglas de salida: nadie queda atrapado</h2>
 <ul class="b-rows">
@@ -342,7 +342,7 @@ def home():
 
 <section class="b-sec" id="cotizar"><h2>Contacto</h2>
 <div class="b-contact"><div><p class="b-claim">Cuéntame qué vendes y te respondo por escrito en menos de 24 h hábiles.</p>
-<figure class="b-founder"><img src="/assets/leon-velazquez.jpg?v=22" width="960" height="640" loading="lazy" alt="León Velázquez" /><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de Mirtha.</figcaption></figure></div>
+<figure class="b-founder"><button type="button" class="b-photo-btn" data-lightbox="/assets/leon-velazquez.jpg?v=24" data-alt="León Velázquez" aria-label="Ampliar foto de León Velázquez"><img src="/assets/leon-velazquez.jpg?v=24" width="960" height="640" loading="lazy" alt="León Velázquez" /><span class="b-photo-hint" aria-hidden="true">+ Ampliar</span></button><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de <strong>Mirtha de la Garza</strong> (<a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>).</figcaption></figure></div>
 {lead_form()}
 </div></section>
 """
@@ -481,11 +481,11 @@ def precios():
 {EXIT_TERMS}</div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Comparativo</div><h2>Mensualidad o proyecto único: ¿cuál me conviene?</h2></div>
 <div class="table-wrap"><table class="compare-table"><thead><tr><th>Criterio</th><th>Start</th><th>Pro</th><th>A la medida</th></tr></thead><tbody>
-<tr><td>Pago inicial</td><td>Bajo</td><td>Bajo</td><td>50% al inicio, 50% al entregar</td></tr>
-<tr><td>Hosting, seguridad y soporte</td><td>Incluidos</td><td>Incluidos</td><td>Se cotizan aparte</td></tr>
-<tr><td>Quién es dueño del código</td><td>Licencia mientras pagas; opción de compra desde el mes 12</td><td>Igual que Start</td><td>Tú, desde el lanzamiento</td></tr>
-<tr><td>Dominio, textos y datos</td><td>Tuyos siempre</td><td>Tuyos siempre</td><td>Tuyos siempre</td></tr>
-<tr><td>Catálogo, cotizador o reservas</td><td>Formulario y WhatsApp</td><td>Sí</td><td>Con reglas propias y conexión a tus sistemas</td></tr></tbody></table></div></div></section>
+<tr><td>Pago inicial</td><td data-label="Start">Bajo</td><td data-label="Pro">Bajo</td><td data-label="A la medida">50% al inicio, 50% al entregar</td></tr>
+<tr><td>Hosting, seguridad y soporte</td><td data-label="Start">Incluidos</td><td data-label="Pro">Incluidos</td><td data-label="A la medida">Se cotizan aparte</td></tr>
+<tr><td>Quién es dueño del código</td><td data-label="Start">Licencia mientras pagas; opción de compra desde el mes 12</td><td data-label="Pro">Igual que Start</td><td data-label="A la medida">Tú, desde el lanzamiento</td></tr>
+<tr><td>Dominio, textos y datos</td><td data-label="Start">Tuyos siempre</td><td data-label="Pro">Tuyos siempre</td><td data-label="A la medida">Tuyos siempre</td></tr>
+<tr><td>Catálogo, cotizador o reservas</td><td data-label="Start">Formulario y WhatsApp</td><td data-label="Pro">Sí</td><td data-label="A la medida">Con reglas propias y conexión a tus sistemas</td></tr></tbody></table></div></div></section>
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">Preguntas</div><h2>Dudas sobre precios.</h2></div>{faq_html(FAQ_PRICING)}</div></section>
 <div class="container"><p><a href="/dossier/">Resumen de una hoja para compras o dirección</a></p></div>
 {cta_band("¿No sabes cuál plan te conviene? Cuéntame y te recomiendo uno.")}
@@ -659,10 +659,10 @@ def dossier():
 <li><strong>SBNL × Little Miss Tic Tac</strong> (Nuevo León): portada editorial y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
 <h2>3. Precios</h2>
 <div class="table-wrap"><table class="compare-table"><thead><tr><th>Modelo</th><th>MXN</th><th>USD</th><th>Qué incluye</th></tr></thead><tbody>
-<tr><td>Start (mensual)</td><td>$1,999 al mes</td><td>$120 al mes</td><td>Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
-<tr><td>Pro (mensual)</td><td>$4,999 al mes</td><td>$299 al mes</td><td>Catálogo, cotizador o reservas, reporte mensual, mejoras</td></tr>
-<tr><td>A la medida (único)</td><td>$60,000 a $220,000</td><td>$3,500 a $25,000</td><td>50% al inicio y 50% al entregar; código 100% del cliente. Opción de sumar Dirección Creativa e Ilustración hecha a mano por Mirtha (inversión superior, cupo limitado).</td></tr>
-<tr><td>Retenedor</td><td>$8,000 a $25,000 al mes</td><td>$500 a $2,500 al mes</td><td>Mejoras continuas de visibilidad y conversión</td></tr></tbody></table></div>
+<tr><td>Start (mensual)</td><td data-label="MXN">$1,999 al mes</td><td data-label="USD">$120 al mes</td><td data-label="Qué incluye">Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
+<tr><td>Pro (mensual)</td><td data-label="MXN">$4,999 al mes</td><td data-label="USD">$299 al mes</td><td data-label="Qué incluye">Catálogo, cotizador o reservas, reporte mensual, mejoras</td></tr>
+<tr><td>A la medida (único)</td><td data-label="MXN">$60,000 a $220,000</td><td data-label="USD">$3,500 a $25,000</td><td data-label="Qué incluye">50% al inicio y 50% al entregar; código 100% del cliente. Opción de sumar Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: inversión superior, cupo limitado).</td></tr>
+<tr><td>Retenedor</td><td data-label="MXN">$8,000 a $25,000 al mes</td><td data-label="USD">$500 a $2,500 al mes</td><td data-label="Qué incluye">Mejoras continuas de visibilidad y conversión</td></tr></tbody></table></div>
 <h2>4. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
 <h2>5. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
 <h2>6. Contacto</h2><p><a href="/contacto/" style="text-decoration:underline">formulario de 30 segundos</a>. <button type="button" class="btn btn-accent btn-sm no-print" id="dossier-print-btn" data-track="dossier-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
@@ -690,7 +690,7 @@ def privacidad():
 
 
 def not_found():
-    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=23" /></head>
+    html = f"""<!DOCTYPE html><html lang="es" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>404: página no encontrada | {BRAND}</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />{FONT_HOME}<link rel="stylesheet" href="/styles.css?v=24" /></head>
 <body><main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 24px"><article style="max-width:520px;width:100%;background:var(--bg);border:1px solid var(--line);padding:34px">
 <div class="kicker">Error 404</div><h1 style="font-size:34px;font-weight:400;line-height:1.15;margin:0 0 12px">{SLOGAN}</h1>
 <p style="color:var(--ink-2);margin:0 0 22px">Esta página no existe o cambió de lugar. Vuelve al inicio.</p><a href="/" class="btn btn-accent">Ir al inicio</a></article></main></body></html>"""

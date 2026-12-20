@@ -255,4 +255,36 @@
       }
     });
   });
+
+  // Lightbox nativo para ampliar retrato del fundador
+  var lbTriggers = document.querySelectorAll("[data-lightbox]");
+  if (lbTriggers.length && typeof HTMLDialogElement === "function") {
+    var dlg = document.createElement("dialog");
+    dlg.className = "b-lightbox";
+    dlg.setAttribute("aria-label", "Foto ampliada");
+    var bar = document.createElement("div");
+    bar.className = "b-lightbox-bar";
+    var cap = document.createElement("span");
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn btn-sm";
+    closeBtn.textContent = "Cerrar ×";
+    closeBtn.addEventListener("click", function () { dlg.close(); });
+    bar.appendChild(cap);
+    bar.appendChild(closeBtn);
+    var bigImg = document.createElement("img");
+    dlg.appendChild(bar);
+    dlg.appendChild(bigImg);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    document.body.appendChild(dlg);
+    lbTriggers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var alt = btn.getAttribute("data-alt") || "";
+        bigImg.src = btn.getAttribute("data-lightbox");
+        bigImg.alt = alt;
+        cap.textContent = alt;
+        dlg.showModal();
+      });
+    });
+  }
 })();

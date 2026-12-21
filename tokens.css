@@ -1,82 +1,16 @@
-/* Sistema de Diseño LV (v16, 22-nov-2026) */
-:root {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Hanken Grotesk", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --space-32: 128px;
-  --grid-gutter: 24px;
-  --radius-none: 0;
-  --radius-pill: 999px;
-  --border-w: 1px;
-  --border-w-strong: 2px;
-  --display-xl-size: 64px;
-  --display-xl-line: 68px;
-  --display-xl-weight: 700;
-  --display-l-size: 40px;
-  --display-l-line: 44px;
-  --display-l-weight: 700;
-  --display-m-size: 28px;
-  --display-m-line: 32px;
-  --display-m-weight: 700;
-  --title-size: 20px;
-  --title-line: 26px;
-  --title-weight: 700;
-  --body-l-size: 18px;
-  --body-l-line: 28px;
-  --body-l-weight: 400;
-  --body-size: 16px;
-  --body-line: 24px;
-  --body-weight: 400;
-  --caption-size: 14px;
-  --caption-line: 20px;
-  --caption-weight: 400;
-  --label-size: 11px;
-  --label-line: 16px;
-  --label-weight: 500;
-  --data-size: 13px;
-  --data-line: 20px;
-  --data-weight: 400;
-  --surface-100: #eef0f4;
-  --surface-200: #e1e4eb;
-  --surface-card: #ffffff;
-  --ink: #131313;
-  --ink-2: #3a3a3a;
-  --ink-3: #4b5160;
-  --border: var(--ink);
-  --hairline: #cdd2dc;
-  --accent: #ffd60a;
-  --on-accent: #131313;
-  --live: #8b1018;
-  --on-live: #ffffff;
-  --focus: #131313;
-  --shadow-hard: 4px 4px 0 0 #131313;
-  --shadow-hard-sm: 2px 2px 0 0 #131313;
-  --shadow-accent: 4px 4px 0 0 #ffd60a;
+/* Sistema de Diseño v24.0.0 (editorial suizo). Referencia: LV inc/web-notas/SISTEMA-DISENO-v24.md */
+:root{
+  /* primitivos */
+  --gray-0:#fff; --gray-50:#f7f7f7; --gray-300:#d4d4d4; --gray-500:#737373;
+  --gray-600:#525252; --gray-800:#262626; --gray-900:#121212;
+  /* semánticos */
+  --bg:var(--gray-0); --alt:var(--gray-50); --hl:var(--gray-300);
+  --ink:var(--gray-900); --ink2:var(--gray-800); --ink3:var(--gray-600);
+  --placeholder:var(--gray-500); --on-ink:#fff;
+  --accent-hand:var(--ink);
+  --border:1px solid var(--ink); --radius:0;
+  --pad:32px; --gap-x:32px; --gap-y:20px;
+  --f:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --t-body:18px; --t-lh:1.6; --t-label:13px;
 }
-:root[data-theme="dark"] {
-  --surface-100: #0a0a0a;
-  --surface-200: #1c1c1c;
-  --surface-card: #111111;
-  --ink: #fafafa;
-  --ink-2: #c9c9c9;
-  --ink-3: #9a9a9a;
-  --border: var(--ink);
-  --hairline: #2a2a2a;
-  --accent: #ffd60a;
-  --on-accent: #131313;
-  --live: #c2272d;
-  --on-live: #ffffff;
-  --focus: #ffd60a;
-  --shadow-hard: 4px 4px 0 0 #fafafa;
-  --shadow-hard-sm: 2px 2px 0 0 #fafafa;
-  --shadow-accent: 4px 4px 0 0 #ffd60a;
-}
+@media (max-width:960px){:root{--pad:16px;--t-body:17px}}

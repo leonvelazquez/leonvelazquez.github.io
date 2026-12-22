@@ -38,4 +38,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://leonvelazquez.github.io/sitemap.xml

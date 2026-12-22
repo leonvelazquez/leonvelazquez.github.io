@@ -158,7 +158,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <meta property="og:locale" content="es_MX" />
 {FONT_HOME}
 <link rel="stylesheet" href="/styles.css?v=25" />
-<noscript><style>.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}</style></noscript>
+<noscript><style>@media (max-width:960px){{.header-inner{{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}}.nav-links{{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:0 14px!important;border:0!important;padding:0!important;width:100%}}.nav-links a{{min-height:40px}}.mobile-menu-btn{{display:none!important}}}}</style></noscript>
 <script type="application/ld+json">{ld}</script>
 <script>window.SITE_CFG={json.dumps({"email": EMAIL, "wa": WHATSAPP, "w3f": W3F_KEY})};</script>
 {analytics_head()}
@@ -700,7 +700,7 @@ def not_found():
 def seo_files():
     urls = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod><priority>{pr}</priority></url>" for p, pr in PAGES)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
-    bots = ["*", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Google-Extended", "Googlebot", "Bingbot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Perplexity-User", "anthropic-ai"]
+    bots = ["*", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Google-Extended", "Googlebot", "Bingbot", "ClaudeBot", "Claude-SearchBot", "Claude-User", "Perplexity-User", "anthropic-ai", "CCBot"]
     robots = "# Acceso abierto para buscadores y asistentes de IA\n" + "\n".join(f"User-agent: {b}\nAllow: /\n" for b in bots) + f"\nSitemap: {SITE}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     contacto = f"Correo: {EMAIL}. " if EMAIL else ""

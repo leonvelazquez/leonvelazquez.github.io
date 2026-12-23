@@ -14,8 +14,8 @@ CONTACTO_ARCO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'por el <a
 WHATSAPP = ""                          # formato internacional sin + ni espacios, ej. 5214771234567
 BRAND = "leonvelazquez"
 SLOGAN = "Menos ruido, más señal."
-UPDATED = "20 de diciembre de 2026"
-UPDATED_ISO = "2026-12-20"
+UPDATED = "22 de diciembre de 2026"
+UPDATED_ISO = "2026-12-22"
 SUPRA = "https://supra.shoes/"
 SANTA = "https://lasantasofia.com/"
 W3F_KEY = "8c9afc20-8d76-4a06-8026-a98e1b7faf81"          # Access key gratis de web3forms.com. Si está vacío, el formulario abre correo/WhatsApp.
@@ -303,7 +303,7 @@ def home():
     tiles = "\n".join([
         tile("/assets/sofia-escritorio.webp", 960, 600, "Portada de lasantasofia.com", "Santa Sofía®", "Akumal · Reservas directas por WhatsApp sin comisiones.", "@@SANTA@@", "/casos/la-santa-sofia/", True),
         tile("/assets/supra-escritorio.webp", 960, 600, "Sitio de Supra Seguridad Industrial", "Supra Seguridad Industrial", "León · Catálogo B2B con reglas técnicas y cotizador.", "@@SUPRA@@", "/casos/supra-seguridad-industrial/"),
-        tile("/assets/sbnl-escritorio.webp", 1200, 750, "Sitio y juego de SBNL × Little Miss Tic Tac", "SBNL × Little Miss Tic Tac", "Nuevo León · Sitio web y juego interactivo para comunidad.", "https://ellaspatinan.mx/", "/casos/sbnl/"),
+        tile("/assets/ellas-patinan-escritorio.webp", 1200, 750, "Sitio y juego de Ellas Patinan", "Ellas Patinan", "Sitio web y juego interactivo para inspirar a más niñas a patinar.", "https://ellaspatinan.mx/", "/casos/ellas-patinan/"),
     ])
     rows_inc = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in incluye)
     body = f"""
@@ -504,11 +504,11 @@ def casos():
 <div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/la-santa-sofia/">Santa Sofía®</a><a class="b-cap-ext" href="@@SANTA@@" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">Akumal · Reservas directas por WhatsApp sin comisiones.</p></div></li>
 <li class="b-tile"><a class="b-img" href="/casos/supra-seguridad-industrial/" aria-label="Supra Seguridad Industrial"><img src="/assets/supra-escritorio.webp" width="960" height="600" alt="Sitio de Supra Seguridad Industrial" loading="lazy" /></a>
 <div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/supra-seguridad-industrial/">Supra Seguridad Industrial</a><a class="b-cap-ext" href="@@SUPRA@@" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">León · Catálogo B2B con reglas técnicas y cotizador.</p></div></li>
-<li class="b-tile"><a class="b-img" href="/casos/sbnl/" aria-label="SBNL × Little Miss Tic Tac"><img src="/assets/sbnl-escritorio.webp" width="1200" height="750" alt="Sitio y juego de SBNL × Little Miss Tic Tac" loading="lazy" /></a>
-<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/sbnl/">SBNL × Little Miss Tic Tac</a><a class="b-cap-ext" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">Nuevo León · Sitio web y juego interactivo para comunidad.</p></div></li>
+<li class="b-tile"><a class="b-img" href="/casos/ellas-patinan/" aria-label="Ellas Patinan"><img src="/assets/ellas-patinan-escritorio.webp" width="1200" height="750" alt="Sitio y juego de Ellas Patinan" loading="lazy" /></a>
+<div class="b-cap"><div class="b-cap-top"><a class="b-cap-title" href="/casos/ellas-patinan/">Ellas Patinan</a><a class="b-cap-ext" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Sitio ↗</a></div><p class="b-cap-sub">Sitio web y juego interactivo para inspirar a más niñas a patinar.</p></div></li>
 </ul></div></div></section>""" + cta_band()
     layout("/casos/", "Casos de estudio de sitios web para PyMEs y proyectos | leonvelazquez",
-           "Tres proyectos reales en línea: Santa Sofía® (Akumal), Supra Seguridad Industrial (León) y SBNL × Little Miss Tic Tac (Nuevo León).",
+           "Tres proyectos reales en línea: Santa Sofía® (Akumal), Supra Seguridad Industrial (León) y Ellas Patinan.",
            body, crumbs=[("Casos", "/casos/")])
 
 
@@ -554,26 +554,26 @@ def caso_supra():
            body, crumbs=[("Casos", "/casos/"), ("Supra Seguridad Industrial", "/casos/supra-seguridad-industrial/")])
 
 
-def caso_sbnl():
-    body = crumbs_html([("Casos", "/casos/"), ("SBNL × Little Miss Tic Tac", "/casos/sbnl/")]) + page_hero(
-        "Caso / Sitio y juego interactivo", "Caso SBNL × Little Miss Tic Tac: un sitio y juego web hechos para una comunidad real.",
-        "Proyecto para la comunidad de niñas que patinan en Nuevo León (ellaspatinan.mx). Combina una portada clara y de alto impacto visual con un juego interactivo ligero que corre directo en el navegador del celular, sin descargas ni registros.",
+def caso_ellas_patinan():
+    body = crumbs_html([("Casos", "/casos/"), ("Ellas Patinan", "/casos/ellas-patinan/")]) + page_hero(
+        "Caso / Sitio y juego interactivo", "Caso Ellas Patinan: un sitio y juego web hechos para inspirar a más niñas a patinar.",
+        "Proyecto abierto para que cada vez más niñas se suban a la patineta (ellaspatinan.mx). Combina una portada clara y de alto impacto visual con un taller de stickers y un juego interactivo ligero que corre directo en el navegador, sin descargas ni registros.",
         '<a class="btn btn-accent btn-lg" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Visitar ellaspatinan.mx</a><a class="btn btn-paper btn-lg" href="/contacto/">Quiero algo así</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="case-media-grid">
-<figure class="case-media-item"><img src="/assets/sbnl-escritorio.webp" width="1200" height="750" alt="Portada de ellaspatinan.mx" fetchpriority="high" /><figcaption>Portada principal de SBNL × Little Miss Tic Tac.</figcaption></figure>
-<figure class="case-media-item"><img src="/assets/sbnl-juego.webp" width="1200" height="750" alt="Juego interactivo en el navegador de ellaspatinan.mx" loading="lazy" /><figcaption>Juego interactivo en el navegador, sin instalar apps.</figcaption></figure>
+<figure class="case-media-item"><img src="/assets/ellas-patinan-escritorio.webp" width="1200" height="750" alt="Portada de ellaspatinan.mx" fetchpriority="high" /><figcaption>Portada principal de Ellas Patinan.</figcaption></figure>
+<figure class="case-media-item"><img src="/assets/ellas-patinan-juego.webp" width="1200" height="750" alt="Juego interactivo en el navegador de ellaspatinan.mx" loading="lazy" /><figcaption>Juego interactivo en el navegador, sin instalar apps.</figcaption></figure>
 </div>
 <div class="case-card"><div class="case-body">
-<div class="case-col"><h4>01 / El reto</h4><p>Dar a una comunidad joven un hogar propio fuera de las redes sociales: atractivo desde el primer segundo, fácil de abrir desde el celular y capaz de invitar a volver sin depender de algoritmos.</p></div>
-<div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Portada editorial</strong> con tipografía de alto contraste y carga rápida.</li><li><strong>Juego interactivo en navegador</strong> ligero, sin descargas ni cuentas.</li><li><strong>Dominio propio</strong> (.mx y .com) pensado para crecer con la comunidad.</li></ul></div>
-<div class="case-col"><h4>03 / Por qué importa</h4><ul class="case-specs"><li>Demuestra que el sitio puede ser una experiencia interactiva, no solo texto.</li><li>Funciona en celular sin pedir permisos ni instalar nada.</li><li>Sitio publicado y verificable en ellaspatinan.mx.</li></ul></div>
+<div class="case-col"><h4>01 / El reto</h4><p>Dar a una comunidad un hogar propio fuera de las redes sociales: atractivo desde el primer segundo, fácil de abrir desde el celular o iPad y capaz de invitar a jugar sin depender de algoritmos.</p></div>
+<div class="case-col"><h4>02 / Qué se construyó</h4><ul class="case-specs"><li><strong>Portada editorial</strong> con tipografía de alto contraste y carga rápida.</li><li><strong>Taller 2D y juego interactivo en navegador</strong> ligeros, sin descargas ni cuentas.</li><li><strong>Dominio propio</strong> (.mx y .com) pensado para crecer con la comunidad.</li></ul></div>
+<div class="case-col"><h4>03 / Por qué importa</h4><ul class="case-specs"><li>Demuestra que el sitio puede ser una experiencia interactiva, no solo texto.</li><li>Funciona en celular e iPad sin pedir permisos ni instalar nada.</li><li>Sitio publicado y verificable en ellaspatinan.mx.</li></ul></div>
 </div></div>
 <div style="margin-top:24px">{RESULT_NOTE}</div></div></section>{cta_band("¿Tienes una idea de sitio o experiencia interactiva?")}
 """
-    layout("/casos/sbnl/", "Caso SBNL × Little Miss Tic Tac: sitio web y juego interactivo | leonvelazquez",
-           "Cómo se construyó ellaspatinan.mx: portada editorial y juego interactivo ligero en el navegador para la comunidad de niñas que patinan en Nuevo León.",
-           body, crumbs=[("Casos", "/casos/"), ("SBNL × Little Miss Tic Tac", "/casos/sbnl/")])
+    layout("/casos/ellas-patinan/", "Caso Ellas Patinan: sitio web y juego interactivo | leonvelazquez",
+           "Cómo se construyó ellaspatinan.mx: portada editorial, taller de stickers y juego interactivo ligero en el navegador.",
+           body, crumbs=[("Casos", "/casos/"), ("Ellas Patinan", "/casos/ellas-patinan/")])
 
 
 def auditoria():
@@ -656,7 +656,7 @@ def dossier():
 <h2>2. Tres proyectos en producción</h2><ul>
 <li><strong>Supra Seguridad Industrial</strong> (León, Guanajuato): catálogo de 47 modelos certificados NOM-113 con comparador y solicitud de cotización con folio. <a href="@@SUPRA@@" style="text-decoration:underline">Ver sitio</a>.</li>
 <li><strong>Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li>
-<li><strong>SBNL × Little Miss Tic Tac</strong> (Nuevo León): portada editorial y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
+<li><strong>Ellas Patinan</strong>: portada editorial, taller de stickers y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
 <h2>3. Precios</h2>
 <div class="table-wrap"><table class="compare-table"><thead><tr><th>Modelo</th><th>MXN</th><th>USD</th><th>Qué incluye</th></tr></thead><tbody>
 <tr><td>Start (mensual)</td><td data-label="MXN">$1,999 al mes</td><td data-label="USD">$120 al mes</td><td data-label="Qué incluye">Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
@@ -720,7 +720,7 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 ## Casos
 - [Santa Sofía]({SANTA}): yoga y ceremonias en Akumal, sitio bilingüe.
 - [Supra Seguridad Industrial]({SUPRA}): calzado de seguridad NOM-113 en León, catálogo de 47 modelos y cotización.
-- [SBNL × Little Miss Tic Tac (Ellas Patinan)](https://ellaspatinan.mx/): sitio y juego para niñas que patinan, Nuevo León.
+- [Ellas Patinan](https://ellaspatinan.mx/): sitio y juego interactivo en navegador para inspirar a más niñas a patinar.
 
 ## Páginas
 - [Precios]({SITE}/precios/)
@@ -730,7 +730,7 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 
 
 if __name__ == "__main__":
-    for f in (home, gracias, privacidad, solo, industrial, hospitalidad, precios, casos, caso_sofia, caso_supra, caso_sbnl, auditoria, ingenieria, contacto, dossier):
+    for f in (home, gracias, privacidad, solo, industrial, hospitalidad, precios, casos, caso_sofia, caso_supra, caso_ellas_patinan, auditoria, ingenieria, contacto, dossier):
         f()
     not_found()
     seo_files()

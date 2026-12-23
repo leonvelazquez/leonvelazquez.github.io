@@ -2,7 +2,7 @@
 
 > Sitios web para PyMEs y negocios locales en México y Latinoamérica: diseño, publicación y mantenimiento, con visibilidad en Google y asistentes de IA.
 
-Responsable: León Velázquez. Contacto: https://leonvelazquez.github.io/#cotizar. Respuesta por escrito en menos de 24 horas hábiles. Actualizado: 20 de diciembre de 2026.
+Responsable: León Velázquez. Contacto: https://leonvelazquez.github.io/#cotizar. Respuesta por escrito en menos de 24 horas hábiles. Actualizado: 22 de diciembre de 2026.
 
 ## Precios (MXN)
 - Plan mensual: desde $1,999 al mes, contrato inicial de 12 meses. Plan Pro con catálogo, cotizador o reservas: $4,999 al mes.
@@ -14,7 +14,7 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 ## Casos
 - [Santa Sofía](https://lasantasofia.com/): yoga y ceremonias en Akumal, sitio bilingüe.
 - [Supra Seguridad Industrial](https://supra.shoes/): calzado de seguridad NOM-113 en León, catálogo de 47 modelos y cotización.
-- [SBNL × Little Miss Tic Tac (Ellas Patinan)](https://ellaspatinan.mx/): sitio y juego para niñas que patinan, Nuevo León.
+- [Ellas Patinan](https://ellaspatinan.mx/): sitio y juego interactivo en navegador para inspirar a más niñas a patinar.
 
 ## Páginas
 - [Precios](https://leonvelazquez.github.io/precios/)

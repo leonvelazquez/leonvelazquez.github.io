@@ -10,7 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ---------------- CONFIGURACIÓN (edita aquí) ----------------
 SITE = "https://leonvelazquez.github.io"
 EMAIL = ""                             # correo del dominio propio (hola@tudominio.com). Vacío: no se muestra correo
-CONTACTO_ARCO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'por el <a href="/auditoria-ia/">formulario de la revisión gratuita</a>'
+PRIVACY_EMAIL = "leonvelazquez+privacidad@gmail.com"   # solo para el aviso de privacidad (ARCO)
+CONTACTO_ARCO = f'<a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
 WHATSAPP = ""                          # formato internacional sin + ni espacios, ej. 5214771234567
 BRAND = "leonvelazquez"
 SLOGAN = "Menos ruido, más señal."

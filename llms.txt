@@ -13,5 +13,4 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 - [Ellas Patinan](https://ellaspatinan.mx/): sitio y juego interactivo en navegador para inspirar a más niñas a patinar.
 
 ## Páginas
-- [Auditoría IA gratuita](https://leonvelazquez.github.io/auditoria-ia/)
 - [Aviso de privacidad](https://leonvelazquez.github.io/privacidad/)

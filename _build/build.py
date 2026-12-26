@@ -173,7 +173,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 </main>
 <footer class="site-footer v2-footer"><div class="container">
 <div class="v2-footer-row"><div><span class="brand-wordmark">{BRAND}</span><p>{SLOGAN}</p></div>
-<nav aria-label="Pie de página">{mail}<a href="/auditoria-ia/">Auditoría IA</a><a href="/#salida">Reglas de salida</a><a href="/privacidad/">Aviso de privacidad</a></nav></div>
+<nav aria-label="Pie de página">{mail}<a href="/#salida">Reglas de salida</a><a href="/privacidad/">Aviso de privacidad</a></nav></div>
 <div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{UPDATED_ISO}">{UPDATED}</time></span></div>
 </div></footer>
 <script src="/app.js?v=24" defer></script>
@@ -319,10 +319,9 @@ def home():
 def gracias():
     body = f"""<section class="h-section"><div class="container h-thanks">
 <h1 class="h-h2">Listo, recibí tu mensaje.</h1>
-<p class="h-lead">Te respondo por escrito en menos de 24 horas hábiles, al correo que dejaste.</p>
 <p><a class="btn btn-accent" href="/">Volver al inicio</a></p>
 </div></section>"""
-    layout("/gracias/", "Mensaje recibido | leonvelazquez", "Recibí tu mensaje y te respondo en menos de 24 horas hábiles.", body)
+    layout("/gracias/", "Mensaje recibido | leonvelazquez", "Recibí tu mensaje.", body)
     PAGES.pop()
     p = ROOT / "gracias" / "index.html"
     p.write_text(p.read_text(encoding="utf-8").replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'), encoding="utf-8")
@@ -509,31 +508,20 @@ def caso_ellas_patinan():
 def auditoria():
     faqs = [
         ("¿Cómo sé si ChatGPT conoce mi negocio?", "Pregúntale tú mismo: escribe algo como \"¿quién ofrece [tu servicio] en [tu ciudad]?\". Si no apareces ni en ChatGPT, ni en Perplexity, ni en Gemini, probablemente tu sitio no se puede leer bien o no explica con claridad qué haces."),
-        ("¿Qué incluye la revisión gratuita?", "Reviso tu sitio y te mando por escrito, en menos de 24 horas hábiles, qué está bloqueando a los buscadores y a la IA, y las 3 correcciones que más te ayudarían."),
-        ("¿Tiene costo o compromiso?", "No. La revisión es gratuita y no tienes que contratar nada."),
     ]
     body = crumbs_html([("¿Te encuentra ChatGPT?", "/auditoria-ia/")]) + page_hero(
-        "Revisión gratuita", "¿Te encuentra ChatGPT? Revisión gratuita de tu sitio en menos de 24 horas.",
-        "Cada vez más gente le pregunta a ChatGPT, Perplexity o Gemini a quién contratar. Esta revisión te dice si tu sitio se puede leer y recomendar, y qué corregir primero. Es gratis, no tienes que contratar nada y recibes un reporte, hecho por mí (no es automático), en menos de 24 horas hábiles.") + f"""
-<section class="section section-paper"><div class="container lead-magnet-card">
-<div><span class="chip chip-accent" style="margin-bottom:14px">Gratis / sin compromiso</span><h2>Recibe 3 correcciones concretas para tu sitio.</h2>
-<p>Reviso tu sitio y te envío un reporte corto, por escrito, en menos de 24 horas hábiles.</p>
-<ul class="audit-checklist"><li>/ Si Google y las herramientas de IA pueden entrar a leer tu sitio.</li><li>/ Si tu contenido se ve sin depender de programación pesada.</li><li>/ Si dices con claridad qué haces, para quién y cuánto cuesta.</li><li>/ Las 3 mejoras que más te ayudarían a recibir mensajes.</li></ul></div>
-<form class="audit-form" id="audit-form" data-form="audit" novalidate><h3>Pídela en 30 segundos</h3>
-<div class="field"><label for="a-url">Dirección de tu sitio</label><input type="url" id="a-url" name="url" inputmode="url" autocomplete="url" placeholder="https://tunegocio.com" aria-describedby="a-url-err" required /><p class="field-error" id="a-url-err" role="alert" aria-live="polite"></p></div>
-<div class="field"><label for="a-contact">Tu WhatsApp o correo</label><input type="text" id="a-contact" name="contact" autocomplete="email" autocapitalize="off" placeholder="477 123 4567 o tu@negocio.mx" aria-describedby="a-contact-err" required /><p class="field-error" id="a-contact-err" role="alert"></p></div>
-<input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" /><button type="submit" class="btn btn-accent" style="width:100%">{SEND_LABEL}</button>
-<p class="form-note">{FORM_NOTE} <a href="/privacidad/">Aviso de privacidad</a>.</p>
-<div class="form-feedback" role="status" aria-live="polite"></div></form></div></section>
+        "Revisión", "¿Te encuentra ChatGPT?",
+        "Cada vez más gente le pregunta a ChatGPT, Perplexity o Gemini a quién contratar.") + f"""
+<section class="section section-paper"><div class="container"><p>{PAUSE_NOTE}</p></div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Hazlo tú en 3 minutos</div><h2>Tres pruebas rápidas que puedes hacer ahora.</h2></div>
 <div class="steps-grid">
 <div class="step"><span class="gate-num">PRUEBA 01</span><h3>Pregúntale a ChatGPT</h3><p>Escribe: "¿quién ofrece [tu servicio] en [tu ciudad]?". Anota si apareces.</p></div>
 <div class="step"><span class="gate-num">PRUEBA 02</span><h3>Búscate en Google</h3><p>Busca tu servicio y tu ciudad. Revisa si tu perfil de Google Maps está reclamado y con datos al día.</p></div>
 <div class="step"><span class="gate-num">PRUEBA 03</span><h3>Míralo en tu celular</h3><p>Abre tu sitio. ¿Carga rápido y se entiende qué vendes sin hacer scroll?</p></div></div></div></section>
-<section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">Preguntas</div><h2>Sobre la revisión.</h2></div>{faq_html(faqs)}</div></section>
+<section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">Preguntas</div><h2>Preguntas.</h2></div>{faq_html(faqs)}</div></section>
 """
-    layout("/auditoria-ia/", "¿Te encuentra ChatGPT? Revisión gratuita de tu sitio web | leonvelazquez",
-           "Revisión gratuita para saber si ChatGPT, Perplexity, Gemini y Google pueden leer y recomendar tu sitio. Recibe 3 correcciones concretas en menos de 24 horas hábiles.",
+    layout("/auditoria-ia/", "¿Te encuentra ChatGPT? | leonvelazquez",
+           PAUSE_NOTE + " Tres pruebas rápidas para saber si ChatGPT y Google te encuentran.",
            body, crumbs=[("¿Te encuentra ChatGPT?", "/auditoria-ia/")], extra_ld=[faq_ld(faqs)])
 
 
@@ -641,7 +629,6 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 - [Ellas Patinan](https://ellaspatinan.mx/): sitio y juego interactivo en navegador para inspirar a más niñas a patinar.
 
 ## Páginas
-- [Auditoría IA gratuita]({SITE}/auditoria-ia/)
 - [Aviso de privacidad]({SITE}/privacidad/)
 """, encoding="utf-8")
 

@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # ---------------- CONFIGURACIÓN (edita aquí) ----------------
 SITE = "https://leonvelazquez.github.io"
 EMAIL = ""                             # correo del dominio propio (hola@tudominio.com). Vacío: no se muestra correo
-CONTACTO_ARCO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'por el <a href="/#cotizar">formulario de este sitio</a>'
+CONTACTO_ARCO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'por el <a href="/auditoria-ia/">formulario de la revisión gratuita</a>'
 WHATSAPP = ""                          # formato internacional sin + ni espacios, ej. 5214771234567
 BRAND = "leonvelazquez"
 SLOGAN = "Menos ruido, más señal."
@@ -52,6 +52,8 @@ def testimonial(key):
     if not t:
         return ""
     return f'<blockquote class="testimonial"><p>“{t[0]}”</p><cite>{t[1]}</cite></blockquote>'
+FORM_PAUSED = True   # False reactiva el formulario (los botones y textos se restauran con git revert)
+PAUSE_NOTE = "El formulario está en pausa por ahora."
 # ------------------------------------------------------------
 
 PAGES = []  # (path, priority)
@@ -163,7 +165,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 <body class="{page_class}">
 <header class="site-header"><div class="container header-inner">
 <a href="/" class="brand-logo" aria-label="{BRAND}, inicio"><span class="brand-wordmark">{BRAND}</span></a>
-<nav class="nav-links" id="primary-nav" aria-label="Navegación principal">{nav_html}<a href="/#cotizar" class="btn btn-accent btn-sm nav-cta">Cotizar ahora</a></nav>
+<nav class="nav-links" id="primary-nav" aria-label="Navegación principal">{nav_html}</nav>
 <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false"><span aria-hidden="true">///</span></button>
 </div></header>
 <main>
@@ -209,6 +211,8 @@ def contact_form(fid="contact-form", compact=False):
 
 
 def cta_band(text="¿Quieres que te diga en 24 horas qué te conviene?"):
+    if FORM_PAUSED:
+        return ""
     return f"""<section class="section section-ink"><div class="container" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
 <h2 style="font-weight:400;margin:0;font-size:clamp(22px,3vw,30px);max-width:640px">{text}</h2>
 <div class="hero-ctas" style="margin:0"><a class="btn btn-accent btn-lg" href="/#cotizar">Cotizar mi sitio</a><a class="btn btn-paper btn-lg" href="/auditoria-ia/">Revisar si ChatGPT me encuentra</a></div></div></section>"""
@@ -223,6 +227,8 @@ EXIT_TERMS = f"""<div class="exit-box" id="salida"><h3>Reglas de salida: nadie q
 
 # ====================== PÁGINAS ======================
 def lead_form():
+    if FORM_PAUSED:
+        return f'<div class="contact-card h-form"><p>{PAUSE_NOTE}</p></div>'
     return f"""<form class="contact-card h-form" id="home-form" data-form="lead" method="POST" action="https://api.web3forms.com/submit">
 <input type="hidden" name="access_key" value="{W3F_KEY}" />
 <input type="hidden" name="subject" value="Cotización desde leonvelazquez.github.io" />
@@ -241,11 +247,10 @@ def lead_form():
 
 def home():
     faqs = [
-        ("¿Cómo sé cuánto cuesta mi sitio?", "Cuéntame qué vendes y qué necesitas. En menos de 24 horas hábiles te mando por escrito una recomendación y una cotización."),
         ("¿Qué incluye la mensualidad?", "Diseño adaptado a tu negocio, hosting, certificado SSL, respaldos, soporte, ajustes cada mes, SEO local y la configuración que permite a buscadores y asistentes de IA leerte. Gestiono tu dominio, que queda a tu nombre; la anualidad del registro se paga aparte."),
         ("¿Qué significa aparecer en ChatGPT?", "Que cuando alguien le pregunte quién ofrece tu servicio, pueda leer tu sitio y citarte. Preparo el sitio para eso, igual que para Google. Nadie puede garantizar que un asistente te mencione; lo que sí controlo es que pueda leerte y entenderte."),
         ("¿Y si quiero cancelar?", f"Tu dominio, textos y datos son tuyos. El contrato inicial es de 12 meses; después cancelas con 30 días de aviso o compras el sitio completo: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24."),
-        ("¿En cuánto tiempo queda listo?", "Depende del contenido y del alcance. Te doy la fecha por escrito junto con la cotización, que llega en menos de 24 horas hábiles."),
+        ("¿En cuánto tiempo queda listo?", "Depende del contenido y del alcance."),
         ("¿Para quién es?", "Para PyMEs y negocios locales de servicios, comercio, industria, hospitalidad y bienestar, y para quienes trabajan por su cuenta."),
         ("¿Cuándo conviene sumar la dirección creativa y el toque humano de Mirtha de la Garza?", "Los planes mensuales resuelven toda la operación digital y la estrategia de tu negocio. Cuando tu marca busca además dirección creativa, identidad visual de autor e ilustración hecha a mano (un toque humano irreplicable por IA), sumamos el trabajo de Mirtha de la Garza, creadora de Quiero Posh (https://www.instagram.com/quieroposh/), como proyecto a medida con mayor inversión y cupo limitado."),
     ]
@@ -274,7 +279,6 @@ def home():
 <h1>Sitios web que te consiguen clientes en Google y ChatGPT.</h1>
 <div class="b-intro-side">
 <p>Diseño, publico y mantengo toda la solución digital y estrategia de tu negocio, con opción de dirección creativa de autor.</p>
-<div class="b-intro-cta"><a class="b-pill b-pill-solid" href="#cotizar">Cotizar mi sitio</a><span class="b-intro-meta">Respuesta &lt; 24 h</span></div>
 </div></div></section>
 
 <section class="b-grid" id="casos" aria-label="Sitios en línea hoy"><ul>
@@ -296,21 +300,19 @@ def home():
 <li><h3>Tus datos</h3><p>Tus textos, fotos y datos son tuyos. Si cancelas, te los entrego en un archivo.</p></li>
 <li><h3>Por qué 12 meses</h3><p>El diseño y la programación inicial van incluidos sin un pago fuerte de entrada; el primer año los recupera. Después cancelas cuando quieras con 30 días de aviso, mes a mes.</p></li>
 <li><h3>Comprar tu sitio</h3><p>Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades. Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad. Te lo llevas completo y lo alojas donde quieras.</p></li>
-</ul>
-<p class="b-small"><a href="#cotizar">Pedir cotización</a></p></section>
+</ul></section>
 
 <section class="b-sec" id="preguntas"><h2>Preguntas frecuentes</h2>
 {faq_html(faqs)}
 <p class="b-small">Reglas actualizadas el <time datetime="{UPDATED_ISO}">{UPDATED}</time>.</p></section>
 
 <section class="b-sec" id="cotizar"><h2>Contacto</h2>
-<div class="b-contact"><div><p class="b-claim">Cuéntame qué vendes y te respondo por escrito en menos de 24 h hábiles.</p>
-<figure class="b-founder"><button type="button" class="b-photo-btn" data-lightbox="/assets/leon-velazquez.jpg?v=24" data-alt="León Velázquez" aria-label="Ampliar foto de León Velázquez"><img src="/assets/leon-velazquez.jpg?v=24" width="960" height="640" loading="lazy" alt="León Velázquez" /><span class="b-photo-hint" aria-hidden="true">+ Ampliar</span></button><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de <strong>Mirtha de la Garza</strong> (<a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>).</figcaption></figure></div>
+<div class="b-contact"><div><figure class="b-founder"><button type="button" class="b-photo-btn" data-lightbox="/assets/leon-velazquez.jpg?v=24" data-alt="León Velázquez" aria-label="Ampliar foto de León Velázquez"><img src="/assets/leon-velazquez.jpg?v=24" width="960" height="640" loading="lazy" alt="León Velázquez" /><span class="b-photo-hint" aria-hidden="true">+ Ampliar</span></button><figcaption>Estrategia digital y desarrollo web con León Velázquez. Para proyectos de autor, sumamos la dirección creativa y el trazo hecho a mano de <strong>Mirtha de la Garza</strong> (<a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>).</figcaption></figure></div>
 {lead_form()}
 </div></section>
 """
     layout("/", "Sitios web para PyMEs que se encuentran en Google y ChatGPT | leonvelazquez",
-           "Diseño, publicación y mantenimiento de tu sitio web, conectado a WhatsApp y Google Business. Con reglas de salida claras y respuesta en menos de 24 horas hábiles.",
+           "Diseño, publicación y mantenimiento de tu sitio web, conectado a WhatsApp y Google Business. Con reglas de salida claras.",
            body, extra_ld=[faq_ld(faqs)], priority="1.0", page_class="home")
 
 
@@ -336,7 +338,7 @@ def solo():
     body = crumbs_html([("Freelancers y solopreneurs", "/freelancers-y-solopreneurs/")]) + page_hero(
         "Para freelancers y solopreneurs", "Sitio web para freelancers y solopreneurs: que trabaje por ti mientras tú atiendes clientes.",
         "Si trabajas tú solo, no tienes tiempo de aprender de tecnología ni de perseguir clientes. Un sitio bien armado responde por ti las preguntas de siempre (qué haces, cuánto cuesta, cómo contactarte) y te trae mensajes de personas que ya te encontraron y ya te entendieron.",
-        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a>') + f"""
+        "") + f"""
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">01 / Lo que resuelve</div><h2>¿Qué problema tiene un solopreneur con su presencia en línea?</h2>
 <p>Casi siempre es el mismo: dependes de redes sociales, repites las mismas respuestas por mensaje, y cuando alguien busca tu servicio no te encuentra. Un sitio propio corrige las tres cosas.</p></div>
@@ -354,8 +356,7 @@ def solo():
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">03 / Qué incluye el plan Start</div><h2>Todo lo necesario para empezar.</h2></div>
 <ul class="check-list"><li>Sitio de hasta 5 secciones que se ve bien en celular.</li><li>Hosting, certificado de seguridad y soporte incluidos.</li><li>Configurado para que Google y ChatGPT puedan leerlo.</li><li>Botón de WhatsApp y formulario corto.</li></ul>
-{EXIT_TERMS}
-<p style="margin-top:18px"><a class="btn btn-ink" href="/contacto/">Pedir cotización</a></p></div></section>
+{EXIT_TERMS}</div></section>
 
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">04 / Preguntas</div><h2>Lo que suelen preguntar los solopreneurs.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band()}
@@ -374,7 +375,7 @@ def industrial():
     body = crumbs_html([("Industria", "/industrial/")]) + page_hero(
         "Para industria, manufactura y distribución", "Sitio web para industria y manufactura: cotizaciones más rápidas y sin errores de especificación.",
         "Si vendes equipo de protección, maquinaria, autopartes o suministros a otras empresas, tu sitio puede ser tu mejor vendedor técnico: muestra el catálogo, valida lo que el cliente pide y entrega una cotización en PDF con folio. Los compradores y gerentes de seguridad (EHS) llegan con la duda resuelta.",
-        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-paper btn-lg" href="/casos/supra-seguridad-industrial/">Ver caso Supra</a>') + f"""
+        '<a class="btn btn-paper btn-lg" href="/casos/supra-seguridad-industrial/">Ver caso Supra</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">01 / Qué incluye</div><h2>¿Qué puede hacer un sitio web para una empresa industrial?</h2></div>
 <div class="packs-grid"><article class="pack-card"><div><h3>Catálogo claro y rápido</h3><ul class="check-list">
@@ -384,7 +385,7 @@ def industrial():
 <div class="callout"><strong>Ejemplo real:</strong> Supra Seguridad Industrial, en León, Guanajuato: catálogo, comparador y cotización formal. <a href="/casos/supra-seguridad-industrial/" style="text-decoration:underline">Lee el caso completo</a>.</div>
 </div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Alcance</div><h2>¿Qué plan conviene?</h2>
-<p>Un sitio industrial con reglas y cotizador es un proyecto a la medida, pagando 50% al inicio y 50% al entregar, con el código 100% tuyo. Si solo necesitas catálogo y contacto, el plan Pro puede bastar. <a href="/contacto/" style="text-decoration:underline">Pedir cotización</a>.</p></div></div></section>
+<p>Un sitio industrial con reglas y cotizador es un proyecto a la medida, pagando 50% al inicio y 50% al entregar, con el código 100% tuyo. Si solo necesitas catálogo y contacto, el plan Pro puede bastar.</p></div></div></section>
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">03 / Preguntas</div><h2>Dudas frecuentes de industria.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band("Cuéntame qué vendes y cómo cotizas hoy.")}
 """
@@ -402,7 +403,7 @@ def hospitalidad():
     body = crumbs_html([("Hospitalidad y bienestar", "/hospitalidad/")]) + page_hero(
         "Para hoteles boutique, venues, retiros y bienestar", "Sitio web para hospitalidad y bienestar: más reservas directas, sin comisiones.",
         "Si ofreces estancias, ceremonias, retiros o experiencias, tu sitio puede recibir reservas y consultas directas de dos tipos de cliente: personas que quieren la experiencia y organizadores que arman eventos. Cada uno ve su camino, sus precios y un botón para escribirte.",
-        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-paper btn-lg" href="/casos/la-santa-sofia/">Ver caso Santa Sofía®</a>') + f"""
+        '<a class="btn btn-paper btn-lg" href="/casos/la-santa-sofia/">Ver caso Santa Sofía®</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">01 / Qué incluye</div><h2>¿Qué debe tener el sitio de un negocio de hospitalidad?</h2></div>
 <div class="packs-grid"><article class="pack-card"><div><h3>Dos caminos claros</h3><ul class="check-list"><li>Una ruta para huéspedes y parejas.</li><li>Otra para organizadores, retiros y villas.</li><li>Resumen descargable para quien decide en equipo.</li></ul></div></article>
@@ -410,7 +411,7 @@ def hospitalidad():
 <div class="callout"><strong>Ejemplo real:</strong> Santa Sofía®, en Akumal, Quintana Roo. <a href="/casos/la-santa-sofia/" style="text-decoration:underline">Lee el caso completo</a>.</div>
 </div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Alcance</div><h2>¿Qué plan conviene?</h2>
-<p>Para un negocio de una persona o un venue pequeño, el plan Start o Pro suele alcanzar. <a href="/contacto/" style="text-decoration:underline">Pedir cotización</a>.</p></div></div></section>
+<p>Para un negocio de una persona o un venue pequeño, el plan Start o Pro suele alcanzar.</p></div></div></section>
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">03 / Preguntas</div><h2>Dudas frecuentes de hospitalidad.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band("Cuéntame qué experiencia ofreces y a quién.")}
 """
@@ -487,7 +488,7 @@ def caso_ellas_patinan():
     body = crumbs_html([("Casos", "/casos/"), ("Ellas Patinan", "/casos/ellas-patinan/")]) + page_hero(
         "Caso / Sitio y juego interactivo", "Caso Ellas Patinan: un sitio y juego web hechos para inspirar a más niñas a patinar.",
         "Proyecto abierto para que cada vez más niñas se suban a la patineta (ellaspatinan.mx). Combina una portada clara y de alto impacto visual con un taller de stickers y un juego interactivo ligero que corre directo en el navegador, sin descargas ni registros.",
-        '<a class="btn btn-accent btn-lg" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Visitar ellaspatinan.mx</a><a class="btn btn-paper btn-lg" href="/contacto/">Quiero algo así</a>') + f"""
+        '<a class="btn btn-accent btn-lg" href="https://ellaspatinan.mx/" target="_blank" rel="noopener">Visitar ellaspatinan.mx</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="case-media-grid">
 <figure class="case-media-item"><img src="/assets/ellas-patinan-escritorio.webp" width="1200" height="750" alt="Portada de ellaspatinan.mx" fetchpriority="high" /><figcaption>Portada principal de Ellas Patinan.</figcaption></figure>
@@ -564,13 +565,11 @@ def ingenieria():
 def contacto():
     body = crumbs_html([("Contacto", "/contacto/")]) + f"""
 <section class="section section-paper"><div class="container contact-grid"><div>
-<div class="kicker">Contacto</div><h1 style="font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Cuéntame qué vendes y te respondo en menos de 24 horas hábiles.</h1>
-<p style="color:var(--ink-2)">Sin formularios largos. Con lo que me cuentes te mando por escrito una recomendación y un rango de inversión.</p>
-<div class="sla-box"><strong>Compromiso de respuesta: menos de 24 horas hábiles</strong><span>De lunes a viernes. Si escribes en fin de semana, respondo el siguiente día hábil.</span></div>
+<h1 style="font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px">Contacto</h1>
 <div class="direct-channels">{wa_button("btn btn-accent", "contacto-direct")}<a class="btn btn-ink" href="/dossier/">Resumen para compras o dirección</a></div></div>
 {lead_form()}</div></section>"""
-    layout("/contacto/", "Contacto y cotización en 30 segundos | leonvelazquez",
-           "Cotiza tu sitio web en 30 segundos. Respuesta por escrito en menos de 24 horas hábiles con una recomendación y un rango de inversión.",
+    layout("/contacto/", "Contacto | leonvelazquez",
+           PAUSE_NOTE,
            body, crumbs=[("Contacto", "/contacto/")], priority="0.7")
 
 
@@ -580,7 +579,7 @@ def dossier():
 <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><span class="chip chip-accent">Resumen para compras o dirección</span><span style="font-size:12px;text-transform:uppercase;color:var(--ink-3)">Actualizado: @@UPDATED@@</span></div>
 <h1>leonvelazquez: sitios web que generan solicitudes de clientes</h1>
 <p>Documento para compartir internamente con quien decide o aprueba. Imprímelo o guárdalo como PDF.</p>
-<div class="dossier-meta-grid"><div class="dossier-meta-card"><span>Responsable</span><strong>León Velázquez</strong></div><div class="dossier-meta-card"><span>Respuesta</span><strong>Menos de 24 horas hábiles</strong></div><div class="dossier-meta-card"><span>Cobertura</span><strong>México, Latinoamérica y EE. UU.</strong></div></div>
+<div class="dossier-meta-grid"><div class="dossier-meta-card"><span>Responsable</span><strong>León Velázquez</strong></div><div class="dossier-meta-card"><span>Cobertura</span><strong>México, Latinoamérica y EE. UU.</strong></div></div>
 <h2>1. Qué hago</h2><p>Diseño y programo sitios web para freelancers, solopreneurs y PyMEs que se encuentran en Google y en herramientas de IA (ChatGPT, Perplexity, Gemini) y convierten visitas en mensajes, cotizaciones o reservas.</p>
 <h2>2. Tres proyectos en producción</h2><ul>
 <li><strong>Supra Seguridad Industrial</strong> (León, Guanajuato): catálogo de 47 modelos certificados NOM-113 con comparador y solicitud de cotización con folio. <a href="@@SUPRA@@" style="text-decoration:underline">Ver sitio</a>.</li>
@@ -588,7 +587,7 @@ def dossier():
 <li><strong>Ellas Patinan</strong>: portada editorial, taller de stickers y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
 <h2>3. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
 <h2>4. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
-<h2>5. Contacto</h2><p><a href="/contacto/" style="text-decoration:underline">formulario de 30 segundos</a>. <button type="button" class="btn btn-accent btn-sm no-print" id="dossier-print-btn" data-track="dossier-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
+<h2>5. Contacto</h2><p>El formulario está en pausa por ahora. <button type="button" class="btn btn-accent btn-sm no-print" id="dossier-print-btn" data-track="dossier-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
 </div></div></section>"""
     layout("/dossier/", "Resumen para compras y dirección | leonvelazquez",
            "Resumen imprimible de la oferta: qué se hace, casos, reglas de salida y contacto, para compartir con quien aprueba la contratación.",
@@ -631,7 +630,7 @@ def seo_files():
 
 > Sitios web para PyMEs y negocios locales en México y Latinoamérica: diseño, publicación y mantenimiento, con visibilidad en Google y asistentes de IA.
 
-Responsable: León Velázquez. {contacto}Contacto: {SITE}/#cotizar. Respuesta por escrito en menos de 24 horas hábiles. Actualizado: {UPDATED}.
+Responsable: León Velázquez. {contacto}{PAUSE_NOTE} Actualizado: {UPDATED}.
 
 ## Reglas de salida
 Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 días de aviso, o se compra el sitio: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.

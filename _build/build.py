@@ -14,8 +14,8 @@ CONTACTO_ARCO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'por el <a
 WHATSAPP = ""                          # formato internacional sin + ni espacios, ej. 5214771234567
 BRAND = "leonvelazquez"
 SLOGAN = "Menos ruido, más señal."
-UPDATED = "22 de diciembre de 2026"
-UPDATED_ISO = "2026-12-22"
+UPDATED = "26 de diciembre de 2026"
+UPDATED_ISO = "2026-12-26"
 SUPRA = "https://supra.shoes/"
 SANTA = "https://lasantasofia.com/"
 W3F_KEY = "8c9afc20-8d76-4a06-8026-a98e1b7faf81"          # Access key gratis de web3forms.com. Si está vacío, el formulario abre correo/WhatsApp.
@@ -25,8 +25,6 @@ GSC_VERIFICATION = "" # Token content de meta google-site-verification (opcional
 TESTIMONIALS = {}    # {"sofia": ("Texto", "Nombre, rol, ciudad"), "supra": ("Texto", "Nombre, rol, ciudad")}
 BUYOUT_Y1 = 3        # mensualidades para comprar el sitio entre el mes 12 y el 23 (PROPUESTA: confirmar)
 BUYOUT_Y2 = 1        # mensualidades para comprar el sitio desde el mes 24 (PROPUESTA: confirmar)
-START_BUY1, PRO_BUY1 = f"MXN ${1999*BUYOUT_Y1:,}", f"MXN ${4999*BUYOUT_Y1:,}"
-START_BUY2, PRO_BUY2 = f"MXN ${1999*BUYOUT_Y2:,}", f"MXN ${4999*BUYOUT_Y2:,}"
 if W3F_KEY:
     SEND_LABEL = "Enviar mi mensaje"
     FORM_NOTE = "Llega directo a mi correo sin salir de esta página. Uso tus datos solo para responderte."
@@ -109,17 +107,16 @@ def business_ld():
         {"@type": "Person", "@id": SITE + "/#founder", "name": "León Velázquez",
          "jobTitle": "Desarrollador web y estratega digital", "image": SITE + "/assets/leon-velazquez.jpg", "url": SITE + "/"},
         {"@type": "ProfessionalService", "@id": SITE + "/#business", "name": BRAND,
-         "description": "Sitios web para PyMEs y negocios independientes que reciben cotizaciones y reservas directas desde Google y ChatGPT, con precios publicados.",
+         "description": "Sitios web para PyMEs y negocios independientes que reciben cotizaciones y reservas directas desde Google y ChatGPT.",
          "url": SITE + "/", **({"email": EMAIL} if EMAIL else {}), "image": SITE + "/assets/leon-velazquez.jpg", "slogan": SLOGAN,
          "founder": {"@id": SITE + "/#founder"}, "areaServed": ["México", "Latinoamérica", "Estados Unidos"],
-         "priceRange": "MXN 1,999 al mes a MXN 220,000",
          "serviceType": ["Desarrollo web", "Estrategia digital", "SEO", "Optimización para buscadores con IA"]},
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": BRAND, "inLanguage": "es-MX",
          "publisher": {"@id": SITE + "/#business"}},
     ]
 
 
-def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", priority="0.8", prices=True, updated=(UPDATED_ISO, UPDATED)):
+def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", priority="0.8"):
     PAGES.append((path, priority))
     graph = []
     if path == "/":
@@ -128,13 +125,11 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
         graph.append(breadcrumb_ld([("Inicio", "/")] + crumbs))
     graph += (extra_ld or [])
     graph.append({"@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title,
-                  "inLanguage": "es-MX", "dateModified": updated[0], "author": {"@type": "Person", "name": "León Velázquez"}})
+                  "inLanguage": "es-MX", "dateModified": UPDATED_ISO, "author": {"@type": "Person", "name": "León Velázquez"}})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     url = SITE + path
-    nav = [("/#incluye", "Qué incluye"), ("/#casos", "Casos")] + ([("/#precios", "Precios")] if prices else [])
+    nav = [("/#incluye", "Qué incluye"), ("/#casos", "Casos")]
     nav_html = "".join(f'<a href="{h}">{t}</a>' for h, t in nav)
-    price_link = '<a href="/precios/">Precios</a>' if prices else ""
-    exit_link = '<a href="/precios/#salida">Reglas de salida</a>' if prices else ""
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
     html = f"""<!DOCTYPE html>
 <html lang="es" data-theme="light">
@@ -176,8 +171,8 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 </main>
 <footer class="site-footer v2-footer"><div class="container">
 <div class="v2-footer-row"><div><span class="brand-wordmark">{BRAND}</span><p>{SLOGAN}</p></div>
-<nav aria-label="Pie de página">{mail}{price_link}<a href="/auditoria-ia/">Auditoría IA</a>{exit_link}<a href="/privacidad/">Aviso de privacidad</a></nav></div>
-<div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{updated[0]}">{updated[1]}</time></span></div>
+<nav aria-label="Pie de página">{mail}<a href="/auditoria-ia/">Auditoría IA</a><a href="/#salida">Reglas de salida</a><a href="/privacidad/">Aviso de privacidad</a></nav></div>
+<div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{UPDATED_ISO}">{UPDATED}</time></span></div>
 </div></footer>
 <script src="/app.js?v=24" defer></script>
 </body>
@@ -185,7 +180,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 """
     out = ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html.replace("@@EMAIL@@", EMAIL).replace("@@SUPRA@@", SUPRA).replace("@@SANTA@@", SANTA).replace("@@UPDATED@@", updated[1]), encoding="utf-8")
+    out.write_text(html.replace("@@EMAIL@@", EMAIL).replace("@@SUPRA@@", SUPRA).replace("@@SANTA@@", SANTA).replace("@@UPDATED@@", UPDATED), encoding="utf-8")
 
 
 def crumbs_html(items):
@@ -219,46 +214,12 @@ def cta_band(text="¿Quieres que te diga en 24 horas qué te conviene?"):
 <div class="hero-ctas" style="margin:0"><a class="btn btn-accent btn-lg" href="/#cotizar">Cotizar mi sitio</a><a class="btn btn-paper btn-lg" href="/auditoria-ia/">Revisar si ChatGPT me encuentra</a></div></div></section>"""
 
 
-# ---------- Precios (compartido) ----------
+# ---------- Reglas de salida (compartido) ----------
 EXIT_TERMS = f"""<div class="exit-box" id="salida"><h3>Reglas de salida: nadie queda atrapado</h3><ul class="check-list">
 <li><strong>Tu dominio siempre es tuyo.</strong> Se registra a tu nombre desde el primer día.</li>
 <li><strong>Tus textos, fotos y datos son tuyos.</strong> Si cancelas, te los entrego en un archivo.</li>
 <li><strong>¿Por qué 12 meses al inicio?</strong> El diseño y la programación inicial van incluidos sin un pago fuerte de entrada; el primer año los recupera. Después cancelas cuando quieras con 30 días de aviso, mes a mes.</li>
-<li><strong>Puedes comprar tu sitio.</strong> Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades (Start: {START_BUY1}; Pro: {PRO_BUY1}). Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad (Start: {START_BUY2}; Pro: {PRO_BUY2}). Te lo llevas completo y lo alojas donde quieras.</li></ul></div>"""
-
-FAQ_PRICING = [
-    ("¿Cuánto cuesta un sitio web para un negocio pequeño en México?",
-     "Desde MXN $1,999 al mes (USD $120) con el plan Start, que incluye sitio, hosting, certificado de seguridad y soporte. Si prefieres pagar una sola vez y ser dueño del código, un proyecto a la medida va de MXN $60,000 a MXN $220,000 (USD $3,500 a $25,000) según la complejidad."),
-    ("¿Me conviene pagar mensualidad o un proyecto único?",
-     "Mensualidad si quieres empezar sin un pago grande y que alguien se encargue de todo. Proyecto único si ya sabes lo que necesitas y quieres ser dueño del código desde el día uno. Ejemplo: el plan Pro por 12 meses suma MXN $59,988 e incluye hosting, mantenimiento y mejoras. En un proyecto único el hosting y el mantenimiento se pagan aparte."),
-    ("¿Por qué el contrato mensual empieza con 12 meses?",
-     "Porque el diseño y la programación inicial van incluidos sin un pago fuerte de entrada, y el primer año los recupera. Es la forma de que puedas empezar con MXN $1,999 al mes en lugar de pagar el proyecto completo al inicio. Después del mes 12 pagas mes a mes."),
-    ("¿Qué pasa si quiero cancelar la mensualidad o comprar el sitio?",
-     f"Tu dominio, tus textos, tus fotos y tus datos son tuyos. Después del mes 12 cancelas con 30 días de aviso y te entrego tu contenido en un archivo. También puedes comprar el sitio completo: entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades de tu plan (Start {START_BUY1}, Pro {PRO_BUY1}) y desde el mes 24 cuesta {BUYOUT_Y2} (Start {START_BUY2}, Pro {PRO_BUY2})."),
-    ("¿El precio incluye dominio, hosting y soporte?",
-     "En los planes mensuales sí: hosting, certificado de seguridad, soporte y cambios menores. El dominio se registra a tu nombre y su costo anual es el de cualquier registrador. En el proyecto a la medida, hosting y mantenimiento se cotizan por separado."),
-]
-
-
-def pricing_cards():
-    return """<div class="pricing-grid">
-<article class="price-card"><div><div class="price-model">Mensualidad</div><h3>Start</h3>
-<div class="price-amount">MXN $1,999</div><div class="price-period">al mes (USD $120). Contrato de 12 meses.</div>
-<div class="price-target"><strong>Ideal para:</strong> freelancers, solopreneurs y negocios locales que quieren pasar de solo redes sociales a un sitio propio.</div>
-<ul class="check-list"><li>Sitio de hasta 5 secciones que se ve bien en celular.</li><li>Hosting, certificado de seguridad y soporte incluidos.</li><li>Configurado para que Google y ChatGPT puedan leerlo.</li><li>Botón de WhatsApp y formulario corto.</li></ul></div>
-<div><p class="ownership-note">Dominio, textos y datos son tuyos. Puedes comprar el sitio completo desde el mes 12.</p><a class="btn btn-paper" style="width:100%" href="/contacto/">Elegir Start</a></div></article>
-<article class="price-card featured"><span class="popular-badge">Más elegido</span><div><div class="price-model">Mensualidad</div><h3>Pro</h3>
-<div class="price-amount">MXN $4,999</div><div class="price-period">al mes (USD $299). Contrato de 12 meses.</div>
-<div class="price-target"><strong>Ideal para:</strong> PyMEs que necesitan catálogo, cotizador o reservas y medir cuántos clientes llegan.</div>
-<ul class="check-list"><li>Todo lo de Start.</li><li>Catálogo, cotizador o reservas directas.</li><li>Reporte mensual de visitas y solicitudes.</li><li>Mejoras continuas incluidas.</li></ul></div>
-<div><p class="ownership-note">Mismas reglas de salida. Sin costos sorpresa de soporte.</p><a class="btn btn-accent" style="width:100%" href="/contacto/">Elegir Pro</a></div></article>
-<article class="price-card"><div><div class="price-model">Proyecto único / cupo limitado</div><h3>A la medida</h3>
-<div class="price-amount">Desde MXN $60,000</div><div class="price-period">hasta MXN $220,000 (USD $3,500 a $25,000). Pagas 50% al inicio y 50% al entregar.</div>
-<div class="price-target"><strong>Ideal para:</strong> empresas con procesos propios: cotizaciones técnicas, carga de pedidos, conexión con sus sistemas.</div>
-<ul class="check-list"><li>Diseñado según tus reglas de negocio.</li><li>Conexión con sistemas que ya usas.</li><li>Capacitación a tu equipo.</li><li>El código es 100% tuyo desde el lanzamiento.</li><li>Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza</strong> (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: inversión superior, cupo limitado).</li></ul></div>
-<div><p class="ownership-note">Hosting y mantenimiento se cotizan aparte.</p><a class="btn btn-ink" style="width:100%" href="/contacto/">Pedir alcance</a></div></article>
-</div>"""
-
+<li><strong>Puedes comprar tu sitio.</strong> Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades. Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad. Te lo llevas completo y lo alojas donde quieras.</li></ul></div>"""
 
 # ====================== PÁGINAS ======================
 def lead_form():
@@ -280,7 +241,7 @@ def lead_form():
 
 def home():
     faqs = [
-        ("¿Cuánto cuesta un sitio web para mi negocio?", "Desde MXN $1,999 al mes con el plan Start, o MXN $4,999 al mes con el plan Pro si necesitas catálogo, cotizador o reservas. Si prefieres pagar una sola vez y quedarte con el código, un proyecto a la medida va de MXN $60,000 a MXN $220,000."),
+        ("¿Cómo sé cuánto cuesta mi sitio?", "Cuéntame qué vendes y qué necesitas. En menos de 24 horas hábiles te mando por escrito una recomendación y una cotización."),
         ("¿Qué incluye la mensualidad?", "Diseño adaptado a tu negocio, hosting, certificado SSL, respaldos, soporte, ajustes cada mes, SEO local y la configuración que permite a buscadores y asistentes de IA leerte. Gestiono tu dominio, que queda a tu nombre; la anualidad del registro se paga aparte."),
         ("¿Qué significa aparecer en ChatGPT?", "Que cuando alguien le pregunte quién ofrece tu servicio, pueda leer tu sitio y citarte. Preparo el sitio para eso, igual que para Google. Nadie puede garantizar que un asistente te mencione; lo que sí controlo es que pueda leerte y entenderte."),
         ("¿Y si quiero cancelar?", f"Tu dominio, textos y datos son tuyos. El contrato inicial es de 12 meses; después cancelas con 30 días de aviso o compras el sitio completo: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24."),
@@ -313,7 +274,7 @@ def home():
 <h1>Sitios web que te consiguen clientes en Google y ChatGPT.</h1>
 <div class="b-intro-side">
 <p>Diseño, publico y mantengo toda la solución digital y estrategia de tu negocio, con opción de dirección creativa de autor.</p>
-<div class="b-intro-cta"><a class="b-pill b-pill-solid" href="#cotizar">Cotizar mi sitio</a><span class="b-intro-meta">Desde MXN $1,999/mes · Respuesta &lt; 24 h</span></div>
+<div class="b-intro-cta"><a class="b-pill b-pill-solid" href="#cotizar">Cotizar mi sitio</a><span class="b-intro-meta">Respuesta &lt; 24 h</span></div>
 </div></div></section>
 
 <section class="b-grid" id="casos" aria-label="Sitios en línea hoy"><ul>
@@ -323,24 +284,24 @@ def home():
 <section class="b-sec" id="incluye"><h2>Qué incluye</h2>
 <ul class="b-rows">{rows_inc}</ul></section>
 
-<section class="b-sec" id="precios"><h2>Precios</h2>
+<section class="b-sec" id="planes"><h2>Planes</h2>
 <ul class="b-rows b-prices">
-<li><h3>Start</h3><p><strong>MXN $1,999 al mes.</strong> Sitio de hasta 5 secciones, WhatsApp y formulario. Contrato inicial de 12 meses, sin pago fuerte de entrada.</p></li>
-<li><h3>Pro</h3><p><strong>MXN $4,999 al mes.</strong> Catálogo, cotizador o reservas, y reporte mensual. Hosting, SSL, respaldos, soporte y SEO local incluidos en ambos planes.</p></li>
-<li><h3>Proyecto único</h3><p><strong>Desde MXN $60,000, hasta $220,000.</strong> 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte. Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza</strong> (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: identidad visual de autor y toque humano irreplicable por IA, con inversión superior y cupo limitado).</p></li>
+<li><h3>Start</h3><p>Mensualidad. Sitio de hasta 5 secciones, WhatsApp y formulario. Contrato inicial de 12 meses, sin pago fuerte de entrada.</p></li>
+<li><h3>Pro</h3><p>Mensualidad. Catálogo, cotizador o reservas, y reporte mensual. Hosting, SSL, respaldos, soporte y SEO local incluidos en ambos planes.</p></li>
+<li><h3>Proyecto único</h3><p>A la medida. 50% al inicio y 50% al entregar. El código es tuyo desde el día uno; hosting y mantenimiento se cotizan aparte. Opción de sumar <strong>Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza</strong> (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: identidad visual de autor y toque humano irreplicable por IA, con inversión superior y cupo limitado).</p></li>
 </ul>
 <h2 id="salida" class="b-h2-sub">Reglas de salida: nadie queda atrapado</h2>
 <ul class="b-rows">
 <li><h3>Tu dominio</h3><p>Siempre es tuyo. Se registra a tu nombre desde el primer día.</p></li>
 <li><h3>Tus datos</h3><p>Tus textos, fotos y datos son tuyos. Si cancelas, te los entrego en un archivo.</p></li>
 <li><h3>Por qué 12 meses</h3><p>El diseño y la programación inicial van incluidos sin un pago fuerte de entrada; el primer año los recupera. Después cancelas cuando quieras con 30 días de aviso, mes a mes.</p></li>
-<li><h3>Comprar tu sitio</h3><p>Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades (Start: {START_BUY1}; Pro: {PRO_BUY1}). Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad (Start: {START_BUY2}; Pro: {PRO_BUY2}). Te lo llevas completo y lo alojas donde quieras.</p></li>
+<li><h3>Comprar tu sitio</h3><p>Entre el mes 12 y el 23 cuesta {BUYOUT_Y1} mensualidades. Desde el mes 24 cuesta {BUYOUT_Y2} mensualidad. Te lo llevas completo y lo alojas donde quieras.</p></li>
 </ul>
-<p class="b-small"><a href="/precios/">Ver todos los planes</a></p></section>
+<p class="b-small"><a href="#cotizar">Pedir cotización</a></p></section>
 
 <section class="b-sec" id="preguntas"><h2>Preguntas frecuentes</h2>
 {faq_html(faqs)}
-<p class="b-small">Precios y reglas actualizados el <time datetime="{UPDATED_ISO}">{UPDATED}</time>.</p></section>
+<p class="b-small">Reglas actualizadas el <time datetime="{UPDATED_ISO}">{UPDATED}</time>.</p></section>
 
 <section class="b-sec" id="cotizar"><h2>Contacto</h2>
 <div class="b-contact"><div><p class="b-claim">Cuéntame qué vendes y te respondo por escrito en menos de 24 h hábiles.</p>
@@ -349,7 +310,7 @@ def home():
 </div></section>
 """
     layout("/", "Sitios web para PyMEs que se encuentran en Google y ChatGPT | leonvelazquez",
-           "Diseño, publicación y mantenimiento de tu sitio web, conectado a WhatsApp y Google Business. Desde MXN $1,999 al mes, con precios y reglas de salida a la vista.",
+           "Diseño, publicación y mantenimiento de tu sitio web, conectado a WhatsApp y Google Business. Con reglas de salida claras y respuesta en menos de 24 horas hábiles.",
            body, extra_ld=[faq_ld(faqs)], priority="1.0", page_class="home")
 
 
@@ -357,7 +318,7 @@ def gracias():
     body = f"""<section class="h-section"><div class="container h-thanks">
 <h1 class="h-h2">Listo, recibí tu mensaje.</h1>
 <p class="h-lead">Te respondo por escrito en menos de 24 horas hábiles, al correo que dejaste.</p>
-<p><a class="btn btn-accent" href="/">Volver al inicio</a> <a class="h-link" href="/precios/">Ver precios</a></p>
+<p><a class="btn btn-accent" href="/">Volver al inicio</a></p>
 </div></section>"""
     layout("/gracias/", "Mensaje recibido | leonvelazquez", "Recibí tu mensaje y te respondo en menos de 24 horas hábiles.", body)
     PAGES.pop()
@@ -368,16 +329,14 @@ def gracias():
 def solo():
     faqs = [
         ("¿Un freelancer o solopreneur necesita un sitio web si ya tiene Instagram?", "Sí, porque Instagram no aparece cuando alguien pregunta en Google o en ChatGPT quién ofrece tu servicio. Un sitio propio es el lugar donde tú pones las reglas: qué haces, cuánto cuesta y cómo contactarte."),
-        ("¿Cuánto cuesta un sitio para un solopreneur?", "El plan Start cuesta MXN $1,999 al mes (USD $120) e incluye sitio de hasta 5 secciones, hosting, seguridad y soporte. Sin pago inicial grande."),
+        ("¿Qué incluye el plan Start?", "Sitio de hasta 5 secciones, hosting, seguridad y soporte. Sin pago inicial grande."),
         ("¿Tengo que escribir yo todo el contenido?", "No. Me cuentas qué haces en una conversación corta y yo propongo los textos; tú los apruebas."),
         ("¿Puedo cambiar cosas después?", "Sí. Los cambios menores están incluidos en la mensualidad."),
     ]
-    start_card = pricing_cards().split('<article class="price-card featured">')[0]
-    start_card = start_card.replace('<div class="pricing-grid">', '<div class="pricing-grid" style="grid-template-columns:minmax(0,520px)">')
     body = crumbs_html([("Freelancers y solopreneurs", "/freelancers-y-solopreneurs/")]) + page_hero(
         "Para freelancers y solopreneurs", "Sitio web para freelancers y solopreneurs: que trabaje por ti mientras tú atiendes clientes.",
         "Si trabajas tú solo, no tienes tiempo de aprender de tecnología ni de perseguir clientes. Un sitio bien armado responde por ti las preguntas de siempre (qué haces, cuánto cuesta, cómo contactarte) y te trae mensajes de personas que ya te encontraron y ya te entendieron.",
-        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a><a class="btn btn-paper btn-lg" href="/precios/">Ver precios</a>') + f"""
+        '<a class="btn btn-accent btn-lg" href="/contacto/">Cotizar en 30 segundos</a>') + f"""
 <section class="section section-paper"><div class="container">
 <div class="section-header"><div class="kicker">01 / Lo que resuelve</div><h2>¿Qué problema tiene un solopreneur con su presencia en línea?</h2>
 <p>Casi siempre es el mismo: dependes de redes sociales, repites las mismas respuestas por mensaje, y cuando alguien busca tu servicio no te encuentra. Un sitio propio corrige las tres cosas.</p></div>
@@ -393,16 +352,16 @@ def solo():
 <div class="hero-ctas"><a class="btn btn-accent" href="/casos/la-santa-sofia/">Leer el caso completo</a><a class="btn btn-paper" href="@@SANTA@@" target="_blank" rel="noopener">Visitar su sitio</a></div></div></section>
 
 <section class="section section-paper"><div class="container">
-<div class="section-header"><div class="kicker">03 / Qué incluye el plan Start</div><h2>Todo lo necesario para empezar, por MXN $1,999 al mes.</h2></div>
-{start_card}</div>
+<div class="section-header"><div class="kicker">03 / Qué incluye el plan Start</div><h2>Todo lo necesario para empezar.</h2></div>
+<ul class="check-list"><li>Sitio de hasta 5 secciones que se ve bien en celular.</li><li>Hosting, certificado de seguridad y soporte incluidos.</li><li>Configurado para que Google y ChatGPT puedan leerlo.</li><li>Botón de WhatsApp y formulario corto.</li></ul>
 {EXIT_TERMS}
-<p style="margin-top:18px"><a class="btn btn-ink" href="/precios/">Ver todos los planes</a></p></div></section>
+<p style="margin-top:18px"><a class="btn btn-ink" href="/contacto/">Pedir cotización</a></p></div></section>
 
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">04 / Preguntas</div><h2>Lo que suelen preguntar los solopreneurs.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band()}
 """
-    layout("/freelancers-y-solopreneurs/", "Sitio web para freelancers y solopreneurs desde MXN $1,999 al mes | leonvelazquez",
-           "Sitio web sencillo para freelancers y solopreneurs: te encuentran en Google y ChatGPT y te escriben por WhatsApp. Desde MXN $1,999 al mes, con dominio y datos tuyos.",
+    layout("/freelancers-y-solopreneurs/", "Sitio web para freelancers y solopreneurs | leonvelazquez",
+           "Sitio web sencillo para freelancers y solopreneurs: te encuentran en Google y ChatGPT y te escriben por WhatsApp. Con dominio y datos tuyos.",
            body, crumbs=[("Freelancers y solopreneurs", "/freelancers-y-solopreneurs/")], extra_ld=[faq_ld(faqs)])
 
 
@@ -424,13 +383,13 @@ def industrial():
 <li>Reglas que bloquean combinaciones inválidas.</li><li>Carga masiva desde CSV o Excel.</li><li>Cotización en PDF con folio automático.</li><li>Cumplimiento de normas visible (NOM, ISO).</li></ul></div></article></div>
 <div class="callout"><strong>Ejemplo real:</strong> Supra Seguridad Industrial, en León, Guanajuato: catálogo, comparador y cotización formal. <a href="/casos/supra-seguridad-industrial/" style="text-decoration:underline">Lee el caso completo</a>.</div>
 </div></section>
-<section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Inversión</div><h2>¿Cuánto cuesta?</h2>
-<p>Un sitio industrial con reglas y cotizador es un proyecto a la medida: desde MXN $60,000 hasta MXN $220,000 (USD $3,500 a $25,000), pagando 50% al inicio y 50% al entregar, con el código 100% tuyo. Si solo necesitas catálogo y contacto, el plan Pro (MXN $4,999 al mes) puede bastar. <a href="/precios/" style="text-decoration:underline">Ver precios completos</a>.</p></div></div></section>
+<section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Alcance</div><h2>¿Qué plan conviene?</h2>
+<p>Un sitio industrial con reglas y cotizador es un proyecto a la medida, pagando 50% al inicio y 50% al entregar, con el código 100% tuyo. Si solo necesitas catálogo y contacto, el plan Pro puede bastar. <a href="/contacto/" style="text-decoration:underline">Pedir cotización</a>.</p></div></div></section>
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">03 / Preguntas</div><h2>Dudas frecuentes de industria.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band("Cuéntame qué vendes y cómo cotizas hoy.")}
 """
     layout("/industrial/", "Sitio web para industria y manufactura con cotizador B2B | leonvelazquez",
-           "Sitio web para fabricantes y distribuidores: catálogo técnico, reglas de compatibilidad, carga CSV y cotización en PDF con folio. Proyecto a la medida desde MXN $60,000.",
+           "Sitio web para fabricantes y distribuidores: catálogo técnico, reglas de compatibilidad, carga CSV y cotización en PDF con folio.",
            body, crumbs=[("Industria", "/industrial/")], extra_ld=[faq_ld(faqs)])
 
 
@@ -450,8 +409,8 @@ def hospitalidad():
 <article class="pack-card"><div><h3>Confianza desde la primera pantalla</h3><ul class="check-list"><li>Precios visibles y política clara (por ejemplo, cambios por clima sin penalización).</li><li>Fotos, audio y video reales, sin sobreedición.</li><li>Formulario de 30 segundos y WhatsApp directo.</li></ul></div></article></div>
 <div class="callout"><strong>Ejemplo real:</strong> Santa Sofía®, en Akumal, Quintana Roo. <a href="/casos/la-santa-sofia/" style="text-decoration:underline">Lee el caso completo</a>.</div>
 </div></section>
-<section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Inversión</div><h2>¿Cuánto cuesta?</h2>
-<p>Para un negocio de una persona o un venue pequeño, el plan Start (MXN $1,999 al mes) o Pro (MXN $4,999 al mes) suele alcanzar. <a href="/precios/" style="text-decoration:underline">Ver precios</a>.</p></div></div></section>
+<section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">02 / Alcance</div><h2>¿Qué plan conviene?</h2>
+<p>Para un negocio de una persona o un venue pequeño, el plan Start o Pro suele alcanzar. <a href="/contacto/" style="text-decoration:underline">Pedir cotización</a>.</p></div></div></section>
 <section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">03 / Preguntas</div><h2>Dudas frecuentes de hospitalidad.</h2></div>{faq_html(faqs)}</div></section>
 {cta_band("Cuéntame qué experiencia ofreces y a quién.")}
 """
@@ -461,40 +420,8 @@ def hospitalidad():
 
 
 def precios():
-    products = []
-    for name, price, desc in [("Start", "1999", "Sitio de hasta 5 secciones con hosting, seguridad y soporte, por mensualidad."),
-                              ("Pro", "4999", "Sitio con catálogo, cotizador o reservas, reporte mensual y mejoras, por mensualidad.")]:
-        products.append({"@type": "Product", "name": f"Plan {name}", "description": desc,
-                         "brand": {"@id": SITE + "/#business"},
-                         "offers": {"@type": "Offer", "price": price, "priceCurrency": "MXN", "availability": "https://schema.org/InStock", "url": SITE + "/precios/"}})
-    products.append({"@type": "Product", "name": "Proyecto a la medida", "description": "Sitio a la medida con 50% de anticipo y 50% al entregar; código 100% del cliente.",
-                     "brand": {"@id": SITE + "/#business"},
-                     "offers": {"@type": "AggregateOffer", "lowPrice": "60000", "highPrice": "220000", "priceCurrency": "MXN", "url": SITE + "/precios/"}})
-    body = crumbs_html([("Precios", "/precios/")]) + page_hero(
-        "Precios", "¿Cuánto cuesta un sitio web para un negocio pequeño? Precios publicados.",
-        "Desde MXN $1,999 al mes (USD $120) con sitio, hosting, seguridad y soporte incluidos, o un proyecto único desde MXN $60,000 (USD $3,500) con el código 100% tuyo. Aquí están todos los números, incluyendo qué pasa si decides irte.") + f"""
-<section class="section section-subtle"><div class="container">{pricing_cards()}
-<div class="addons-grid">
-<div class="addon-box"><div><h4>Retenedor de crecimiento</h4><p>Mejoras continuas para aparecer más en Google y ChatGPT y convertir más visitas en mensajes.</p></div><span class="addon-price">MXN $8,000 a $25,000 al mes</span></div>
-<div class="addon-box"><div><h4>Consultoría por hora</h4><p>Revisiones, ajustes puntuales o sesiones de estrategia.</p></div><span class="addon-price">MXN $600 a $1,400 por hora</span></div></div></div></section>
-<section class="section section-paper"><div class="container">
-<div class="section-header"><div class="kicker">Reglas de salida</div><h2>¿Qué pasa si quiero cancelar o llevarme mi sitio?</h2>
-<p>Un cliente de mensualidad debe poder hacer cuentas y saber cómo salir. Por eso están por escrito: pagando el plan Pro durante 12 meses sumas MXN $59,988, y durante 24 meses MXN $119,976. A cambio recibes hosting, mantenimiento, mejoras y soporte, que en un proyecto único se cobran aparte.</p></div>
-{EXIT_TERMS}</div></section>
-<section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Comparativo</div><h2>Mensualidad o proyecto único: ¿cuál me conviene?</h2></div>
-<div class="table-wrap"><table class="compare-table"><thead><tr><th>Criterio</th><th>Start</th><th>Pro</th><th>A la medida</th></tr></thead><tbody>
-<tr><td>Pago inicial</td><td data-label="Start">Bajo</td><td data-label="Pro">Bajo</td><td data-label="A la medida">50% al inicio, 50% al entregar</td></tr>
-<tr><td>Hosting, seguridad y soporte</td><td data-label="Start">Incluidos</td><td data-label="Pro">Incluidos</td><td data-label="A la medida">Se cotizan aparte</td></tr>
-<tr><td>Quién es dueño del código</td><td data-label="Start">Licencia mientras pagas; opción de compra desde el mes 12</td><td data-label="Pro">Igual que Start</td><td data-label="A la medida">Tú, desde el lanzamiento</td></tr>
-<tr><td>Dominio, textos y datos</td><td data-label="Start">Tuyos siempre</td><td data-label="Pro">Tuyos siempre</td><td data-label="A la medida">Tuyos siempre</td></tr>
-<tr><td>Catálogo, cotizador o reservas</td><td data-label="Start">Formulario y WhatsApp</td><td data-label="Pro">Sí</td><td data-label="A la medida">Con reglas propias y conexión a tus sistemas</td></tr></tbody></table></div></div></section>
-<section class="section section-paper"><div class="container"><div class="section-header"><div class="kicker">Preguntas</div><h2>Dudas sobre precios.</h2></div>{faq_html(FAQ_PRICING)}</div></section>
-<div class="container"><p><a href="/dossier/">Resumen de una hoja para compras o dirección</a></p></div>
-{cta_band("¿No sabes cuál plan te conviene? Cuéntame y te recomiendo uno.")}
-"""
-    layout("/precios/", "Precios de sitio web para PyMEs y solopreneurs: desde MXN $1,999 al mes | leonvelazquez",
-           "Precios publicados de sitios web: Start MXN $1,999 al mes, Pro MXN $4,999 al mes y proyecto a la medida desde MXN $60,000. Con reglas de salida claras.",
-           body, crumbs=[("Precios", "/precios/")], extra_ld=products + [faq_ld(FAQ_PRICING)])
+    """/precios/ ya no publica tarifas: redirige a la portada (fuera de menús y sitemap)."""
+    (ROOT / "precios" / "index.html").write_text(f'<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><title>{BRAND}</title><meta name="robots" content="noindex, follow" /><link rel="canonical" href="{SITE}/" /><meta http-equiv="refresh" content="0; url=/" /></head><body><p><a href="/">Ir al inicio</a></p><script>location.replace("/")</script></body></html>\n', encoding="utf-8")
 
 
 def casos():
@@ -623,7 +550,7 @@ def ingenieria():
 <article class="gate-card"><span class="gate-num">01</span><h3>Dejarlas entrar</h3><p>El archivo <a href="/robots.txt" style="text-decoration:underline">robots.txt</a> permite entrar a OAI-SearchBot, ChatGPT-User, GPTBot y PerplexityBot.</p></article>
 <article class="gate-card"><span class="gate-num">02</span><h3>Que puedan leerlo</h3><p>El sitio es HTML estático: el contenido llega completo, sin depender de programación pesada en el navegador. Comprueba con "Ver código fuente".</p></article>
 <article class="gate-card"><span class="gate-num">03</span><h3>Que lo entiendan</h3><p>Respuestas directas al inicio de cada página y datos estructurados (JSON-LD). Valídalo en el <a href="https://validator.schema.org/#url=https%3A%2F%2Fleonvelazquez.github.io%2F" style="text-decoration:underline" target="_blank" rel="noopener">validador de Schema.org</a>.</p></article>
-<article class="gate-card"><span class="gate-num">04</span><h3>Que confíen</h3><p>Casos con sitios en línea, precios publicados, autor identificado y fecha de actualización visible.</p></article></div>
+<article class="gate-card"><span class="gate-num">04</span><h3>Que confíen</h3><p>Casos con sitios en línea, autor identificado y fecha de actualización visible.</p></article></div>
 <p style="margin-top:18px"><a class="btn btn-ink btn-sm" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fleonvelazquez.github.io%2F" target="_blank" rel="noopener">Probar con Google Rich Results Test</a> <a class="btn btn-paper btn-sm" href="/sitemap.xml">Ver sitemap.xml</a></p></div></section>
 <section class="section section-subtle"><div class="container"><div class="section-header"><div class="kicker">Glosario</div><h2>Las siglas, en español.</h2></div>{faq_html(faqs, False)}
 <div class="callout" style="margin-top:20px"><strong>Mi método:</strong> uso IA para acelerar la base técnica, pero reviso personalmente seguridad, accesibilidad, rendimiento y reglas de negocio antes de publicar. Código generado sin revisión no sale a producción.</div></div></section>
@@ -665,8 +592,7 @@ def dossier():
 </div></div></section>"""
     layout("/dossier/", "Resumen para compras y dirección | leonvelazquez",
            "Resumen imprimible de la oferta: qué se hace, casos, reglas de salida y contacto, para compartir con quien aprueba la contratación.",
-           body, crumbs=[("Resumen para compras", "/dossier/")], priority="0.5",
-           prices=False, updated=("2026-12-26", "26 de diciembre de 2026"))
+           body, crumbs=[("Resumen para compras", "/dossier/")], priority="0.5")
 
 
 def privacidad():
@@ -707,10 +633,6 @@ def seo_files():
 
 Responsable: León Velázquez. {contacto}Contacto: {SITE}/#cotizar. Respuesta por escrito en menos de 24 horas hábiles. Actualizado: {UPDATED}.
 
-## Precios (MXN)
-- Plan mensual: desde $1,999 al mes, contrato inicial de 12 meses. Plan Pro con catálogo, cotizador o reservas: $4,999 al mes.
-- Proyecto único: de $60,000 a $220,000, 50% al inicio y 50% al entregar; el código es del cliente.
-
 ## Reglas de salida
 Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 días de aviso, o se compra el sitio: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.
 
@@ -720,7 +642,6 @@ Dominio, textos y datos son del cliente. Después del mes 12 se cancela con 30 d
 - [Ellas Patinan](https://ellaspatinan.mx/): sitio y juego interactivo en navegador para inspirar a más niñas a patinar.
 
 ## Páginas
-- [Precios]({SITE}/precios/)
 - [Auditoría IA gratuita]({SITE}/auditoria-ia/)
 - [Aviso de privacidad]({SITE}/privacidad/)
 """, encoding="utf-8")

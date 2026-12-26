@@ -119,7 +119,7 @@ def business_ld():
     ]
 
 
-def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", priority="0.8"):
+def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", priority="0.8", prices=True, updated=(UPDATED_ISO, UPDATED)):
     PAGES.append((path, priority))
     graph = []
     if path == "/":
@@ -128,11 +128,13 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
         graph.append(breadcrumb_ld([("Inicio", "/")] + crumbs))
     graph += (extra_ld or [])
     graph.append({"@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title,
-                  "inLanguage": "es-MX", "dateModified": UPDATED_ISO, "author": {"@type": "Person", "name": "León Velázquez"}})
+                  "inLanguage": "es-MX", "dateModified": updated[0], "author": {"@type": "Person", "name": "León Velázquez"}})
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     url = SITE + path
-    nav = [("/#incluye", "Qué incluye"), ("/#casos", "Casos"), ("/#precios", "Precios")]
+    nav = [("/#incluye", "Qué incluye"), ("/#casos", "Casos")] + ([("/#precios", "Precios")] if prices else [])
     nav_html = "".join(f'<a href="{h}">{t}</a>' for h, t in nav)
+    price_link = '<a href="/precios/">Precios</a>' if prices else ""
+    exit_link = '<a href="/precios/#salida">Reglas de salida</a>' if prices else ""
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
     html = f"""<!DOCTYPE html>
 <html lang="es" data-theme="light">
@@ -174,8 +176,8 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 </main>
 <footer class="site-footer v2-footer"><div class="container">
 <div class="v2-footer-row"><div><span class="brand-wordmark">{BRAND}</span><p>{SLOGAN}</p></div>
-<nav aria-label="Pie de página">{mail}<a href="/precios/">Precios</a><a href="/auditoria-ia/">Auditoría IA</a><a href="/precios/#salida">Reglas de salida</a><a href="/privacidad/">Aviso de privacidad</a></nav></div>
-<div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{UPDATED_ISO}">{UPDATED}</time></span></div>
+<nav aria-label="Pie de página">{mail}{price_link}<a href="/auditoria-ia/">Auditoría IA</a>{exit_link}<a href="/privacidad/">Aviso de privacidad</a></nav></div>
+<div class="footer-bottom"><span>© 2026 León Velázquez</span><span>Actualizado: <time datetime="{updated[0]}">{updated[1]}</time></span></div>
 </div></footer>
 <script src="/app.js?v=24" defer></script>
 </body>
@@ -183,7 +185,7 @@ def layout(path, title, desc, body, crumbs=None, extra_ld=None, page_class="", p
 """
     out = ROOT / path.strip("/") / "index.html" if path != "/" else ROOT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html.replace("@@EMAIL@@", EMAIL).replace("@@SUPRA@@", SUPRA).replace("@@SANTA@@", SANTA).replace("@@UPDATED@@", UPDATED), encoding="utf-8")
+    out.write_text(html.replace("@@EMAIL@@", EMAIL).replace("@@SUPRA@@", SUPRA).replace("@@SANTA@@", SANTA).replace("@@UPDATED@@", updated[1]), encoding="utf-8")
 
 
 def crumbs_html(items):
@@ -657,19 +659,14 @@ def dossier():
 <li><strong>Supra Seguridad Industrial</strong> (León, Guanajuato): catálogo de 47 modelos certificados NOM-113 con comparador y solicitud de cotización con folio. <a href="@@SUPRA@@" style="text-decoration:underline">Ver sitio</a>.</li>
 <li><strong>Santa Sofía®</strong> (Akumal, Quintana Roo): sitio de una solopreneur con rutas separadas para huéspedes y organizadores, precios visibles y WhatsApp directo. <a href="@@SANTA@@" style="text-decoration:underline">Ver sitio</a>.</li>
 <li><strong>Ellas Patinan</strong>: portada editorial, taller de stickers y juego interactivo ligero en el navegador. <a href="https://ellaspatinan.mx/" style="text-decoration:underline">Ver sitio</a>.</li></ul>
-<h2>3. Precios</h2>
-<div class="table-wrap"><table class="compare-table"><thead><tr><th>Modelo</th><th>MXN</th><th>USD</th><th>Qué incluye</th></tr></thead><tbody>
-<tr><td>Start (mensual)</td><td data-label="MXN">$1,999 al mes</td><td data-label="USD">$120 al mes</td><td data-label="Qué incluye">Sitio de hasta 5 secciones, hosting, seguridad y soporte</td></tr>
-<tr><td>Pro (mensual)</td><td data-label="MXN">$4,999 al mes</td><td data-label="USD">$299 al mes</td><td data-label="Qué incluye">Catálogo, cotizador o reservas, reporte mensual, mejoras</td></tr>
-<tr><td>A la medida (único)</td><td data-label="MXN">$60,000 a $220,000</td><td data-label="USD">$3,500 a $25,000</td><td data-label="Qué incluye">50% al inicio y 50% al entregar; código 100% del cliente. Opción de sumar Dirección Creativa e Ilustración hecha a mano por Mirtha de la Garza (creadora de <a href="https://www.instagram.com/quieroposh/" target="_blank" rel="noopener">Quiero Posh ↗</a>: inversión superior, cupo limitado).</td></tr>
-<tr><td>Retenedor</td><td data-label="MXN">$8,000 a $25,000 al mes</td><td data-label="USD">$500 a $2,500 al mes</td><td data-label="Qué incluye">Mejoras continuas de visibilidad y conversión</td></tr></tbody></table></div>
-<h2>4. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
-<h2>5. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
-<h2>6. Contacto</h2><p><a href="/contacto/" style="text-decoration:underline">formulario de 30 segundos</a>. <button type="button" class="btn btn-accent btn-sm no-print" id="dossier-print-btn" data-track="dossier-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
+<h2>3. Reglas de salida</h2><p>Dominio, textos y datos siempre son del cliente. Contrato de 12 meses y después mes a mes con 30 días de aviso. Opción de compra: {BUYOUT_Y1} mensualidades entre el mes 12 y el 23, {BUYOUT_Y2} desde el mes 24.</p>
+<h2>4. Cómo se construye</h2><p>HTML estático y rápido, abierto a buscadores de IA, con datos estructurados. Uso inteligencia artificial para acelerar, y reviso personalmente seguridad, contenido y reglas de negocio antes de publicar. Más detalle en <a href="/ingenieria/" style="text-decoration:underline">Cómo lo construyo</a>.</p>
+<h2>5. Contacto</h2><p><a href="/contacto/" style="text-decoration:underline">formulario de 30 segundos</a>. <button type="button" class="btn btn-accent btn-sm no-print" id="dossier-print-btn" data-track="dossier-print" onclick="window.print()">Imprimir o guardar PDF</button></p>
 </div></div></section>"""
     layout("/dossier/", "Resumen para compras y dirección | leonvelazquez",
-           "Resumen imprimible de la oferta: qué se hace, casos, precios, reglas de salida y contacto, para compartir con quien aprueba la contratación.",
-           body, crumbs=[("Resumen para compras", "/dossier/")], priority="0.5")
+           "Resumen imprimible de la oferta: qué se hace, casos, reglas de salida y contacto, para compartir con quien aprueba la contratación.",
+           body, crumbs=[("Resumen para compras", "/dossier/")], priority="0.5",
+           prices=False, updated=("2026-12-26", "26 de diciembre de 2026"))
 
 
 def privacidad():
